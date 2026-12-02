@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:smooth_app/pages/product/halal_card.dart';
 import 'package:smooth_app/helpers/scan_times.dart';
 import 'package:smooth_app/helpers/halal_checker.dart';
+import 'package:smooth_app/helpers/halal_product.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
@@ -33,10 +34,7 @@ class SmoothProductCardItemFound extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final bool light = Theme.of(context).brightness == Brightness.light;
-    final HalalResult halal = checkHalal(
-      ingredientsText: product.ingredientsText,
-      additiveNames: product.additives?.names,
-    );
+    final HalalResult halal = watchHalalProduct(context, product);
     final HalalStyle style = HalalStyle.of(halal.verdict);
     final Color secondary = light
         ? const Color(0xFF6D6D72)

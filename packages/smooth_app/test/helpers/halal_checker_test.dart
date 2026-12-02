@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/helpers/halal_checker.dart';
+import 'package:smooth_app/helpers/halal_product.dart';
 
 void main() {
   HalalVerdict verdictOf(String? text, {List<String>? additives}) =>
@@ -151,6 +153,72 @@ void main() {
       expect(isHalalCertifiedByLabels(<String>['en:non-halal']), isFalse);
       expect(isHalalCertifiedByLabels(<String>['en:organic']), isFalse);
       expect(isHalalCertifiedByLabels(null), isFalse);
+    });
+  });
+
+  group('relaxed mode', () {
+    HalalResult relaxed(String text) =>
+        checkHalal(ingredientsText: text, relaxed: true);
+
+    test('low-concern doubtful items stop counting but are still listed', () {
+      final HalalResult r = relaxed('Sugar, emulsifier (E471), soya lecithin');
+      expect(r.verdict, HalalVerdict.clear);
+      expect(r.findings.map((HalalFinding f) => f.term), contains('E471'));
+      expect(r.findings.every((HalalFinding f) => !f.counted), isTrue);
+      expect(
+        checkHalal(ingredientsText: 'Sugar, emulsifier (E471)').verdict,
+        HalalVerdict.mushbooh,
+      );
+    });
+
+    test('wine tartrates, shellac and whey are relaxed', () {
+      expect(relaxed('Acid (E334)').verdict, HalalVerdict.clear);
+      expect(relaxed('Sugar, glaze (E904)').verdict, HalalVerdict.clear);
+      expect(relaxed('Milk, whey powder').verdict, HalalVerdict.clear);
+    });
+
+    test('meat, gelatin, enzymes, flavouring and alcohol still count', () {
+      expect(relaxed('Chicken, salt').verdict, HalalVerdict.mushbooh);
+      expect(relaxed('Sugar, flavouring').verdict, HalalVerdict.mushbooh);
+      expect(relaxed('Cheese (rennet)').verdict, HalalVerdict.mushbooh);
+      expect(relaxed('Bread (L-cysteine)').verdict, HalalVerdict.mushbooh);
+      expect(relaxed('Vanilla extract').verdict, HalalVerdict.mushbooh);
+      expect(relaxed('Sugar, gelatin').verdict, HalalVerdict.haram);
+    });
+
+    test('haram is never relaxed', () {
+      expect(relaxed('Pork fat, E471').verdict, HalalVerdict.haram);
+      expect(relaxed('Sugar, wine').verdict, HalalVerdict.haram);
+    });
+
+    test('counted findings come before ones not counted', () {
+      final HalalResult r = relaxed('E471, chicken');
+      expect(r.verdict, HalalVerdict.mushbooh);
+      expect(r.findings.first.counted, isTrue);
+      expect(r.findings.last.counted, isFalse);
+    });
+  });
+
+  group('checkHalalProduct', () {
+    test('uses the halal label, so every screen shows the same verdict', () {
+      final Product product = Product(
+        barcode: '123',
+        ingredientsText: 'Sugar, flavouring, gelatin',
+        labelsTags: <String>['en:halal'],
+      );
+      expect(checkHalalProduct(product).verdict, HalalVerdict.clear);
+      expect(
+        checkHalalProduct(Product(barcode: '1', ingredientsText: 'E471'))
+            .verdict,
+        HalalVerdict.mushbooh,
+      );
+      expect(
+        checkHalalProduct(
+          Product(barcode: '1', ingredientsText: 'E471'),
+          relaxed: true,
+        ).verdict,
+        HalalVerdict.clear,
+      );
     });
   });
 }

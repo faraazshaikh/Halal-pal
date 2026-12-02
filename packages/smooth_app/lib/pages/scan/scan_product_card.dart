@@ -7,6 +7,7 @@ import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
 import 'package:smooth_app/helpers/halal_checker.dart';
+import 'package:smooth_app/helpers/halal_product.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/product/halal_card.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_header.dart';
@@ -24,10 +25,7 @@ class ScanProductCardFound extends StatelessWidget {
   Widget build(BuildContext context) {
     final ProductPreferences productPreferences = context
         .watch<ProductPreferences>();
-    final HalalResult halal = checkHalal(
-      ingredientsText: product.ingredientsText,
-      additiveNames: product.additives?.names,
-    );
+    final HalalResult halal = watchHalalProduct(context, product);
     final HalalStyle halalStyle = HalalStyle.of(halal.verdict);
 
     return GestureDetector(

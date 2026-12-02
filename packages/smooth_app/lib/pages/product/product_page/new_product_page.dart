@@ -19,7 +19,7 @@ import 'package:smooth_app/helpers/ui_helpers.dart';
 import 'package:smooth_app/knowledge_panel/knowledge_panels_builder.dart';
 import 'package:smooth_app/pages/donation/donation_reminder_scope.dart';
 import 'package:smooth_app/pages/product/common/product_refresher.dart';
-import 'package:smooth_app/helpers/halal_checker.dart';
+import 'package:smooth_app/helpers/halal_product.dart';
 import 'package:smooth_app/pages/product/halal_card.dart';
 import 'package:smooth_app/pages/product/product_page/footer/new_product_footer.dart';
 import 'package:smooth_app/pages/product/product_page/header/product_page_tabs.dart';
@@ -121,10 +121,7 @@ class ProductPageState extends State<ProductPage>
           Provider<ProductPageCompatibility>.value(
             value: ProductPageCompatibility(
               color: HalalStyle.of(
-                checkHalal(
-                  ingredientsText: upToDateProduct.ingredientsText,
-                  additiveNames: upToDateProduct.additives?.names,
-                ).verdict,
+                watchHalalProduct(context, upToDateProduct).verdict,
               ).color,
               matchedProductV2: matchedProductV2,
             ),

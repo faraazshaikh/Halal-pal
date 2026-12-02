@@ -69,6 +69,12 @@ class AppSettingsRoot extends PreferencesRoot {
         ],
       ),
       PreferenceCard(
+        title: 'Halal check',
+        tiles: <PreferenceTile>[
+          _buildHalalModeTile(userPreferences, iconColor),
+        ],
+      ),
+      PreferenceCard(
         title: 'Reports to Halal Pal',
         tiles: <PreferenceTile>[
           _buildCrashReportingTile(
@@ -213,6 +219,25 @@ class AppSettingsRoot extends PreferencesRoot {
         ),
         value,
       ),
+    );
+  }
+
+  // Halal check section
+  TogglePreferenceTile _buildHalalModeTile(
+    UserPreferences userPreferences,
+    Color iconColor,
+  ) {
+    return TogglePreferenceTile(
+      leading: Icon(Icons.tune_rounded, color: iconColor),
+      title: 'Relaxed mode',
+      subtitleText:
+          'Off (Strict): every doubtful ingredient makes a product Mushbooh. '
+          'On: emulsifiers, glycerol, lecithin, stearates, whey, shellac and '
+          'wine tartrates no longer count, as they are usually plant-based or '
+          'widely accepted. They are still listed. Meat, animal fat, gelatin, '
+          'enzymes, flavourings and alcohol always count.',
+      state: userPreferences.halalRelaxed,
+      onToggle: (bool value) => userPreferences.setHalalRelaxed(value),
     );
   }
 

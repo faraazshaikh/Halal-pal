@@ -21,11 +21,16 @@ class HalalFinding {
     required this.term,
     required this.reason,
     required this.verdict,
+    this.counted = true,
   });
 
   final String term;
   final String reason;
   final HalalVerdict verdict;
+
+  /// False when the "Relaxed" setting leaves this doubtful item out of the
+  /// verdict. It is still shown, marked as not counted.
+  final bool counted;
 }
 
 class HalalResult {
@@ -41,10 +46,14 @@ class HalalResult {
 /// [halalCertified] is true when the product's labels say it is halal
 /// certified: then only the things that are never allowed (pork, alcohol,
 /// blood, carmine) are flagged, not the source-dependent ones.
+///
+/// [relaxed] stops the low-concern doubtful items in [HALAL_RELAXED_OK] from
+/// counting towards the verdict. Haram findings are never relaxed.
 HalalResult checkHalal({
   String? ingredientsText,
   List<String>? additiveNames,
   bool halalCertified = false,
+  bool relaxed = false,
 }) {
   final String text = <String>[
     if (ingredientsText != null) ingredientsText,
@@ -86,7 +95,7 @@ HalalResult checkHalal({
   }
 
   if (halalCertified) {
-    return _finish(found);
+    return _finish(found, relaxed: relaxed);
   }
 
   // 3. Gelatin: haram unless the source is stated.
@@ -143,7 +152,7 @@ HalalResult checkHalal({
     }
   }
 
-  return _finish(found);
+  return _finish(found, relaxed: relaxed);
 }
 
 /// True if the product's label tags say it is halal certified.
@@ -157,18 +166,36 @@ bool isHalalCertifiedByLabels(List<String>? labelsTags) =>
     }) ??
     false;
 
-HalalResult _finish(Map<String, HalalFinding> found) {
-  final List<HalalFinding> findings = found.values.toList(growable: false);
-  // Haram first, then mushbooh.
-  findings.sort(
-    (HalalFinding a, HalalFinding b) =>
-        a.verdict.index.compareTo(b.verdict.index),
-  );
+HalalResult _finish(Map<String, HalalFinding> found, {bool relaxed = false}) {
+  final List<HalalFinding> findings = <HalalFinding>[
+    for (final HalalFinding f in found.values)
+      if (relaxed &&
+          f.verdict == HalalVerdict.mushbooh &&
+          HALAL_RELAXED_OK.contains(f.term.toLowerCase()))
+        HalalFinding(
+          term: f.term,
+          reason: f.reason,
+          verdict: f.verdict,
+          counted: false,
+        )
+      else
+        f,
+  ];
+  // Haram first, then mushbooh; items not counted go last.
+  findings.sort((HalalFinding a, HalalFinding b) {
+    if (a.counted != b.counted) {
+      return a.counted ? -1 : 1;
+    }
+    return a.verdict.index.compareTo(b.verdict.index);
+  });
 
+  final Iterable<HalalFinding> counted = findings.where(
+    (HalalFinding f) => f.counted,
+  );
   HalalVerdict verdict = HalalVerdict.clear;
-  if (findings.any((HalalFinding f) => f.verdict == HalalVerdict.haram)) {
+  if (counted.any((HalalFinding f) => f.verdict == HalalVerdict.haram)) {
     verdict = HalalVerdict.haram;
-  } else if (findings.isNotEmpty) {
+  } else if (counted.isNotEmpty) {
     verdict = HalalVerdict.mushbooh;
   }
   return HalalResult(verdict: verdict, findings: findings);

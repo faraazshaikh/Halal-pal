@@ -26,6 +26,7 @@ Future<void> reportProductIssue(
   required Product product,
   required HalalResult result,
   required String verdictLabel,
+  bool relaxed = false,
 }) async {
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   final String version = await halalPalVersionLabel();
@@ -45,11 +46,13 @@ Future<void> reportProductIssue(
 
   final String subject = 'Halal Pal: issue with product $barcode';
   final String body =
-      'What is wrong with this product? (write here)\n\n\n'
+      'What should the verdict be (Halal, Haram or Mushbooh), and why? '
+      '(write here)\n\n\n'
       '--- Details, please keep ---\n'
       'Barcode: $barcode\n'
       'Product: ${name.isEmpty ? '(no name)' : name}\n'
-      'Verdict shown: $verdictLabel\n'
+      'Verdict shown: $verdictLabel '
+      '(${relaxed ? 'Relaxed' : 'Strict'} mode)\n'
       'Flagged: ${flagged.isEmpty ? '(nothing)' : flagged}\n'
       'Ingredients: ${shownIngredients.isEmpty ? '(none)' : shownIngredients}\n'
       'App: Halal Pal $version\n';

@@ -88,6 +88,7 @@ class UserPreferences extends ChangeNotifier {
   static const String _TAG_USER_TRACKING = 'user_tracking';
   static const String _TAG_FIRST_OPEN_TRACKED = 'firstOpenTracked';
   static const String _TAG_CRASH_REPORTS = 'crash_reports';
+  static const String _TAG_HALAL_RELAXED = 'halal_relaxed';
   static const String _TAG_PRICES_FEEDBACK_FORM = 'prices_feedback_form';
   static const String _TAG_EXCLUDED_ATTRIBUTE_IDS = 'excluded_attributes';
   static const String _TAG_UNWANTED_INGREDIENTS = 'unwanted_ingredients';
@@ -330,6 +331,15 @@ class UserPreferences extends ChangeNotifier {
 
   bool get crashReports =>
       _sharedPreferences.getBool(_TAG_CRASH_REPORTS) ?? false;
+
+  /// Halal check mode: false is Strict (the default), true is Relaxed.
+  bool get halalRelaxed =>
+      _sharedPreferences.getBool(_TAG_HALAL_RELAXED) ?? false;
+
+  Future<void> setHalalRelaxed(bool relaxed) async {
+    await _sharedPreferences.setBool(_TAG_HALAL_RELAXED, relaxed);
+    notifyListeners();
+  }
 
   Future<void> markPricesFeedbackFormAsCompleted() async {
     await _sharedPreferences.setBool(_TAG_PRICES_FEEDBACK_FORM, false);

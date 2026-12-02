@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:provider/provider.dart';
+import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/helpers/halal_reporting.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/halal_checker.dart';
+import 'package:smooth_app/helpers/halal_product.dart';
 import 'package:smooth_app/helpers/report_issue.dart';
 
 /// Colours, icon and wording for each halal verdict.
@@ -59,11 +62,8 @@ class HalalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final HalalResult result = checkHalal(
-      ingredientsText: product.ingredientsText,
-      additiveNames: product.additives?.names,
-      halalCertified: isHalalCertifiedByLabels(product.labelsTags),
-    );
+    final bool relaxed = context.watch<UserPreferences>().halalRelaxed;
+    final HalalResult result = checkHalalProduct(product, relaxed: relaxed);
     HalalReporting.trackVerdict(product.barcode, result.verdict.name);
     final HalalStyle style = HalalStyle.of(result.verdict);
     final TextTheme textTheme = Theme.of(context).textTheme;
@@ -130,14 +130,21 @@ class HalalCard extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 5, right: 8),
                             child: Icon(
-                              Icons.circle,
+                              finding.counted
+                                  ? Icons.circle
+                                  : Icons.circle_outlined,
                               size: 10,
-                              color: HalalStyle.of(finding.verdict).color,
+                              color: finding.counted
+                                  ? HalalStyle.of(finding.verdict).color
+                                  : Colors.white70,
                             ),
                           ),
                           Expanded(
                             child: Text(
-                              '${finding.term}: ${finding.reason}',
+                              finding.counted
+                                  ? '${finding.term}: ${finding.reason}'
+                                  : '${finding.term}: ${finding.reason} '
+                                        '(not counted in Relaxed mode)',
                               style: textTheme.bodyMedium?.copyWith(
                                 color: Colors.white,
                               ),
@@ -164,13 +171,14 @@ class HalalCard extends StatelessWidget {
                 product: product,
                 result: result,
                 verdictLabel: style.label,
+                relaxed: relaxed,
               ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white,
                 side: const BorderSide(color: Colors.white70),
               ),
               icon: const Icon(Icons.flag_outlined, size: 18),
-              label: const Text('Report an issue with this product'),
+              label: const Text('Wrong verdict? Report this product'),
             ),
           ],
         ],
