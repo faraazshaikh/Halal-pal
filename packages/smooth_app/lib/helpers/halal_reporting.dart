@@ -25,6 +25,12 @@ class HalalReporting {
   static const String defaultEndpoint =
       'https://n8n.srv1450918.hstgr.cloud/webhook/halalpal-report';
 
+  /// Sent with every report so the server can drop requests that do not come
+  /// from the app. It is not a secret (anyone can read it from the APK): it
+  /// only filters out random traffic. The server also caps how many emails a
+  /// flood of reports can cause.
+  static const String appKey = '8vxPstp5hSOmFT_3Ko9oEMDIZ_iLT7gl';
+
   static Uri _url = Uri.parse(defaultEndpoint);
   static http.Client Function() _clientFactory = http.Client.new;
   static bool _sendInDebug = false;
@@ -188,7 +194,10 @@ class HalalReporting {
       await client
           .post(
             _url,
-            headers: const <String, String>{'content-type': 'application/json'},
+            headers: const <String, String>{
+              'content-type': 'application/json',
+              'x-halalpal-key': appKey,
+            },
             body: jsonEncode(body),
           )
           .timeout(const Duration(seconds: 10));

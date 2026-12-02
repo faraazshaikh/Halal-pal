@@ -32,6 +32,7 @@ void main() {
       );
       expect(sent, hasLength(1));
       expect(sent.single.url.toString(), 'https://example.test/hook');
+      expect(sent.single.headers['x-halalpal-key'], HalalReporting.appKey);
       final Map<String, dynamic> body =
           jsonDecode(sent.single.body) as Map<String, dynamic>;
       expect(body['kind'], 'crash');

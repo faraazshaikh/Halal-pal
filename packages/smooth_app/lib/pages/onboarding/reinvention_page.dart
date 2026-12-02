@@ -30,10 +30,10 @@ class OnboardingHomePage extends StatelessWidget {
                   final LocalDatabase localDatabase = context
                       .read<LocalDatabase>();
 
-                  /// Enable crash reports and user tracking by default
-                  /// (Can be disabled by the user later in the settings)
+                  /// Crash reports on by default; anonymous usage counts stay
+                  /// off until the user turns them on in the settings (opt-in).
                   await userPreferences.setCrashReports(true);
-                  await userPreferences.setUserTracking(true);
+                  await userPreferences.setUserTracking(false);
 
                   /// Consent now exists, so the first open can be reported.
                   await userPreferences.trackFirstOpenAfterConsent();
