@@ -186,7 +186,7 @@ class _ProductListPageState extends State<ProductListPage>
                     localDatabase: localDatabase,
                     context: context,
                   );
-              if (differentProductList != null) {
+              if (differentProductList != null && mounted) {
                 setState(() => productList = differentProductList);
               }
             },
@@ -463,7 +463,10 @@ class _ProductListPageState extends State<ProductListPage>
                             scannedAt != null) {
                           await ScanTimes.restore(barcode, scannedAt);
                         }
-                        setState(() {});
+                        // The snackbar may outlive this page.
+                        if (mounted) {
+                          setState(() {});
+                        }
                       },
                     ),
             ),
