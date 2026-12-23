@@ -1,8 +1,8 @@
 # Halal Pal
 
-A personal halal food scanner for Android. Scan a barcode and see **Halal**, **Haram** (with the reason) or **Mushbooh** (doubtful, with the reason) first, with product details below.
+A personal halal food scanner for Android. Scan a barcode and see **No haram found**, **Haram** (with the reason) or **Mushbooh** (doubtful, with the reason) first, with product details below.
 
-Verdicts come from a keyword-based ingredient checker (`halal_rules.dart`, `halal_checker.dart`). It matches English words only and is a helper, not a religious ruling: check the pack yourself when in doubt.
+Verdicts come from a keyword-based ingredient checker (`halal_rules.dart`, `halal_checker.dart`). It reads English lists, and lists in other languages when Open Food Facts recognised every ingredient; anything else is shown as "Can't read this list", never as fine. It is a helper, not a religious ruling: check the pack yourself when in doubt.
 
 ## Build
 

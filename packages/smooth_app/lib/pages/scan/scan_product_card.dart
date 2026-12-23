@@ -26,7 +26,7 @@ class ScanProductCardFound extends StatelessWidget {
     final ProductPreferences productPreferences = context
         .watch<ProductPreferences>();
     final HalalResult halal = watchHalalProduct(context, product);
-    final HalalStyle halalStyle = HalalStyle.of(halal.verdict);
+    final HalalStyle halalStyle = HalalStyle.of(halal);
 
     return GestureDetector(
       onTap: () => _openProductPage(context),

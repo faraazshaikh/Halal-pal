@@ -22,7 +22,21 @@ class HalalStyle {
   final Color color;
   final IconData icon;
 
-  static HalalStyle of(HalalVerdict verdict) => switch (verdict) {
+  static HalalStyle of(HalalResult result) =>
+      result.verdict == HalalVerdict.clear && result.certified
+      ? _certified
+      : ofVerdict(result.verdict);
+
+  /// "Halal" is kept for products that carry a halal label. Anything else can
+  /// at best have nothing against it in the ingredient list.
+  static const HalalStyle _certified = HalalStyle(
+    label: 'Halal',
+    subtitle: 'Has a halal label, and nothing haram was found',
+    color: Color(0xFF2E7D32),
+    icon: Icons.verified_rounded,
+  );
+
+  static HalalStyle ofVerdict(HalalVerdict verdict) => switch (verdict) {
     HalalVerdict.haram => const HalalStyle(
       label: 'Haram',
       subtitle: 'Contains haram ingredients',
@@ -36,10 +50,16 @@ class HalalStyle {
       icon: Icons.warning_amber_rounded,
     ),
     HalalVerdict.clear => const HalalStyle(
-      label: 'Halal',
-      subtitle: 'No haram or doubtful ingredients found',
+      label: 'No haram found',
+      subtitle: 'Nothing haram or doubtful in the ingredient list',
       color: Color(0xFF2E7D32),
       icon: Icons.check_rounded,
+    ),
+    HalalVerdict.unreadable => const HalalStyle(
+      label: "Can't read this list",
+      subtitle: 'Check the pack yourself: the app does not know this text',
+      color: Color(0xFF616161),
+      icon: Icons.translate_rounded,
     ),
     HalalVerdict.unknown => const HalalStyle(
       label: 'No data',
@@ -65,7 +85,7 @@ class HalalCard extends StatelessWidget {
     final bool relaxed = context.watch<UserPreferences>().halalRelaxed;
     final HalalResult result = checkHalalProduct(product, relaxed: relaxed);
     HalalReporting.trackVerdict(product.barcode, result.verdict.name);
-    final HalalStyle style = HalalStyle.of(result.verdict);
+    final HalalStyle style = HalalStyle.of(result);
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Container(
@@ -135,7 +155,7 @@ class HalalCard extends StatelessWidget {
                                   : Icons.circle_outlined,
                               size: 10,
                               color: finding.counted
-                                  ? HalalStyle.of(finding.verdict).color
+                                  ? HalalStyle.ofVerdict(finding.verdict).color
                                   : Colors.white70,
                             ),
                           ),
@@ -154,6 +174,18 @@ class HalalCard extends StatelessWidget {
                       ),
                     ),
                 ],
+              ),
+            ),
+          ],
+          if (!result.fullyRead &&
+              result.verdict == HalalVerdict.mushbooh) ...<Widget>[
+            const SizedBox(height: SMALL_SPACE),
+            Text(
+              'The app could not read the whole list, so there may be more. '
+              'Check the pack.',
+              style: textTheme.bodyMedium?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

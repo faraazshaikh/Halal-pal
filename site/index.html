@@ -110,9 +110,9 @@
   <div class="wrap">
     <div class="logo" aria-hidden="true">&#10003;</div>
     <h1>Halal Pal</h1>
-    <p class="tagline">Scan a barcode. See <strong>Halal, Haram or Mushbooh</strong> first, with the reason.</p>
+    <p class="tagline">Scan a barcode. See <strong>No haram found, Haram or Mushbooh</strong> first, with the reason.</p>
     <a class="btn" id="download" href="/download" rel="noopener">Download for Android</a>
-    <p class="meta" id="version">Version 1.2.0 &middot; Android 8 or newer &middot; about 80 MB</p>
+    <p class="meta" id="version">Version 1.2.1 &middot; Android 8 or newer &middot; about 80 MB</p>
   </div>
 </header>
 
@@ -143,10 +143,11 @@
     <p>Point the camera at a product barcode. The verdict shows first:</p>
     <div class="card">
       <ul class="verdicts">
-        <li><span class="chip halal">Halal</span><span>Green. No haram or doubtful ingredients found.</span></li>
+        <li><span class="chip halal">Halal</span><span>Green. The product has a halal label, and nothing haram was found.</span></li>
+        <li><span class="chip halal">No haram</span><span>Green. Nothing haram or doubtful in the ingredient list.</span></li>
         <li><span class="chip haram">Haram</span><span>Red. Contains a haram ingredient. The ingredient and the reason are shown.</span></li>
         <li><span class="chip mushbooh">Mushbooh</span><span>Amber. Doubtful, depends on the source. The ingredient and reason are shown.</span></li>
-        <li><span class="chip nodata">No data</span><span>Grey. No ingredient list, so check the pack yourself.</span></li>
+        <li><span class="chip nodata">No data</span><span>Grey. There is no ingredient list, or the app can&rsquo;t read it. Check the pack yourself.</span></li>
       </ul>
     </div>
   </section>
@@ -170,8 +171,8 @@
     <div class="card">
       <ul>
         <li>It is a helper based on the ingredient list, not a religious ruling or a halal certificate. If you&rsquo;re unsure, check the pack for a halal mark or ask a scholar.</li>
-        <li>It reads English ingredient lists only for now. Other languages are planned.</li>
-        <li>Found a wrong result? Tap <strong>Report an issue with this product</strong> in the app, or <a href="mailto:hello@intelisenselabs.com?subject=Halal%20Pal%20issue">email us</a>.</li>
+        <li>It reads English ingredient lists best. For other languages it uses the ingredient names Open Food Facts recognised, and if any are unknown it says it can&rsquo;t read the list.</li>
+        <li>Found a wrong result? Tap <strong>Wrong verdict? Report this product</strong> in the app, or <a href="mailto:hello@intelisenselabs.com?subject=Halal%20Pal%20issue">email us</a>.</li>
       </ul>
     </div>
   </section>

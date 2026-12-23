@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/helpers/halal_checker.dart';
 import 'package:smooth_app/helpers/halal_product.dart';
+import 'package:smooth_app/pages/product/halal_card.dart';
 
 void main() {
   HalalVerdict verdictOf(String? text, {List<String>? additives}) =>
@@ -27,20 +28,28 @@ void main() {
     });
 
     test('keywords match whole words only', () {
-      expect(verdictOf('Shampoo base, pigment, crumbs'), HalalVerdict.clear);
+      expect(
+        verdictOf('Wheat crumbs, pigment, ginger, portobello mushrooms'),
+        HalalVerdict.clear,
+      );
     });
 
     test('alcohol is haram, but alcohol-free and wine vinegar are not', () {
       expect(verdictOf('Water, alcohol, sugar'), HalalVerdict.haram);
-      expect(verdictOf('Water, sugar, alcohol free flavour'), HalalVerdict.clear);
+      expect(
+        verdictOf('Water, sugar, alcohol free flavour'),
+        HalalVerdict.clear,
+      );
       expect(verdictOf('Salad, white wine vinegar'), HalalVerdict.clear);
     });
 
     test('carmine and E120 are haram', () {
       expect(verdictOf('Sugar, colour (carmine)'), HalalVerdict.haram);
       expect(verdictOf('Sugar, colour (E120)'), HalalVerdict.haram);
-      expect(verdictOf('Sugar', additives: <String>['E120 - Carmine']),
-          HalalVerdict.haram);
+      expect(
+        verdictOf('Sugar', additives: <String>['E120 - Carmine']),
+        HalalVerdict.haram,
+      );
     });
 
     test('gelatin with no source is haram, with a source is mushbooh', () {
@@ -219,6 +228,231 @@ void main() {
         ).verdict,
         HalalVerdict.clear,
       );
+    });
+  });
+
+  // Findings of the audit of 23 December 2026.
+  group('lists the app cannot read are never fine', () {
+    test('other languages', () {
+      for (final String text in <String>[
+        'Schweinefleisch, Speck, Salz, Gewürze',
+        'Viande de porc (85%), eau, sel, dextrose',
+        'Mięso wieprzowe 90%, sól, przyprawy',
+        'Carne de cerdo, sal',
+        'Zucker, Glukosesirup, Speisegelatine',
+        'لحم خنزير، ملح',
+        'सूअर का मांस, नमक',
+      ]) {
+        expect(verdictOf(text), HalalVerdict.haram, reason: text);
+      }
+      for (final String text in <String>[
+        'Zucker, Weizenmehl, Salz',
+        'Lactosérum en poudre, sucre',
+        'carbonate de calcium',
+        'Woda, cukier, sól',
+      ]) {
+        expect(verdictOf(text), HalalVerdict.unreadable, reason: text);
+      }
+    });
+
+    test('text that is not an ingredient list', () {
+      for (final String text in <String>['see pack', 'unknown']) {
+        expect(verdictOf(text), HalalVerdict.unreadable, reason: text);
+      }
+      for (final String text in <String>['.', '-', '12345', 'N/A']) {
+        expect(verdictOf(text), HalalVerdict.unknown, reason: text);
+      }
+      // Additives alone do not make a list.
+      expect(
+        verdictOf(null, additives: <String>['E330']),
+        HalalVerdict.unknown,
+      );
+    });
+
+    test('Relaxed does not turn an unread list green', () {
+      final HalalResult r = checkHalal(
+        ingredientsText: 'Zucker, Weizenmehl, E471',
+        relaxed: true,
+      );
+      expect(r.verdict, HalalVerdict.unreadable);
+      expect(r.fullyRead, isFalse);
+    });
+
+    test('an English text decides when there is one', () {
+      expect(
+        checkHalal(
+          ingredientsText: 'Zucker, Salz',
+          otherTexts: <String>['Sugar, salt'],
+        ).verdict,
+        HalalVerdict.clear,
+      );
+      expect(
+        checkHalal(
+          ingredientsText: 'Sugar, salt',
+          otherTexts: <String>['Sucre, porc'],
+        ).verdict,
+        HalalVerdict.haram,
+      );
+    });
+
+    test('ordinary English lists are read', () {
+      for (final String text in <String>[
+        'Water',
+        'Quinoa',
+        'Medjool dates',
+        'Whole Grain Oats (100%)',
+        'Tomatoes (34%), Water, Sugar, Spirit Vinegar, Modified Cornflour, '
+            'Salt, Spice Extracts, Herb Extract',
+        'Chickpeas, water, salt, tahini, garlic, lemon juice',
+        'Basmati rice, turmeric, cumin seeds, green chillies',
+      ]) {
+        expect(verdictOf(text), HalalVerdict.clear, reason: text);
+      }
+    });
+  });
+
+  group('context of a word', () {
+    test('plurals and more names', () {
+      for (final String text in <String>[
+        'Colour: carmines, sugar',
+        'Red wines, sugar',
+        'Cooked hams, water',
+        'Black pudding, salt',
+        'Gin, sugar',
+        'Port, sugar',
+        'Dry cider, sugar',
+        'Prosecco, sugar',
+        'Mortadella, salt',
+        'Gelatins, sugar',
+      ]) {
+        expect(verdictOf(text), HalalVerdict.haram, reason: text);
+      }
+      for (final String text in <String>[
+        'Mono- and di-glycerides of fatty acids, flour',
+        'Milk, salt, enzymes',
+        'Parmesan, salt',
+        'Sausages, salt',
+        'Goose fat, salt',
+        'Emulsifiers: lecithins, sugar',
+      ]) {
+        expect(verdictOf(text), HalalVerdict.mushbooh, reason: text);
+      }
+    });
+
+    test('"not halal" is not "halal"', () {
+      expect(verdictOf('Chicken (not halal), salt'), HalalVerdict.haram);
+      expect(verdictOf('Beef (non-halal), salt'), HalalVerdict.haram);
+      expect(verdictOf('Beef 50%, halal chicken 50%'), HalalVerdict.mushbooh);
+      expect(verdictOf('Halal meat (beef, lamb), salt'), HalalVerdict.clear);
+    });
+
+    test('only the same ingredient can state the source', () {
+      expect(
+        verdictOf('Sugar, vegetable oil, gelatin, citric acid'),
+        HalalVerdict.haram,
+      );
+      expect(
+        verdictOf('Gelatin, plant concentrates, sugar'),
+        HalalVerdict.haram,
+      );
+      expect(verdictOf('Collagen, fish oil'), HalalVerdict.mushbooh);
+    });
+
+    test('things that are not there are not flagged', () {
+      for (final String text in <String>[
+        'Sherry vinegar, salt',
+        'Champagne vinegar, salt',
+        'Sugar, contains no pork',
+        'Sugar, no alcohol',
+        'Sugar, alcohol: 0%',
+        'Sugar, gelatin free',
+        'Sugar alcohol (xylitol), water',
+        'Vegetarian bacon bits (soya), salt',
+        'Apricots from Turkey',
+        'Wheat flour, salt. e 120 g',
+      ]) {
+        expect(verdictOf(text), HalalVerdict.clear, reason: text);
+      }
+      expect(verdictOf('Turkey ham, salt'), HalalVerdict.mushbooh);
+      expect(verdictOf('White wine and vinegar'), HalalVerdict.haram);
+    });
+
+    test('cheese is doubtful unless the rennet is stated', () {
+      expect(verdictOf('Cheese (milk), salt'), HalalVerdict.mushbooh);
+      expect(
+        verdictOf('Cheese (milk, microbial rennet), salt'),
+        HalalVerdict.clear,
+      );
+    });
+  });
+
+  group('E-numbers', () {
+    test('are read in all the usual spellings', () {
+      expect(verdictOf('Sugar, E428'), HalalVerdict.haram);
+      expect(verdictOf('Sugar, colour INS 120'), HalalVerdict.haram);
+      expect(verdictOf('Sugar, colour (120)'), HalalVerdict.haram);
+      expect(verdictOf('Sugar, E120(ii)'), HalalVerdict.haram);
+      expect(verdictOf('Flour, emulsifiers (322, 471)'), HalalVerdict.mushbooh);
+      expect(verdictOf('Flour, E472(e)'), HalalVerdict.mushbooh);
+      expect(verdictOf('Flour, E472'), HalalVerdict.mushbooh);
+    });
+
+    test('added by the database do not overrule the label', () {
+      expect(
+        verdictOf('Sugar, soya lecithin', additives: <String>['E322', 'E322i']),
+        HalalVerdict.clear,
+      );
+      expect(
+        verdictOf('Sugar, salt', additives: <String>['E322']),
+        HalalVerdict.mushbooh,
+      );
+    });
+  });
+
+  group('labels and wording', () {
+    test('a label that denies halal never counts', () {
+      for (final String tag in <String>[
+        'fr:pas-halal',
+        'de:nicht-halal',
+        'fr:sans-halal',
+        'en:not-suitable-for-halal-diets',
+        'en:halal-not-certified',
+      ]) {
+        expect(isHalalCertifiedByLabels(<String>[tag]), isFalse, reason: tag);
+        expect(
+          isHalalCertifiedByLabels(<String>['en:halal', tag]),
+          isFalse,
+          reason: tag,
+        );
+      }
+    });
+
+    test('"Halal" is only shown for a halal label', () {
+      final HalalResult plain = checkHalal(ingredientsText: 'Sugar, salt');
+      final HalalResult certified = checkHalal(
+        ingredientsText: 'Sugar, salt',
+        halalCertified: true,
+      );
+      final HalalResult unread = checkHalal(ingredientsText: 'Zucker, Salz');
+      expect(HalalStyle.of(plain).label, 'No haram found');
+      expect(HalalStyle.of(certified).label, 'Halal');
+      expect(HalalStyle.of(unread).label, "Can't read this list");
+      expect(
+        HalalStyle.of(unread).color,
+        HalalStyle.ofVerdict(HalalVerdict.unknown).color,
+      );
+    });
+
+    test('Relaxed covers every spelling of its items', () {
+      for (final String text in <String>[
+        'Flour, mono- and diglycerides of fatty acids',
+        'Flour, mono and di-glycerides',
+        "Sugar, confectioner's glaze",
+        'Cheese, salt',
+      ]) {
+        final HalalResult r = checkHalal(ingredientsText: text, relaxed: true);
+        expect(r.verdict, HalalVerdict.clear, reason: text);
+      }
     });
   });
 }

@@ -232,10 +232,10 @@ class AppSettingsRoot extends PreferencesRoot {
       title: 'Relaxed mode',
       subtitleText:
           'Off (Strict): every doubtful ingredient makes a product Mushbooh. '
-          'On: emulsifiers, glycerol, lecithin, stearates, whey, shellac and '
-          'wine tartrates no longer count, as they are usually plant-based or '
-          'widely accepted. They are still listed. Meat, animal fat, gelatin, '
-          'enzymes, flavourings and alcohol always count.',
+          'On: emulsifiers, glycerol, lecithin, stearates, whey, cheese, '
+          'unnamed enzymes, shellac and wine tartrates no longer count. They '
+          'are still listed. Meat, animal fat, gelatin, rennet, flavourings '
+          'and alcohol always count.',
       state: userPreferences.halalRelaxed,
       onToggle: (bool value) => userPreferences.setHalalRelaxed(value),
     );

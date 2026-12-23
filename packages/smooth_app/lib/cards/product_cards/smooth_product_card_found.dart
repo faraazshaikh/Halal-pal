@@ -35,7 +35,7 @@ class SmoothProductCardItemFound extends StatelessWidget {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final bool light = Theme.of(context).brightness == Brightness.light;
     final HalalResult halal = watchHalalProduct(context, product);
-    final HalalStyle style = HalalStyle.of(halal.verdict);
+    final HalalStyle style = HalalStyle.of(halal);
     final Color secondary = light
         ? const Color(0xFF6D6D72)
         : const Color(0xFF98989F);

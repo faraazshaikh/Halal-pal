@@ -10,6 +10,7 @@ import 'package:smooth_app/helpers/entry_points_helper.dart';
 import 'package:smooth_app/main.dart' as app;
 import 'package:smooth_app/pages/navigator/card_to_page_transition.dart';
 import 'package:smooth_app/pages/onboarding/onboarding_flow_navigator.dart';
+import 'package:smooth_app/pages/product/halal_card.dart';
 import 'package:smooth_app/widgets/smooth_navigation_bar.dart';
 
 /// Smoke test for the real app on an Android emulator.
@@ -272,6 +273,12 @@ void main() {
         tester.getRect(find.byKey(CardToPage.clipKey).first).height,
         greaterThan(screen.height * 0.97),
         reason: 'the page must end up filling the screen',
+      );
+      // The verdict is the point of the app: it must be on the page.
+      expect(
+        find.byType(HalalCard),
+        findsWidgets,
+        reason: 'the product page shows no verdict',
       );
     });
 

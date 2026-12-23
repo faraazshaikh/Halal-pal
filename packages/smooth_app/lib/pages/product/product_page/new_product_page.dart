@@ -121,7 +121,7 @@ class ProductPageState extends State<ProductPage>
           Provider<ProductPageCompatibility>.value(
             value: ProductPageCompatibility(
               color: HalalStyle.of(
-                watchHalalProduct(context, upToDateProduct).verdict,
+                watchHalalProduct(context, upToDateProduct),
               ).color,
               matchedProductV2: matchedProductV2,
             ),

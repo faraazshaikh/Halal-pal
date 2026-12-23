@@ -1,0 +1,4617 @@
+{
+ "_about": "Names of pork, alcohol, gelatin and blood ingredients in the Open Food Facts ingredient list (https://world.openfoodfacts.org), under the Open Database License. The app must never show any of them as fine.",
+ "groups": {
+  "pork": {
+   "af": [
+    "Couenne"
+   ],
+   "an": [
+    "Couenne"
+   ],
+   "ar": [
+    "باكون",
+    "قشرة لحم الخنزير"
+   ],
+   "be": [
+    "Бекон",
+    "Скварка"
+   ],
+   "bg": [
+    "Пръжки",
+    "Сланина",
+    "задушено свинско месо",
+    "мляно свинско месо",
+    "пушен бекон",
+    "свинска кайма",
+    "свинска кожа",
+    "свинска плешка",
+    "свинска шунка",
+    "свински бульон",
+    "свински бут",
+    "свински бъбреци",
+    "свински гърди",
+    "свински език",
+    "свински желатин",
+    "свински кожички",
+    "свински колаген",
+    "свински котлет",
+    "свински сърца",
+    "свински черен дроб",
+    "свинско",
+    "свинско контрафиле",
+    "свинско месо",
+    "свинско месо от бут",
+    "свинско месо от врат",
+    "свинско механично отделено месо",
+    "свинско рамо",
+    "свинско сърце",
+    "свинско филе",
+    "свинско шкембе",
+    "смляна свинска кайма",
+    "сурова свинска плешка",
+    "шунка"
+   ],
+   "bn": [
+    "শূকরচর্ম"
+   ],
+   "br": [
+    "Couenne",
+    "Kig-sall",
+    "lardez"
+   ],
+   "ca": [
+    "Carn de porc",
+    "Llom de porc",
+    "Porc",
+    "cama de porc",
+    "cansalada",
+    "cansalada de porc",
+    "cansalada fumada",
+    "cansalada fumat fregit",
+    "cansalda de por fumat",
+    "cap de porc",
+    "carn picada de porc",
+    "cor de porc",
+    "costelles de porc",
+    "estofat de porc",
+    "fetge de porc",
+    "galets",
+    "galtes",
+    "galtes de porc",
+    "gelatina de porc",
+    "llardó",
+    "llengua de por",
+    "magre de porc",
+    "papada",
+    "papada de porc",
+    "pernil",
+    "pernil cru",
+    "pernil cuit",
+    "pernil cuit de qualitat superior",
+    "pernil de porc",
+    "pernil serrà",
+    "porc cuit",
+    "porc curat",
+    "porc curat i precuit",
+    "ronyons de porc"
+   ],
+   "co": [
+    "coghja"
+   ],
+   "cs": [
+    "Vepřové",
+    "Vepřové maso",
+    "slanina",
+    "vepřová",
+    "vepřová játra",
+    "vepřové kůže",
+    "vepřový",
+    "vepřový vývar",
+    "vývar z vepřového masa",
+    "škvarky"
+   ],
+   "cv": [
+    "Бекон"
+   ],
+   "cy": [
+    "Bacwn",
+    "Couenne"
+   ],
+   "da": [
+    "Bacon",
+    "Slag",
+    "Svin",
+    "brystflæsk",
+    "flæskesvær",
+    "grisekød",
+    "kogt skinke",
+    "skinke",
+    "svin gelatine",
+    "svinekød",
+    "svinelever",
+    "svinemørbrad"
+   ],
+   "de": [
+    "Delikatess Kochschinken",
+    "Italiänischer Rohschinken",
+    "Kochschinken",
+    "Nebenprodukt aus Schweinefleisch",
+    "Rohschinken",
+    "Schinken",
+    "Schwarte",
+    "Schwarten",
+    "Schwein",
+    "Schweinebacke",
+    "Schweinebacken",
+    "Schweinebauch",
+    "Schweineblut",
+    "Schweinebrust",
+    "Schweinebug",
+    "Schweinebäckchen",
+    "Schweinedarm",
+    "Schweinefilet",
+    "Schweinefleisch",
+    "Schweinefleischbrühe",
+    "Schweinegehacktes",
+    "Schweinegelatine",
+    "Schweinehackfleisch",
+    "Schweinehaut",
+    "Schweineherz",
+    "Schweinekeule",
+    "Schweineknochen",
+    "Schweineleber",
+    "Schweinelende",
+    "Schweineniere",
+    "Schweinenieren",
+    "Schweinepfoten",
+    "Schweinesaitling",
+    "Schweineschenkel",
+    "Schweineschulter",
+    "Schweineschwarte",
+    "Schweineschwarten",
+    "Schweinespeck",
+    "Schweinevorderhaxe",
+    "Schweinezunge",
+    "Schweinfleisch",
+    "Serrano Rohschinken",
+    "Speck",
+    "Speckstreifen",
+    "Speckwürfel",
+    "Speckwürfel gekocht und geräuchert",
+    "Wamme",
+    "britischer Schinken",
+    "britischer Schweinebauch",
+    "britisches Schweinefleisch",
+    "gekochte Speckwürfel",
+    "gekochter Schinken",
+    "geräucherte Speckwürfel",
+    "geräucherter Schinken mit natürlichen Säften",
+    "geräucherter Speck",
+    "geschmortes Schweinefleisch",
+    "getrocknete Schweinebrühe",
+    "getrocknete Schweinefleischbrühe",
+    "mageres Schweinefleisch",
+    "mechanisch separiertes Schweinefleisch",
+    "schweinekamm",
+    "schweineschnitzel"
+   ],
+   "el": [
+    "Μπέικον",
+    "κρέας χοιρινό",
+    "χοιρινό",
+    "χοιρινό κρέας",
+    "χοιρινό στήθος"
+   ],
+   "en": [
+    "Bayonne ham",
+    "Cooked pork filet mignon",
+    "Cooked pork loin",
+    "Cooked pork rack",
+    "Cooked pork roast",
+    "Coppa",
+    "Grilled pork chop",
+    "Ham in cube",
+    "Italian raw ham",
+    "Pork chops",
+    "Pork filet mignon",
+    "Pork knuckle",
+    "Pork shank",
+    "Pork spare-ribs",
+    "Serrano raw ham",
+    "acorn fed iberian pig",
+    "bacon",
+    "boston butt",
+    "british and irish pork",
+    "british ham",
+    "british outdoor bred pork",
+    "british pork",
+    "british pork belly",
+    "chipolata slim sausage",
+    "cooked ham",
+    "cooked lardoons",
+    "dehydrated pork broth",
+    "dewlap",
+    "dry-cured Parma ham",
+    "dry-cured Serrano ham",
+    "dry-cured ham",
+    "guanciale",
+    "ham",
+    "hog casing",
+    "hog casings",
+    "iberian pork",
+    "iberian pork meat",
+    "irish pork",
+    "lardon",
+    "lardoon",
+    "lean pork",
+    "mechanically separated meat of pork",
+    "minced pork",
+    "pig cheek",
+    "pig snout",
+    "pigs blood",
+    "pigs trotters",
+    "pork",
+    "pork bellies",
+    "pork belly",
+    "pork bone",
+    "pork breast",
+    "pork broth",
+    "pork by-product",
+    "pork casing",
+    "pork caul",
+    "pork caul fat",
+    "pork collagen",
+    "pork cutlet",
+    "pork drinde",
+    "pork fillet",
+    "pork fond",
+    "pork gelatin",
+    "pork gut",
+    "pork ham",
+    "pork heart",
+    "pork kidney",
+    "pork leg",
+    "pork liver",
+    "pork loin",
+    "pork meat",
+    "pork minute steak",
+    "pork offal",
+    "pork rack",
+    "pork rib",
+    "pork ribs",
+    "pork rind",
+    "pork shoulder",
+    "pork skin",
+    "pork stock",
+    "pork stock powder",
+    "pork tenderloin",
+    "pork tongue",
+    "pork tripe",
+    "raw ham",
+    "raw lean pork tenderloin",
+    "raw pork ham escalope",
+    "raw pork loin",
+    "raw pork shoulder",
+    "sausage meat",
+    "smoked bacon",
+    "smoked cooked lardoons",
+    "smoked cured ham",
+    "smoked ham with natural juices",
+    "smoked lardoons",
+    "smoked pork belly",
+    "smoked pork shoulder blade",
+    "spare ribs",
+    "stewed pork",
+    "superior cooked ham",
+    "swine",
+    "unprepared canadian bacon"
+   ],
+   "eo": [
+    "fritita porkhaŭtaĵo",
+    "lardo",
+    "porka hepataĵo",
+    "porkventraĵo"
+   ],
+   "es": [
+    "Lomo de cerdo",
+    "Subproducto de cerdo",
+    "Tocino ahumado",
+    "Tripa de cerdo",
+    "bacon",
+    "cabeza de cerdo",
+    "caldo de cerdo",
+    "carilleras de cerdo",
+    "carne de cerdo",
+    "carne de cerdo separada mecánicamente",
+    "carne picada de cerdo",
+    "carrillada de cerdo",
+    "cea",
+    "cerdo",
+    "cerdo cocido",
+    "cerdo curado",
+    "cerdo curado y precocido",
+    "cerdo de bellota ibéric",
+    "chicharrón",
+    "corazón de cerdo",
+    "costillas de cerdo",
+    "estofado de cerdo",
+    "gelatina de cerdo",
+    "higado de cerdo",
+    "hueso de cerdo",
+    "jamón",
+    "jamón cocido",
+    "jamón cocido de calidad superior",
+    "jamón crudo",
+    "jamón de cerdo",
+    "jamón serrano",
+    "lengua de cerdo",
+    "magra de cerdo",
+    "magro",
+    "magro de cerdo",
+    "mechar",
+    "mechas de tocino",
+    "mechas de tocino ahumadas",
+    "mechas de tocino cocidas",
+    "morro",
+    "morro de cerdo",
+    "paleta de cerdo",
+    "panceta",
+    "panceta ahumada de cerdo",
+    "panceta de cerdo",
+    "panceta de cerdo ahumada",
+    "panza de cerdo",
+    "papada",
+    "papada de cerdo",
+    "patas de cerdo",
+    "pierna de cerdo",
+    "riñones de cerdo",
+    "sangre de cerdo",
+    "tocineta",
+    "tocino",
+    "tocino ahumado frito",
+    "tocino de hígado de cerdo",
+    "tripa natural de cerdo",
+    "tripa natural de cerdo de calibre estrecho"
+   ],
+   "et": [
+    "seakamar",
+    "sealiha"
+   ],
+   "eu": [
+    "Hirugihar",
+    "gantxigor",
+    "txerri-solomo"
+   ],
+   "fa": [
+    "بیکن"
+   ],
+   "fi": [
+    "Pekoni",
+    "Porsaan rinta",
+    "Superior keittokinkku",
+    "haudutettu sianliha",
+    "kamara",
+    "keittokinkku",
+    "kinkku",
+    "kinkkua",
+    "kypsennetty kinkku",
+    "liivate siasta",
+    "porsaan lapa",
+    "porsaan sisäfilee",
+    "porsaan suolessa",
+    "porsaanfilee",
+    "porsaankinkku",
+    "porsaankylki",
+    "porsaanleike",
+    "porsaanliha",
+    "porsaanlihaa",
+    "porsaansuoli",
+    "raakakinkku",
+    "savupekoni",
+    "savustettu pekoni",
+    "sian",
+    "sian etujalka",
+    "sian kieli",
+    "sian liivate",
+    "sian munuaiset",
+    "sian veri",
+    "siankinkku",
+    "sianliha",
+    "sianlihaa",
+    "sianlihan sivutuote",
+    "sianlihasta saatava sivutuote",
+    "sianmaksa",
+    "sianniska",
+    "siansuoli",
+    "siasta",
+    "sika",
+    "sikagelatiini",
+    "sikaliivate",
+    "viljaporsaanliha"
+   ],
+   "fr": [
+    "Carré de porc cuit",
+    "Coppa",
+    "Côte de porc grillée",
+    "Côtes de porc",
+    "Dés de jambon",
+    "Epaule séchée de porc",
+    "Filet mignon de porc cuit",
+    "Jambon de Bayonne",
+    "Joue de cochon",
+    "Longe de porc cuite",
+    "Peau de porc",
+    "Rôti de porc cuit",
+    "Travers de porc",
+    "Viande de porc hachée",
+    "bacon",
+    "bacon canadien non préparé",
+    "barde",
+    "barde de porc",
+    "bouillon de porc",
+    "bouillon de porc déshydraté",
+    "boyau de porc",
+    "boyau de porc naturel",
+    "boyau naturel de porc",
+    "boyau naturel de porc comestible",
+    "carré",
+    "carré de porc",
+    "chair à saucisse",
+    "chipolatas",
+    "chipolatas aux herbes",
+    "coeur de porc",
+    "couenne",
+    "couenne de porc",
+    "couenne et gras de porc",
+    "couennes",
+    "couennes de porc",
+    "crépine",
+    "crépine de porc",
+    "cuisse de porc",
+    "escalope de porc",
+    "escalope de porc crue",
+    "fanon",
+    "filet de porc",
+    "filet de porc cru",
+    "filet et pointe de porc",
+    "filet mignon de porc",
+    "foie de porc",
+    "fond de porc",
+    "gorge de porc",
+    "graisse de porc",
+    "gras et couenne de porc",
+    "gélatine de porc",
+    "gélatine porcine",
+    "jambon",
+    "jambon cru",
+    "jambon cru de Serrano",
+    "jambon cru fumé",
+    "jambon cru italien",
+    "jambon cuit",
+    "jambon cuit choix",
+    "jambon cuit choix fumé",
+    "jambon cuit de qualité supérieure avec couenne jambon de porc",
+    "jambon cuit standard",
+    "jambon cuit supérieur",
+    "jambon de porc",
+    "jambon de porc frais",
+    "jambon de porc français",
+    "jambon de porc issu d'animaux nourris sans ogm",
+    "jambon frais de porc",
+    "jambon sec",
+    "jambon sec Serrano",
+    "jambon sec de Parme",
+    "jambon serrano",
+    "jambonneau",
+    "jambonneau de porc",
+    "jambons serrano",
+    "jarret avant de porc",
+    "jarret de porc",
+    "jarret de porc désossé",
+    "jarrets de porc",
+    "jarrets de porc désossés",
+    "langue de porc",
+    "lard",
+    "lard de porc",
+    "lard fumé",
+    "lardon fumé",
+    "lardons",
+    "lardons cuits",
+    "lardons cuits fumés",
+    "lardons cuits fumés rissolés",
+    "lardons fumés",
+    "lardons supérieurs",
+    "longe de porc",
+    "longe de porc traitée en salaison",
+    "longue de porc crue",
+    "maigre de porc",
+    "maigre de tête de porc",
+    "maigre et gras de porc",
+    "morceaux de tête de porc",
+    "museau de porc",
+    "noix de jambon de porc",
+    "os de porc",
+    "palette de porc",
+    "palette de porc fumée",
+    "palette fumée",
+    "palettes de porc fumées",
+    "palettes fumées",
+    "pièces de tête de porc",
+    "plasma de porc",
+    "poitrine de porc",
+    "poitrine de porc fumée",
+    "porc",
+    "porc britannique",
+    "porc ibérique",
+    "porc ibérique nourri aux glands",
+    "porc épaule crue",
+    "protéines de sang de porc",
+    "rognons de porc",
+    "rogons de porc",
+    "rosettte de lyon",
+    "sang de porc",
+    "sang frais de porc",
+    "sous-produit du porc",
+    "tissu conjonctif de porc",
+    "tripes de porc",
+    "tête de porc",
+    "ventre de porc",
+    "ventrèche",
+    "ventrêche",
+    "viande de porc",
+    "viande de porc cuite",
+    "viande de porc ibérique",
+    "viande de porc séparée mécaniquement",
+    "viande de porc traitée en salaison",
+    "viande de porc traitée en salaison et précuite",
+    "viande de tête de porc",
+    "viande et gras de porc",
+    "viande porc",
+    "viande séparée mécaniquement de porc",
+    "viandes de porc à l'étouffée",
+    "échine de porc",
+    "épaule de porc",
+    "épaule de porc crue"
+   ],
+   "ga": [
+    "Bagún",
+    "Couenne",
+    "bolg muiceola"
+   ],
+   "gd": [
+    "Couenne"
+   ],
+   "gl": [
+    "Couenne",
+    "Touciño",
+    "lombo de porco"
+   ],
+   "gn": [
+    "chicharõ"
+   ],
+   "he": [
+    "חזיר",
+    "לארדון",
+    "קותל חזיר"
+   ],
+   "hi": [
+    "पोर्क का छिलका"
+   ],
+   "hr": [
+    "bajon šunka",
+    "bostonska guza",
+    "britanska svinjetina",
+    "britanska svinjska potrbušina",
+    "britanska šunka",
+    "chipolata tanka kobasica",
+    "coppa",
+    "dehidrirana svinjska juha",
+    "dimljena pršuta",
+    "dimljena slanina",
+    "dimljena svinjska potrbušina",
+    "dimljeni kuhani lardoons",
+    "dimljeni lonci",
+    "iberijska svinja hranjena žirom",
+    "kuhana svinjska rešetka",
+    "kuhana šunka",
+    "kuhane masnice",
+    "kuhani lungić",
+    "kuhani svinjski file mignon",
+    "kuhano svinjsko pečenje",
+    "mehanički odvojena svinjetina",
+    "meso od svinjetine",
+    "mljevena svinjetina",
+    "nemasna svinjetina",
+    "pirjana svinjetina",
+    "podvornica",
+    "pršut",
+    "pršuta s prirodnim sokovima",
+    "serrano sirova šunka",
+    "sirova svinjska lopatica",
+    "sirova svinjska šunka escalope",
+    "sirova šunka",
+    "sirovi lungić",
+    "sirovi nemasni svinjski file",
+    "slanina",
+    "strojno otkošteno svinjsko meso",
+    "sušena parma šunka",
+    "sušena serrano šunka",
+    "svinje kasači",
+    "svinjetina",
+    "svinjetina mesa",
+    "svinjska jetra",
+    "svinjska koljenica",
+    "svinjska kost",
+    "svinjska koža",
+    "svinjska krv",
+    "svinjska lopatica",
+    "svinjska njuška",
+    "svinjska noga",
+    "svinjska potrbušina",
+    "svinjska prsa",
+    "svinjska rebra",
+    "svinjska želatina",
+    "svinjske iznutrice",
+    "svinjske kožice",
+    "svinjski bubreg",
+    "svinjski but",
+    "svinjski file",
+    "svinjski file mignon",
+    "svinjski fond",
+    "svinjski jezik",
+    "svinjski kolagen",
+    "svinjski kotlet",
+    "svinjski kotlet na žaru",
+    "svinjski minutni odrezak",
+    "svinjski nusproizvod",
+    "svinjski obraz",
+    "svinjski odresci",
+    "svinjski temeljac",
+    "svinjsko masno",
+    "svinjsko meso",
+    "svinjsko meso I kategorije",
+    "svinjsko meso od buta",
+    "svinjsko srce",
+    "talijanska sirova šunka",
+    "vezivno tkivo",
+    "vrhunska kuhana šunka",
+    "čvarci",
+    "šunka",
+    "šunka kockice",
+    "šunka u kockama"
+   ],
+   "ht": [
+    "La"
+   ],
+   "hu": [
+    "bacon",
+    "bacon szalonna",
+    "császárszalonna",
+    "disznó",
+    "disznóbél",
+    "disznóhús",
+    "disznónyelv",
+    "füstölt bacon",
+    "füstölt bacon szalonna",
+    "főtt sonka",
+    "malac",
+    "sertés",
+    "sertésbél",
+    "sertésbőr",
+    "sertésbőrke",
+    "sertéshús",
+    "sertéslábszár",
+    "sertésmáj",
+    "sertésnyelv",
+    "sertésvese",
+    "sertészselatin",
+    "sonka",
+    "szalonna",
+    "szalonnabőr"
+   ],
+   "ia": [
+    "Couenne"
+   ],
+   "id": [
+    "Babi has dalam",
+    "Bacon",
+    "Couenne",
+    "hati babi"
+   ],
+   "ie": [
+    "Couenne"
+   ],
+   "io": [
+    "Couenne",
+    "Lardo"
+   ],
+   "is": [
+    "Beikon",
+    "Couenne"
+   ],
+   "it": [
+    "Ciccioli",
+    "Lardi affumicati",
+    "Lardo",
+    "Petto di maiale",
+    "Prodotto con maiale",
+    "arrosto di maiale cotto",
+    "bacon",
+    "brodo di maiale",
+    "brodo di maiale disidratato",
+    "budello di maiale",
+    "capocollo",
+    "carne di maiale",
+    "carne di maiale macinata",
+    "carne di maiale magra",
+    "carne di maiale separata meccanicamente",
+    "carne di suino",
+    "carne suina",
+    "carré di maiale cotto",
+    "coppa",
+    "coscia di maiale",
+    "coscia di suino",
+    "coscia suina",
+    "costoletta di maiale",
+    "costoletta di maiale alla griglia",
+    "costolette di maiale",
+    "cotenna",
+    "cotenne",
+    "cuore di maiale",
+    "fegato di maiale",
+    "filetto di maiale",
+    "filetto di maiale magro crudo",
+    "filetto mignon di maiale",
+    "filetto mignon di maiale cotto",
+    "fondo di maiale",
+    "frattaglie di maiale",
+    "gelatina di maiale",
+    "giogaia",
+    "guanciale di maiale",
+    "lardo affumicato",
+    "lardo cotto",
+    "lardo cotto affumicato",
+    "lingua di maiale",
+    "lombo di maiale cotto",
+    "lombo di maiale crudo",
+    "lonza di maiale",
+    "maiale britannico",
+    "maiale iberico allevato a ghiande",
+    "maiale in umido",
+    "minuta bistecca di maiale",
+    "muso di maiale",
+    "osso di maiale",
+    "pancetta",
+    "pancetta affumicata",
+    "pancetta di maiale",
+    "pancetta di maiale britannica",
+    "pancetta di suino",
+    "pancetta suina",
+    "pelle di maiale",
+    "prosciutto",
+    "prosciutto a cubetti",
+    "prosciutto affumicato con succhi naturali",
+    "prosciutto britannico",
+    "prosciutto cotto",
+    "prosciutto cotto Superiore",
+    "prosciutto crudo",
+    "prosciutto crudo affumicato",
+    "prosciutto crudo italiano",
+    "prosciutto crudo serrano",
+    "prosciutto di Bayonne",
+    "rene di maiale",
+    "reni di maiale",
+    "salsiccia Chipolata sottile",
+    "sangue di maiale",
+    "scaloppina di prosciutto crudo di suino",
+    "spalla di maiale",
+    "spalla di maiale cruda",
+    "speck",
+    "stinco di maiale",
+    "suino",
+    "trippa di maiale",
+    "zampe di maiale"
+   ],
+   "ja": [
+    "ぶたにく",
+    "ぶた肉",
+    "ハム",
+    "ベーコン",
+    "ポーク",
+    "ポークブイヨン",
+    "ポークベリー",
+    "ポーク・スクラッチング",
+    "ラードン",
+    "豚",
+    "豚にく",
+    "豚肉",
+    "豚肝臓"
+   ],
+   "jv": [
+    "Babi has jero",
+    "weteng babi"
+   ],
+   "kk": [
+    "Бекон"
+   ],
+   "kn": [
+    "Couenne"
+   ],
+   "ko": [
+    "돼지 껍데기",
+    "등심",
+    "목살",
+    "베이컨",
+    "삼겹살",
+    "포크 커틀릿"
+   ],
+   "la": [
+    "Tergilla"
+   ],
+   "lb": [
+    "Couenne"
+   ],
+   "li": [
+    "Zjwaasj"
+   ],
+   "lt": [
+    "Spirgai",
+    "kiauliena",
+    "kiaulienos kumpis",
+    "kiaulienos mentis",
+    "kiaulienos mentė",
+    "kiaulienos mėsa",
+    "kiaulienos nugarinė",
+    "kiaulienos želatina"
+   ],
+   "lv": [
+    "cūkgaļa",
+    "cūku speķis",
+    "speķis",
+    "šķiņķis"
+   ],
+   "mg": [
+    "Couenne"
+   ],
+   "mk": [
+    "Џимиринки",
+    "Сланина"
+   ],
+   "ml": [
+    "പന്നിയിറച്ചി"
+   ],
+   "mo": [
+    "Bacon"
+   ],
+   "ms": [
+    "Couenne"
+   ],
+   "nb": [
+    "bacon",
+    "flesk",
+    "fleskesvor",
+    "kjøtt av svin",
+    "sideflesk av svin",
+    "skinke",
+    "spekk",
+    "svin",
+    "svinekjøtt",
+    "svinelever",
+    "svor"
+   ],
+   "nl": [
+    "Italiaanse rauwe ham",
+    "Varkens borst",
+    "Varkensvlees",
+    "Varkensvleesbijproduct",
+    "buikspek",
+    "gekookte ham",
+    "gerookt spek",
+    "gerookt varkensbuik",
+    "gerookte spek",
+    "gerookte spekjes",
+    "ham",
+    "mechanisch gescheiden varkensvlees",
+    "rauwe ham",
+    "spek",
+    "spekjes",
+    "spekreepjes",
+    "varken",
+    "varkencollageen",
+    "varkensbindweefsel",
+    "varkensbuik",
+    "varkenscollageen",
+    "varkensdarm",
+    "varkensgelatine",
+    "varkenslever",
+    "varkensnier",
+    "varkensnieren",
+    "varkensschenkel",
+    "varkensspek",
+    "varkenstong",
+    "varkenszwoerd",
+    "zwoerd"
+   ],
+   "nn": [
+    "Couenne",
+    "flesk"
+   ],
+   "no": [
+    "svinelever"
+   ],
+   "oc": [
+    "Couenne"
+   ],
+   "or": [
+    "ପୋର୍କ ଚମଡା"
+   ],
+   "pa": [
+    "ਪੋਰਕ ਦਾ ਛਿਲਕਾ",
+    "ਬੇਕਨ"
+   ],
+   "pl": [
+    "Boczek",
+    "Polędwiczka",
+    "Wieprzowina",
+    "boczek wieprzowy",
+    "golonka wieprzowa",
+    "jelita wieprzowe",
+    "jelito wieprzowe",
+    "karkówka",
+    "karkówka wieprzowa",
+    "kolagen wieprzowy",
+    "mięso oddzielone mechanicznie wieprzowe",
+    "mięso wieprzowe",
+    "mięso wieprzowe z szynki",
+    "mięso wieprzowe z łopatki",
+    "mięso z szynki wieprzowej",
+    "podgardle wieprzowe",
+    "podroby wieprzowe",
+    "schab wieprzowy",
+    "serca wieprzowe",
+    "serce wieprzowe",
+    "skwarki",
+    "skórki wieprzowe",
+    "skóry wieprzowe",
+    "szynka",
+    "szynka wieprzowa",
+    "szynki",
+    "szynki wieprzowej",
+    "wieprzowa",
+    "wieprzowe",
+    "wieprzowina oddzialona mechanicznie",
+    "wieprzowy",
+    "wątroba wieprzowa",
+    "żeberka wieprzowe",
+    "żelatyna spożywcza wieprzowa",
+    "żelatyna wieprzowa",
+    "żelatynę wieprzową",
+    "żołądki wieprzowe"
+   ],
+   "pt": [
+    "Gelatina de porco",
+    "Porco",
+    "carne da perna de suíno",
+    "carne de porco",
+    "carne de suíno",
+    "courato",
+    "couratos",
+    "entremeada",
+    "entremeada de porco",
+    "entremeada de suíno",
+    "fiambre",
+    "fiambre cozinhado",
+    "gordura de suíno",
+    "gorduras de suíno",
+    "lombo",
+    "língua de porco",
+    "lípido de suíno",
+    "lípidos de suíno",
+    "perna de porco",
+    "perna de suíno",
+    "presunto",
+    "rins de porco",
+    "torresmo",
+    "toucinho",
+    "toucinho cozido",
+    "toucinho cozido fumado",
+    "toucinho fumado"
+   ],
+   "rm": [
+    "Couenne"
+   ],
+   "ro": [
+    "bacon",
+    "carne de porc",
+    "carne porc",
+    "ceafă de porc",
+    "cotlet de porc",
+    "ficat de porc",
+    "ficat porc",
+    "grasime de porc",
+    "grăsime de porc",
+    "mușchi de porc",
+    "piept de porc",
+    "piet porc",
+    "porc",
+    "pulpă de porc",
+    "șorici",
+    "șorici de porc",
+    "șuncă",
+    "șuncă de porc"
+   ],
+   "ru": [
+    "Ветчина",
+    "Свиная печень",
+    "Свинина",
+    "бекон",
+    "корейка",
+    "пашина",
+    "печень свиная",
+    "свиная вырезка",
+    "шея",
+    "шкварки",
+    "шкурка свиная"
+   ],
+   "sc": [
+    "Couenne"
+   ],
+   "sh": [
+    "Slanina"
+   ],
+   "sk": [
+    "Couenne",
+    "Slanina",
+    "bravčová pečeň",
+    "bravčové mäso",
+    "krkovička"
+   ],
+   "sl": [
+    "Slanina",
+    "ocvirki",
+    "prašičje meso",
+    "svinjska jetra",
+    "svinjsko meso"
+   ],
+   "sq": [
+    "lëkurë derri"
+   ],
+   "sr": [
+    "svinjska jetra",
+    "svinjsko meso",
+    "Чварци",
+    "сланина"
+   ],
+   "sv": [
+    "Bacon",
+    "Grislever",
+    "blod av svin",
+    "fläsk",
+    "fläskfilé",
+    "fläskkarré",
+    "fläskkött",
+    "gris",
+    "grisbog",
+    "griskött",
+    "grisschnitzel",
+    "karré",
+    "kokt skinka",
+    "kött från gris",
+    "rökt bacon",
+    "sida av gris",
+    "sidfläsk",
+    "sidfläsk av gris",
+    "skinka",
+    "skinka av gris",
+    "späck",
+    "svin blod",
+    "svinkött",
+    "svinskinka",
+    "svål",
+    "ytterfilé av gris"
+   ],
+   "sw": [
+    "Couenne"
+   ],
+   "ta": [
+    "பன்றி இறைச்சி"
+   ],
+   "th": [
+    "เบคอน",
+    "แคบหมู"
+   ],
+   "tl": [
+    "Bacon",
+    "Tsitsaron"
+   ],
+   "tr": [
+    "Domuz pastırması",
+    "domuz",
+    "domuz eti"
+   ],
+   "uk": [
+    "Бекон",
+    "Шкварки",
+    "Шпиковање меса"
+   ],
+   "ur": [
+    "بیکن"
+   ],
+   "uz": [
+    "Bekon"
+   ],
+   "vi": [
+    "Nạc thăn",
+    "Thịt muối",
+    "Tóp mỡ",
+    "thịt ba chỉ"
+   ],
+   "vo": [
+    "Couenne"
+   ],
+   "wa": [
+    "Couenne",
+    "lård"
+   ],
+   "wo": [
+    "Couenne"
+   ],
+   "xx": [
+    "guanciale"
+   ],
+   "yi": [
+    "שפעק"
+   ],
+   "zh": [
+    "上肩肉",
+    "火腿",
+    "煙肉",
+    "猪",
+    "猪肉",
+    "猪肝",
+    "猪里脊",
+    "豬柳",
+    "豬皮",
+    "豬腩"
+   ],
+   "zu": [
+    "Couenne"
+   ]
+  },
+  "alcohol": {
+   "af": [
+    "Likeur",
+    "Vonkelwyn",
+    "Witwyn",
+    "brandewyn",
+    "etanol",
+    "rooiwyn",
+    "sider",
+    "sjerrie",
+    "wyn"
+   ],
+   "ak": [
+    "Nsa"
+   ],
+   "am": [
+    "የወይን ጠጅ"
+   ],
+   "an": [
+    "Champán",
+    "Etanol",
+    "Vin",
+    "Vin de Madeira",
+    "Vin de Porto",
+    "sidra"
+   ],
+   "ar": [
+    "إيثانول",
+    "براندي",
+    "تيكيلا",
+    "جن",
+    "سيدر",
+    "شامبانيا",
+    "فيرموت",
+    "ليكير",
+    "نبيذ",
+    "نبيذ أبيض",
+    "نبيذ أحمر",
+    "نبيذ بورت",
+    "نبيذ فوار",
+    "نبيذ مارسالا",
+    "نبيذ وردي"
+   ],
+   "as": [
+    "ইথান'ল"
+   ],
+   "az": [
+    "Etanol",
+    "Likör",
+    "Portveyn",
+    "Tekila",
+    "sidr",
+    "Şampan şərabı",
+    "Şərab"
+   ],
+   "ba": [
+    "Аҡ шарап",
+    "Мараскин",
+    "Шарап",
+    "Этанол",
+    "ҡыҙыл шарап"
+   ],
+   "be": [
+    "Вермут",
+    "Джын",
+    "Кіршвасэр",
+    "Лікёр",
+    "Мадэра",
+    "Мараскіна",
+    "Марсала",
+    "Мацаванае віно",
+    "Партвейн",
+    "Пеністае віно",
+    "Тэкіла",
+    "Шампанскае",
+    "Этанол",
+    "амарэта",
+    "брэндзі",
+    "віно",
+    "сідр"
+   ],
+   "bg": [
+    "Алкохол",
+    "Бяло вино",
+    "Вермут",
+    "Джин",
+    "Етанол",
+    "Ликьор",
+    "Ликьорно вино",
+    "Мадейра",
+    "Марсала",
+    "Порто",
+    "Розе",
+    "Текила",
+    "Шампанско вино",
+    "амарето",
+    "био червено вино",
+    "бира",
+    "бренди",
+    "бял ром",
+    "вино",
+    "водка",
+    "екстракт от бяло вино",
+    "екстракт от червено вино",
+    "етилов алкохол",
+    "коняк",
+    "лимончело",
+    "оризово вино",
+    "пенливо вино",
+    "ром",
+    "сайдер",
+    "сухо бяло вино",
+    "тъмен ром",
+    "червено вино",
+    "шампанско",
+    "шери",
+    "шоколадов ликьор"
+   ],
+   "bn": [
+    "ইথানল",
+    "টাকিলা",
+    "মদ"
+   ],
+   "bo": [
+    "ཤམ་ཕེན་ཆང་།",
+    "ཨ་རག་ཉིང་ཁུ།"
+   ],
+   "br": [
+    "Etanol",
+    "Gwin",
+    "gwin jerez",
+    "muskadig",
+    "sistr"
+   ],
+   "bs": [
+    "Etanol",
+    "Liker",
+    "Tekila",
+    "Vino"
+   ],
+   "ca": [
+    "Alcohol",
+    "Etanol",
+    "Marrasquino",
+    "Vi de Madeira",
+    "Vi de Porto",
+    "Vi de Sauternes",
+    "brandi",
+    "cervesa",
+    "ginebra",
+    "licor",
+    "rom negre",
+    "sidra",
+    "tequila",
+    "vermut",
+    "vi",
+    "vi blanc",
+    "vi d'arròs",
+    "vi escumós",
+    "vi generós",
+    "vi negre",
+    "vi ranci",
+    "vi rosat",
+    "xampany",
+    "xerès"
+   ],
+   "ce": [
+    "ЧагӀар"
+   ],
+   "cs": [
+    "Alkohol",
+    "Madeira",
+    "Portské víno",
+    "Vermut",
+    "brandy",
+    "cider",
+    "ethanol",
+    "ethylalkohol",
+    "gin",
+    "likér",
+    "sekt",
+    "sherry",
+    "tequila",
+    "víno",
+    "víno Marsala",
+    "šampaňské víno"
+   ],
+   "cv": [
+    "Вермут",
+    "Джин",
+    "Мадера",
+    "Мистель",
+    "Портвейн",
+    "Сотерн",
+    "Текила",
+    "Шампанское",
+    "Эрех",
+    "мюскаде",
+    "сидр",
+    "херес"
+   ],
+   "cy": [
+    "Ethanol",
+    "Gwin gwyn",
+    "Gwirodlyn",
+    "Jin",
+    "Siampaen",
+    "Tekila",
+    "brandi",
+    "fermŵth",
+    "gwin",
+    "seidr",
+    "sieri"
+   ],
+   "da": [
+    "Champagne",
+    "Ethanol",
+    "Hedvin",
+    "Madeira",
+    "Mousserende vin",
+    "Portvin",
+    "alkohol",
+    "brandy",
+    "cider",
+    "fransk hvidvin",
+    "gin",
+    "hvid rom",
+    "hvidvin",
+    "hvidvin fra Frankrig",
+    "likør",
+    "mørk rom",
+    "rom",
+    "rosévin",
+    "rødvin",
+    "rødvin fra Frankrig",
+    "sherry",
+    "tequila",
+    "tør hvidvin",
+    "vin",
+    "æblevin",
+    "øl"
+   ],
+   "de": [
+    "Absinth",
+    "Alkohol",
+    "Amaretto",
+    "Amarettolikor",
+    "Amontillado-Sherry",
+    "Apfelmost",
+    "Apfelschaumwein",
+    "Apfelwein",
+    "Armagnac",
+    "Bier",
+    "Blended Scotch Whisky",
+    "Calvados",
+    "Campari",
+    "Cava",
+    "Champagner",
+    "Chartreuse Likör",
+    "Cognac",
+    "Cointreau",
+    "Eierlikör",
+    "Ethanol",
+    "Ethylalkohol",
+    "Gin",
+    "Irischer Whiskey",
+    "Kirschwasser",
+    "Kognak",
+    "Likör",
+    "Likörwein",
+    "Limoncello",
+    "Madeira",
+    "Maraschino",
+    "Marc de Bourgogne",
+    "Marc de Champagne",
+    "Marc de Champagner",
+    "Muscadet",
+    "Obstbrand",
+    "Perlwein",
+    "Portwein",
+    "Reiswein",
+    "Roséwein",
+    "Rotwein",
+    "Rotwein aus Frankreich",
+    "Rotwein-Extrakt",
+    "Rum",
+    "Sauternes",
+    "Schaumwein",
+    "Schokoladenlikör",
+    "Schottischer Whisky",
+    "Sekt",
+    "Tequila",
+    "Tresterbrand",
+    "Wein",
+    "Weisswein",
+    "Weissweinextrakt",
+    "Weißwein",
+    "Weißwein aus Frankreich",
+    "Weißweinextrakt",
+    "Wermut",
+    "Wodka",
+    "dunkler Rum",
+    "französischer Rotwein",
+    "französischer Weißwein",
+    "modifizierter Cognac",
+    "modifizierter roter Portwein",
+    "roter Port",
+    "roter Portwein",
+    "sherry",
+    "trockener Weißwein",
+    "weinbrand",
+    "weißer Rum"
+   ],
+   "el": [
+    "Βερμούτ",
+    "Οίνος της Μαδέρας",
+    "Πόρτο",
+    "Σαμπάνια",
+    "Τεκίλα",
+    "Τζιν",
+    "αιθανόλη",
+    "αιθυλική αλκοόλη",
+    "αφρώδης οίνος",
+    "κρασί",
+    "κρασί Μαρσάλα",
+    "λικέρ",
+    "μηλίτης",
+    "μπράντυ",
+    "μπύρα"
+   ],
+   "en": [
+    "Chartreuse liqueur",
+    "Irish cream",
+    "Irish whiskey",
+    "Jura white wine",
+    "Lillet",
+    "Madeira",
+    "Madeira wine",
+    "Maraschino",
+    "Marc de Bourgogne",
+    "Marc de Champagne",
+    "Marsala wine",
+    "Pelinkovac",
+    "Pure alcohol",
+    "Scotch whisky",
+    "Scottish whiskey",
+    "Scottish whisky",
+    "absinth",
+    "absinthe",
+    "advocaat",
+    "alcohol",
+    "amaretto",
+    "amontillado sherry",
+    "angostura",
+    "angostura bitters",
+    "anise liqueur",
+    "apple cider",
+    "apple wine",
+    "apricot liqueur",
+    "armagnac",
+    "beer",
+    "blackberry wine",
+    "blackcurrant liqueur",
+    "blended scotch whisky",
+    "brandy",
+    "brown beer",
+    "cachaca",
+    "cachaça",
+    "calvados",
+    "campari",
+    "cava",
+    "champagne",
+    "cherry brandy",
+    "cherry liqueur",
+    "chocolate liqueur",
+    "cider",
+    "coffee liqueur",
+    "cognac",
+    "cointreau",
+    "crème de cassis",
+    "curacao",
+    "curaçao",
+    "dark beer",
+    "dark rum",
+    "dry vermouth",
+    "dry white wine",
+    "eau de vie",
+    "ethanol",
+    "fortified wine",
+    "fruit wine",
+    "gin",
+    "kirsch",
+    "limoncello",
+    "liqueur",
+    "liqueur wine",
+    "malt beer",
+    "modified cognac",
+    "modified red port",
+    "muscadet",
+    "natural sweet wine",
+    "orange liqueur",
+    "organic red wine",
+    "pastis",
+    "pedro ximenez wine",
+    "pomace brandy",
+    "port",
+    "port wine",
+    "rakia",
+    "rakia sugar",
+    "rectified spirit",
+    "red port",
+    "red vermouth",
+    "red wine",
+    "red wine extract",
+    "red wine from France",
+    "rice wine",
+    "rosé",
+    "rosé wine",
+    "ruby port",
+    "rum",
+    "sake",
+    "sake wine",
+    "sauternes",
+    "sherry",
+    "sherry wine",
+    "sparkling wine",
+    "stale wine",
+    "stout",
+    "sweet wine",
+    "tequila",
+    "triple sec",
+    "vermouth",
+    "vodka",
+    "whiskey",
+    "whiskeys",
+    "whisky",
+    "whisky cream liqueur",
+    "white rum",
+    "white vermouth",
+    "white wine",
+    "white wine extract",
+    "white wine from France",
+    "white wine from cava",
+    "wine"
+   ],
+   "eo": [
+    "Madejra vino",
+    "Oporto",
+    "cidro",
+    "etanolo",
+    "fortigita vino",
+    "kirŝo",
+    "likvoro",
+    "ruĝa vino",
+    "tekilo",
+    "vermuto",
+    "vino",
+    "Ĉampano",
+    "ĝino",
+    "Ŝaŭmvino",
+    "ŝereo"
+   ],
+   "es": [
+    "Cerveza",
+    "Extracto de vino blanco",
+    "Madeira",
+    "Marrasquino",
+    "Marsala",
+    "Oporto",
+    "Sauternes",
+    "absenta",
+    "alcohol",
+    "brandy",
+    "champán",
+    "cognac modificado",
+    "coñac",
+    "eau de vie",
+    "etanol",
+    "ginebra",
+    "jerez",
+    "licor",
+    "licor de chocolate",
+    "ron",
+    "ron oscuro",
+    "sake",
+    "sidra",
+    "sidra de manzana",
+    "tequila",
+    "vermut",
+    "vermú",
+    "vino",
+    "vino Pedro Ximenez",
+    "vino blanco",
+    "vino blanco base cava",
+    "vino de Marsala",
+    "vino de arroz",
+    "vino espumoso",
+    "vino fortificado",
+    "vino oporto",
+    "vino rancio",
+    "vino rosado",
+    "vino sake",
+    "vino tinto",
+    "vino tinto Mencia",
+    "vino tinto de Francia",
+    "vino tinto francés"
+   ],
+   "et": [
+    "Džinn",
+    "Etanool",
+    "Madeira",
+    "Vahuvein",
+    "Vermut",
+    "brändi",
+    "liköör",
+    "siider",
+    "tequila",
+    "vein",
+    "Šampanja",
+    "šerri"
+   ],
+   "eu": [
+    "Ardo gorri",
+    "Ardo zuri",
+    "Bermut",
+    "Madeira",
+    "Marraskino",
+    "Porto",
+    "Tekila",
+    "Xanpaina",
+    "ardo",
+    "ardo beltz",
+    "brandy",
+    "etanol",
+    "gin",
+    "jerez",
+    "likore",
+    "sagardo"
+   ],
+   "fa": [
+    "اتانول",
+    "برندی",
+    "تکیلا",
+    "جین",
+    "شامپاین",
+    "شراب",
+    "شراب تقویت شده",
+    "شراب سرخ",
+    "شراب سفید",
+    "شراب سیب",
+    "شراب مارسالا",
+    "شراب پورت",
+    "شراب گازدار",
+    "شراب گلی",
+    "لیکور",
+    "ماراسکینو",
+    "ورموت",
+    "کیرش"
+   ],
+   "fi": [
+    "Kuohuviini",
+    "Maraschinolikööri",
+    "Marsala",
+    "Portviini",
+    "Roseeviini",
+    "Samppanja",
+    "Väkevä viini",
+    "absintti",
+    "alkoholi",
+    "armanjakki",
+    "brandy",
+    "etanoli",
+    "gini",
+    "irlantilainen viski",
+    "kirsch",
+    "kirsikkaviina",
+    "konjakki",
+    "kuiva valkoviini",
+    "likööri",
+    "luomu punaviini",
+    "luomupunaviini",
+    "madeira",
+    "madeira-viini",
+    "marc",
+    "marc de champagne",
+    "marc de champagne -brandy",
+    "marc de champagne -brandya",
+    "marsala-viini",
+    "olut",
+    "pomace brandy",
+    "punainen portviini",
+    "punaviini",
+    "punaviiniuute",
+    "rommi",
+    "sauternes",
+    "sauternes-viini",
+    "sherry",
+    "siideri",
+    "skotlantilainen blended-viski",
+    "skottiviski",
+    "suklaalikööri",
+    "tequila",
+    "tumma rommi",
+    "vaalea rommi",
+    "valkoviini",
+    "valkoviiniuute",
+    "vermutti",
+    "viini",
+    "viski"
+   ],
+   "fo": [
+    "Brúsandi vín",
+    "Ginn",
+    "Heitvín",
+    "Hvítvín",
+    "Madeiravín",
+    "Marsalavín",
+    "Portvín",
+    "Reyðvín",
+    "Rosévín",
+    "Sjampanja",
+    "Tequila",
+    "Vín",
+    "cider"
+   ],
+   "fr": [
+    "Alcool de riz",
+    "Alcool pur",
+    "Liqueur de Chartreuse",
+    "Madère",
+    "Marasquin",
+    "Rhum blanc",
+    "Rhum blanc agricole",
+    "Saké",
+    "absinthe",
+    "alcool",
+    "alcool de canne",
+    "alcool de canne à sucre",
+    "alcool de sucre de canne",
+    "alcool éthylique",
+    "angostura",
+    "angostura bitter",
+    "anisette",
+    "apéritif à base de vin",
+    "bitter angostura",
+    "bière",
+    "bière blonde",
+    "bière brune",
+    "brandy",
+    "brandy modifié",
+    "champagne",
+    "champagne brut",
+    "chartreuse",
+    "chartreuse jaune",
+    "chartreuse verte",
+    "cherry brandy",
+    "cidre",
+    "cognac",
+    "cognac modifié",
+    "crème de cassis",
+    "crème de whisky",
+    "crême de cassis",
+    "crême de whisky",
+    "curacao",
+    "curacao bleu",
+    "curaçao",
+    "curaçao blanc",
+    "curaçao bleu",
+    "eau de vie",
+    "eau de vie de vin",
+    "eau-de-vie",
+    "extrait de vin blanc",
+    "extrait de vin blanc distillé",
+    "extrait de vin rouge",
+    "gin",
+    "liqueur",
+    "liqueur Chartreuse",
+    "liqueur d'abricot",
+    "liqueur d'anis",
+    "liqueur d'orange",
+    "liqueur de Chartreuse verte",
+    "liqueur de café",
+    "liqueur de cassis",
+    "liqueur de cerise",
+    "liqueur de chocolat",
+    "liqueur à la crème de whisky",
+    "london-dry-gin",
+    "maraschino",
+    "maraskino",
+    "marc",
+    "marc de bourgogne",
+    "marc de champagne",
+    "marrasquino",
+    "marsala",
+    "muscadet",
+    "porto",
+    "porto rouge",
+    "porto rouge modifié",
+    "rhum",
+    "rhum brun",
+    "sauternes",
+    "scotch whiskey",
+    "tequila",
+    "vermouth blanc",
+    "vermouth dry",
+    "vermouth rouge",
+    "vermouth sec",
+    "vin",
+    "vin Marsala AOC",
+    "vin aromatisé",
+    "vin biologique contient des sulfites",
+    "vin blanc",
+    "vin blanc arbois aoc",
+    "vin blanc condrieu aop",
+    "vin blanc coteaux du layon aop",
+    "vin blanc coteaux du lyonnais aop",
+    "vin blanc de France",
+    "vin blanc du Jura",
+    "vin blanc modifié",
+    "vin blanc muscadet",
+    "vin blanc réduit",
+    "vin blanc sec",
+    "vin bordeaux rouge",
+    "vin cremant de Loire aop",
+    "vin de France",
+    "vin de Madère",
+    "vin de liqueur",
+    "vin doux",
+    "vin doux naturel",
+    "vin français",
+    "vin marsala",
+    "vin mousseux",
+    "vin rosé",
+    "vin rouge",
+    "vin rouge bio",
+    "vin rouge biologique",
+    "vin rouge bordeaux",
+    "vin rouge bordeaux aoc",
+    "vin rouge cote de brouilly",
+    "vin rouge coteaux du lyonnais",
+    "vin rouge de Bourgogne",
+    "vin rouge de France",
+    "vin rouge issu des cépages merlot",
+    "vin rouge issu du cépage pinot noir",
+    "vin rouge puy de dome igp",
+    "vins blancs du Jura",
+    "whisky",
+    "whisky irlandais",
+    "whisky écossais",
+    "whiskys",
+    "xérès",
+    "xérès amontillado",
+    "éthanol"
+   ],
+   "fy": [
+    "Etanol",
+    "Port",
+    "Wyn"
+   ],
+   "ga": [
+    "Eatánól",
+    "Fíon",
+    "Fíon cúrach",
+    "Fíon mormónta",
+    "Licéar",
+    "Pórt",
+    "Seaimpéin",
+    "branda",
+    "ceirtlis",
+    "seiris"
+   ],
+   "gd": [
+    "Fìon",
+    "branndaidh",
+    "lionn-ubhal"
+   ],
+   "gl": [
+    "Champaña",
+    "Etanol",
+    "Licor",
+    "Tequila",
+    "Viño",
+    "Viño branco",
+    "Viño da Madeira",
+    "Viño do Porto",
+    "Viño tinto",
+    "Viño xeneroso",
+    "Xenebra",
+    "brandy",
+    "sidra",
+    "vermú",
+    "xerez"
+   ],
+   "gu": [
+    "ઇથેનોલ",
+    "બ્રાન્ડી",
+    "શેમ્પેન"
+   ],
+   "gv": [
+    "Feeyn",
+    "Jeneeve",
+    "lhune ooyl"
+   ],
+   "he": [
+    "אלכוהול",
+    "אמרטו",
+    "אתנול",
+    "ברנדי",
+    "ג'ין",
+    "ורמוט",
+    "טקילה",
+    "יין",
+    "יין אדום",
+    "יין לבן",
+    "יין מאדירה",
+    "יין מחוזק",
+    "יין נתזים",
+    "יין סוטרן",
+    "ליקר",
+    "ליקר שוקולד",
+    "מרסלה",
+    "סיידר",
+    "פורט",
+    "קירשווסר",
+    "שמפניה",
+    "שרי"
+   ],
+   "hi": [
+    "इथेनॉल",
+    "टकीला",
+    "ब्रांडी",
+    "शराब",
+    "शराब्"
+   ],
+   "hr": [
+    "Maraskino",
+    "absint",
+    "alcohol",
+    "alkohol",
+    "alkoholno piće",
+    "amontillado sherry",
+    "bijeli rum",
+    "bijelo vino",
+    "bijelo vino iz Francuske",
+    "bijelo vino iz cave",
+    "biser vino",
+    "chartreuse liker",
+    "cognac",
+    "crno vino",
+    "crno vino sa zaštićenom oznakom zemljopisnog podrijetla iz Francuske",
+    "crvena luka",
+    "desertno vino",
+    "eau de vie",
+    "ekstrakt bijelog vina",
+    "ekstrakt crnog vina",
+    "etanol",
+    "etilni alkohol",
+    "gin",
+    "irski viski",
+    "ispravljeni duh",
+    "jabučno vino",
+    "kalvados",
+    "kampari",
+    "kupinovo vino",
+    "liker",
+    "likersko vino",
+    "limunčelo",
+    "madeira",
+    "maraschino",
+    "marc de bourgogne",
+    "marc de champagne",
+    "marsala",
+    "miješani škotski viski",
+    "modificirani crveni port",
+    "modificirani konjak",
+    "muskadet",
+    "organsko crno vino",
+    "pelinkovac",
+    "pivo",
+    "prirodno slatko vino",
+    "rakija",
+    "rakija od komine",
+    "rubin luka",
+    "ružičasto vino",
+    "sake",
+    "sauternes",
+    "slatko vino",
+    "suho bijelo vino",
+    "tamni rum",
+    "tequila",
+    "ustajalo vino",
+    "vina",
+    "vinho do Porto",
+    "vinjak",
+    "vino",
+    "vino marsala",
+    "vino od jabuke",
+    "vino od riže",
+    "vino pedro ximenez",
+    "viskiji",
+    "votka",
+    "čokoladni liker",
+    "šampanjac",
+    "šeri",
+    "šećer rakija",
+    "škotski viski"
+   ],
+   "ht": [
+    "Diven"
+   ],
+   "hu": [
+    "Madeira",
+    "Portói bor",
+    "abszint",
+    "alkohol",
+    "almabor",
+    "bio vörösbor",
+    "bor",
+    "borpárlat",
+    "cognac",
+    "csokoládélikőr",
+    "etanol",
+    "fehér rum",
+    "fehérbor",
+    "fehérbor kivonat",
+    "francia bor",
+    "francia borok",
+    "francia fehérbor",
+    "francia vörösbor",
+    "gin",
+    "gyöngyözőbor",
+    "habzóbor",
+    "konyak",
+    "kékoportó",
+    "likőr",
+    "likőrbor",
+    "pezsgő",
+    "portói",
+    "rozébor",
+    "sherry",
+    "skót whiskey",
+    "száraz fehérbor",
+    "sör",
+    "sötét rum",
+    "tequila",
+    "törkölypárlat",
+    "vermut",
+    "vörös portói",
+    "vörösbor",
+    "vörösbor kivonat",
+    "whiskey",
+    "whiskey-k",
+    "whisky",
+    "ír whiskey"
+   ],
+   "hy": [
+    "Էթիլ սպիրտ",
+    "Լիկյոր",
+    "Մարասկինո",
+    "Ջին",
+    "Տեկիլա",
+    "բրենդի",
+    "գինի",
+    "խերես",
+    "խնձորօղի",
+    "շամպայն",
+    "փրփրուն գինի"
+   ],
+   "ia": [
+    "Vino rosate",
+    "vino"
+   ],
+   "id": [
+    "Anggur Marsala",
+    "Etanol",
+    "Gin",
+    "Likeur",
+    "Sampanye",
+    "Tequila",
+    "brendi",
+    "cider",
+    "sherry"
+   ],
+   "io": [
+    "Champanio",
+    "Jino",
+    "Kirsho",
+    "Maraskino",
+    "Vermuto",
+    "brandio",
+    "cidro",
+    "liquoro",
+    "vino"
+   ],
+   "is": [
+    "Etanól",
+    "Gin",
+    "Kampavín",
+    "Madeiravín",
+    "Púrtvín",
+    "Rauðvín",
+    "Styrkt vín",
+    "Tekíla",
+    "Vermut",
+    "brandí",
+    "síder",
+    "vín"
+   ],
+   "it": [
+    "Alcol",
+    "Assenzio",
+    "Cognac",
+    "Madeira",
+    "Maraschino",
+    "Marc",
+    "Marc de Bourgogne",
+    "Marc de Champagne",
+    "Pelinkovac",
+    "Porto",
+    "acqua di vita",
+    "alcol etilico",
+    "alcool",
+    "birra",
+    "brandy",
+    "champagne",
+    "cognac modificato",
+    "estratto di vino bianco",
+    "estratto di vino rosso",
+    "etanolo",
+    "gin",
+    "grappa",
+    "liquore",
+    "liquore Chartreuse",
+    "liquore al cioccolato",
+    "porto Ruby",
+    "porto rosso",
+    "porto rosso modificato",
+    "rakia",
+    "rosato",
+    "rum bianco",
+    "rum scuro",
+    "sakè",
+    "sauternes",
+    "sherry",
+    "sherry Amontillado",
+    "sidro",
+    "spirito rettificato",
+    "tequila",
+    "vermut",
+    "vino",
+    "vino Pedro Ximenez",
+    "vino bianco",
+    "vino bianco dalla Francia",
+    "vino bianco di cava",
+    "vino bianco secco",
+    "vino di Marsala",
+    "vino di mela",
+    "vino di mele",
+    "vino di more",
+    "vino di riso",
+    "vino dolce",
+    "vino dolce naturale",
+    "vino liquoroso",
+    "vino marsala",
+    "vino rosso",
+    "vino rosso biologico",
+    "vino rosso dalla Francia",
+    "vino spumante",
+    "vino stantio",
+    "whisky irlandese",
+    "whisky scozzese",
+    "whisky scozzese miscelato",
+    "zucchero Rakia"
+   ],
+   "ja": [
+    "アマレット",
+    "アルコール",
+    "アルマニャック",
+    "エタノール",
+    "キルシュヴァッサー",
+    "シェリー",
+    "シャンパン",
+    "シードル",
+    "ジン",
+    "ソーテルヌ",
+    "ダークラム",
+    "テキーラ",
+    "ブランデー",
+    "ベルモット",
+    "ペリンコバクlt",
+    "ポマース・ブランデー",
+    "ポートワイン",
+    "マデイラ・ワイン",
+    "マラスキーノ",
+    "ミュスカデ",
+    "ラム酒",
+    "リキュール",
+    "リモンチェッロ",
+    "ロゼワイン",
+    "ワイン",
+    "強化ワイン",
+    "日本酒",
+    "発泡性ワイン",
+    "白ワイン",
+    "赤ワイン",
+    "酒精",
+    "酒精強化ワイン",
+    "麩"
+   ],
+   "jv": [
+    "Etanol",
+    "Sampanye",
+    "Vermouth",
+    "cidher"
+   ],
+   "ka": [
+    "ბრენდი",
+    "ეთანოლამიდი",
+    "ვერმუტი",
+    "ლიქიორი",
+    "მადერა",
+    "მარასკინო",
+    "პორტვაინი",
+    "სიდრი",
+    "ტეკილა",
+    "ღვინო",
+    "შამპანური",
+    "წითელი ღვინო",
+    "ჯინი"
+   ],
+   "kk": [
+    "Ақ шарап",
+    "Джин",
+    "Күшейтілген шараптар",
+    "Ликёр",
+    "Мадера",
+    "Текила",
+    "Шарап",
+    "Этил спирті",
+    "амаретто",
+    "сидр",
+    "херес",
+    "Қызыл таң"
+   ],
+   "km": [
+    "តេគីឡា",
+    "ស្រា"
+   ],
+   "kn": [
+    "ಟಕಿಲಾ",
+    "ಮದ್ಯ"
+   ],
+   "ko": [
+    "강화 포도주",
+    "로제 와인",
+    "리몬첼로",
+    "리큐어",
+    "마데이라 포도주",
+    "마라스키노",
+    "발포성 포도주",
+    "백포도주",
+    "베르무트",
+    "브랜디",
+    "사과주",
+    "샴페인",
+    "셰리",
+    "아마레토",
+    "에탄올",
+    "적포도주",
+    "진",
+    "키르시바서",
+    "테킬라",
+    "포도박 브랜디",
+    "포도주",
+    "포르투 포도주"
+   ],
+   "ku": [
+    "Şerab"
+   ],
+   "kw": [
+    "cider"
+   ],
+   "ky": [
+    "Ликер",
+    "Шарап"
+   ],
+   "la": [
+    "Ethanol",
+    "Gin",
+    "Mixtella",
+    "amarettus",
+    "anisatum",
+    "sicera",
+    "vinum"
+   ],
+   "lb": [
+    "Champagne",
+    "Ethanol",
+    "Roude Wäin",
+    "Tequila",
+    "Trester-Branntewäin",
+    "Wäin",
+    "Wäisse Wäin",
+    "sherry",
+    "wäibrand"
+   ],
+   "li": [
+    "Port",
+    "Wien"
+   ],
+   "lt": [
+    "Džinas",
+    "Išspaudų brendis",
+    "Pelinkovacas",
+    "Portveinas",
+    "Putojantis vynas",
+    "Rožinis vynas",
+    "Spirituotas vynas",
+    "Tekila",
+    "Vermutas",
+    "amaretas",
+    "brendis",
+    "cheresas",
+    "likeris",
+    "limončelas",
+    "sidras",
+    "vynas",
+    "Šampanas"
+   ],
+   "lv": [
+    "Portvīns",
+    "Tekila",
+    "baltvīna ekstrakts",
+    "brendijs",
+    "dzirkstošais vīns",
+    "džins",
+    "liķieris",
+    "sidrs",
+    "vīns",
+    "šampanietis"
+   ],
+   "mk": [
+    "Џин",
+    "Бело вино",
+    "Вермут",
+    "Ликер",
+    "Пелинковец",
+    "Пенливо вино",
+    "Порто",
+    "Розе вино",
+    "Текила",
+    "Црвено вино",
+    "Шампањ",
+    "вино",
+    "етанол",
+    "зајакнато вино",
+    "јаболковина"
+   ],
+   "ml": [
+    "എഥനോൾ",
+    "ടെക്കീല",
+    "റൊസേ വീഞ്ഞ്",
+    "വീഞ്ഞ്",
+    "ഷാംപെയ്ൻ",
+    "സിഡാർ"
+   ],
+   "mn": [
+    "Дарс",
+    "Шампанск",
+    "Этанол"
+   ],
+   "mr": [
+    "इथेनॉल",
+    "वाईन"
+   ],
+   "ms": [
+    "Etanol",
+    "Wain",
+    "brandi",
+    "sider",
+    "syeri"
+   ],
+   "mt": [
+    "brendi",
+    "nbid"
+   ],
+   "my": [
+    "ဂျင်",
+    "ဘရန်ဒီ",
+    "ဝိုင်",
+    "အီသနောလ်"
+   ],
+   "nb": [
+    "Hvitvin",
+    "Kirschwasser",
+    "Madeira",
+    "Marc",
+    "Musserende vin",
+    "Portvin",
+    "Sauternes",
+    "Sterkvin",
+    "Tequila",
+    "Vermut",
+    "alkohol",
+    "brandy",
+    "champagne",
+    "etanol",
+    "gin",
+    "likør",
+    "rosévin",
+    "rødvin",
+    "sherry",
+    "sider",
+    "vin"
+   ],
+   "ne": [
+    "इथानोल",
+    "टेकिला",
+    "वाइन"
+   ],
+   "nl": [
+    "Bier",
+    "Madeira",
+    "Maraskino",
+    "Marc",
+    "Sauternes",
+    "absinth",
+    "alcohol",
+    "amaretto",
+    "amaretto likeur",
+    "appelcider",
+    "biologische rode wijn",
+    "brandewijn",
+    "champagne",
+    "chocoladelikeur",
+    "cider",
+    "cognac",
+    "donkere rum",
+    "droge witte wijn",
+    "eau de vie",
+    "ethanol",
+    "ethylalcohol",
+    "gin",
+    "likeur",
+    "likeurwijn",
+    "mousserende wijn",
+    "port",
+    "rijstwijn",
+    "rode port",
+    "rode wijn",
+    "rosé wijn",
+    "roséwijn",
+    "sherry",
+    "tequila",
+    "versterkte wijn",
+    "wijn",
+    "witte rum",
+    "witte wijn",
+    "witte wijnextract",
+    "wodka"
+   ],
+   "nn": [
+    "Champagne",
+    "Portvin",
+    "Raudvin",
+    "Sterkvin",
+    "etanol",
+    "gin",
+    "likør",
+    "rosévin",
+    "sherry",
+    "sider",
+    "vin"
+   ],
+   "oc": [
+    "Gin",
+    "Liquor",
+    "Porto",
+    "Tequila",
+    "Vin efervescent",
+    "brandy",
+    "etanòl",
+    "pomat",
+    "vin"
+   ],
+   "pa": [
+    "ਈਥੇਨੋਲ",
+    "ਬਰਾਂਡੀ",
+    "ਰੋਜ਼ੇ",
+    "ਵਾਈਨ",
+    "ਸ਼ੈਮਪੇਨ",
+    "ਸੀਡਰ"
+   ],
+   "pl": [
+    "Absynt",
+    "Alkohol",
+    "Białe wino",
+    "Madera",
+    "Maraskino",
+    "Marc",
+    "Porto",
+    "Szampan",
+    "Wermut",
+    "Wino czerwone",
+    "Wino musujące",
+    "Wino różowe",
+    "Wino wzmacniane",
+    "alkohol etylowy",
+    "alkoholu etylowego",
+    "brandy",
+    "ciemny rum",
+    "cydr",
+    "czerwone wino",
+    "dżin",
+    "dżinu",
+    "etanol",
+    "gin",
+    "ginu",
+    "jabłecznik",
+    "likier",
+    "piwo",
+    "sherry",
+    "spirytus",
+    "szampana",
+    "tequila",
+    "wino"
+   ],
+   "ps": [
+    "اتانول"
+   ],
+   "pt": [
+    "Bagaceira",
+    "Champanhe",
+    "Marasquino",
+    "Sauternes",
+    "Vinho Marsala",
+    "Vinho da Madeira",
+    "Vinho do Porto",
+    "Vinho rosé",
+    "absinto",
+    "conhaque",
+    "etanol",
+    "gim",
+    "licor",
+    "rum escuro",
+    "sidra",
+    "tequila",
+    "vermute",
+    "vinho",
+    "vinho branco",
+    "vinho de Marsala",
+    "vinho espumante",
+    "vinho fortificado",
+    "vinho tinto",
+    "xerez",
+    "Álcool"
+   ],
+   "qu": [
+    "Ethanul",
+    "Winu"
+   ],
+   "ro": [
+    "Gin",
+    "Lichior",
+    "Sauternes",
+    "Vermut",
+    "Vin de Madeira",
+    "Vin de Marsala",
+    "Vin de Porto",
+    "Vin fortificat",
+    "alcool",
+    "alcool etilic",
+    "alcool etilic de origine agricolă",
+    "alcool etilic rafinat",
+    "bere",
+    "cidru",
+    "cidru de mere",
+    "etanol",
+    "rom",
+    "tequila",
+    "vin",
+    "vin alb",
+    "vin rose",
+    "vin roșu",
+    "vin spumant",
+    "vinars",
+    "Șampanie"
+   ],
+   "ru": [
+    "Алкоголь",
+    "Белое вино",
+    "Вермут",
+    "Игристое вино",
+    "Киршвассер",
+    "Креплёное вино",
+    "Мадера",
+    "Мараскин",
+    "Марсала",
+    "Пелинковац",
+    "Пиво",
+    "Портвейн",
+    "Розовое вино",
+    "Сотерн",
+    "Текила",
+    "Шампанское",
+    "амаретто",
+    "бренди",
+    "вино",
+    "водка",
+    "джин",
+    "коньяк",
+    "красное вино",
+    "ликёр",
+    "лимончелло",
+    "мюскаде",
+    "рисовое вино",
+    "ром",
+    "сидр",
+    "спирт этиловый",
+    "спирт этиловый ректификованный из пищевого сырья",
+    "сухое белое вино",
+    "темный ром",
+    "херес",
+    "этанол"
+   ],
+   "sa": [
+    "मद्य"
+   ],
+   "sc": [
+    "Binu",
+    "Licòri"
+   ],
+   "sd": [
+    "برانڊي"
+   ],
+   "se": [
+    "Viidna"
+   ],
+   "sh": [
+    "Alkohol",
+    "Crno vino",
+    "Desertno vino",
+    "Džin",
+    "Liker",
+    "Maraschino",
+    "Porto",
+    "Vino",
+    "cider",
+    "Šampanjac",
+    "šeri"
+   ],
+   "si": [
+    "එතනෝල්",
+    "ටෙකීලා"
+   ],
+   "sk": [
+    "Etanol",
+    "Gin",
+    "Marsala",
+    "Portské víno",
+    "Vermut",
+    "alkohol",
+    "cíder",
+    "likér",
+    "sekt",
+    "víno",
+    "víno Marsala",
+    "víno červené",
+    "Šampanské"
+   ],
+   "sl": [
+    "Etanol",
+    "Gin",
+    "Liker",
+    "Vermut",
+    "alkohol",
+    "belo vino",
+    "etilni alkohol",
+    "jabolčno vino",
+    "pivo",
+    "tequila",
+    "vino",
+    "šeri"
+   ],
+   "sq": [
+    "Etanoli",
+    "Shampanja",
+    "verë molle"
+   ],
+   "sr": [
+    "alkohol",
+    "etanol",
+    "etil alkohol",
+    "etil-alkohol",
+    "Џин",
+    "Вермут",
+    "Пелинковац",
+    "Текила",
+    "Црно вино",
+    "бијело вино",
+    "бренди",
+    "вино",
+    "етанол",
+    "ликер",
+    "цидер"
+   ],
+   "sv": [
+    "Champagne",
+    "Etanol",
+    "Gin",
+    "Madeiravin",
+    "Maraschino",
+    "Marc",
+    "Marsalavin",
+    "Mousserande vin",
+    "Portvin",
+    "Sauternesviner",
+    "Starkvin",
+    "alkohol",
+    "brandy",
+    "cider",
+    "cognac",
+    "kirschwasser",
+    "konjak",
+    "likör",
+    "marc de champagne",
+    "mörk rom",
+    "rom",
+    "rosévin",
+    "rödvin",
+    "rött vin",
+    "sherry",
+    "tequila",
+    "vin",
+    "vitt vin",
+    "vitvinsextrakt"
+   ],
+   "sw": [
+    "Ethanoli",
+    "divai"
+   ],
+   "ta": [
+    "எத்தனால்",
+    "ஜின்",
+    "டெக்கீலா",
+    "திராட்சைச் செங்கள்",
+    "பிராந்தி",
+    "வைன்"
+   ],
+   "te": [
+    "ఇతనోల్",
+    "బ్రాందీ"
+   ],
+   "tg": [
+    "Итонул",
+    "Шароб"
+   ],
+   "th": [
+    "บรั่นดี",
+    "ยิน",
+    "เตกิลา",
+    "เอทานอล",
+    "ไซเดอร์",
+    "ไวน์"
+   ],
+   "tl": [
+    "Alak",
+    "bermut",
+    "sidra"
+   ],
+   "tr": [
+    "Beyaz şarap",
+    "Cin",
+    "Etanol",
+    "Köpüklü şarap",
+    "Kırmızı şarap",
+    "Madeira şarabı",
+    "Porto şarabı",
+    "Tekila",
+    "Vermut",
+    "alkol",
+    "brendi",
+    "elma şarabı",
+    "likör",
+    "Şampanya",
+    "şarap"
+   ],
+   "tt": [
+    "Шампан",
+    "Шәраб",
+    "Этанол"
+   ],
+   "ug": [
+    "ۋىنو"
+   ],
+   "uk": [
+    "Ігристі вина",
+    "Біле вино",
+    "Вермут",
+    "Вина кріплені",
+    "Джин",
+    "Мадера",
+    "Мараскіно",
+    "Марсала",
+    "Портвейн",
+    "Рожеве вино",
+    "Текіла",
+    "Червоне вино",
+    "Шампанське",
+    "амарето",
+    "бренді",
+    "вино",
+    "етанол",
+    "лікер",
+    "сидр",
+    "херес"
+   ],
+   "ur": [
+    "ایتھنول",
+    "برینڈی",
+    "شراب",
+    "شیری"
+   ],
+   "uz": [
+    "Etanol",
+    "Likyor",
+    "Madera",
+    "Sharob",
+    "brendi"
+   ],
+   "vi": [
+    "Gin",
+    "Rượu vang Port",
+    "Rượu vang hồng",
+    "Rượu vang trắng",
+    "Rượu vang đỏ",
+    "Sâm panh",
+    "Tequila",
+    "Vang sủi",
+    "brandy",
+    "cider",
+    "rượu mùi",
+    "rượu vang",
+    "sherry",
+    "êtanol"
+   ],
+   "vo": [
+    "Vein"
+   ],
+   "wa": [
+    "Vén"
+   ],
+   "xh": [
+    "Iveyn"
+   ],
+   "xx": [
+    "Advocaat",
+    "Lillet",
+    "Lillet blanc",
+    "Lillet rouge",
+    "Marsala",
+    "amaretto",
+    "armagnac",
+    "cachaca",
+    "cachaça",
+    "calvados",
+    "campari",
+    "cava",
+    "cointreau",
+    "kirsch",
+    "limoncello",
+    "muscadet",
+    "pastis",
+    "rum",
+    "stout",
+    "triple sec",
+    "vermouth",
+    "vodka",
+    "whiskey",
+    "whisky"
+   ],
+   "yi": [
+    "דזשין",
+    "וויין",
+    "ליקער",
+    "עטאנאל"
+   ],
+   "zh": [
+    "乙醇",
+    "乾白葡萄酒",
+    "力娇酒",
+    "加强葡萄酒",
+    "威末酒",
+    "意大利苦杏酒",
+    "桃红葡萄酒",
+    "檸檬酒",
+    "櫻桃白蘭地",
+    "气泡酒",
+    "波特酒",
+    "玛萨拉酒",
+    "琴酒",
+    "白兰地",
+    "白葡萄酒",
+    "紅葡萄酒",
+    "索泰爾納",
+    "苹果酒",
+    "葡萄酒",
+    "雪利酒",
+    "香槟酒",
+    "马德拉酒",
+    "龍舌蘭酒"
+   ]
+  },
+  "wine": {
+   "af": [
+    "Vonkelwyn",
+    "Witwyn",
+    "rooiwyn",
+    "sjerrie",
+    "wyn"
+   ],
+   "am": [
+    "የወይን ጠጅ"
+   ],
+   "an": [
+    "Vin",
+    "Vin de Madeira",
+    "Vin de Porto"
+   ],
+   "ar": [
+    "نبيذ",
+    "نبيذ أبيض",
+    "نبيذ أحمر",
+    "نبيذ بورت",
+    "نبيذ فوار",
+    "نبيذ مارسالا",
+    "نبيذ وردي"
+   ],
+   "az": [
+    "Portveyn",
+    "Şərab"
+   ],
+   "ba": [
+    "Аҡ шарап",
+    "Шарап",
+    "ҡыҙыл шарап"
+   ],
+   "be": [
+    "Мадэра",
+    "Марсала",
+    "Мацаванае віно",
+    "Партвейн",
+    "Пеністае віно",
+    "віно"
+   ],
+   "bg": [
+    "Бяло вино",
+    "Ликьорно вино",
+    "Мадейра",
+    "Марсала",
+    "Порто",
+    "Розе",
+    "био червено вино",
+    "вино",
+    "екстракт от бяло вино",
+    "екстракт от червено вино",
+    "пенливо вино",
+    "сухо бяло вино",
+    "червено вино",
+    "шери"
+   ],
+   "bn": [
+    "মদ"
+   ],
+   "br": [
+    "Gwin",
+    "gwin jerez",
+    "muskadig"
+   ],
+   "bs": [
+    "Vino"
+   ],
+   "ca": [
+    "Vi de Madeira",
+    "Vi de Porto",
+    "Vi de Sauternes",
+    "vi",
+    "vi blanc",
+    "vi escumós",
+    "vi generós",
+    "vi negre",
+    "vi ranci",
+    "vi rosat",
+    "xerès"
+   ],
+   "ce": [
+    "ЧагӀар"
+   ],
+   "cs": [
+    "Madeira",
+    "Portské víno",
+    "sekt",
+    "sherry",
+    "víno",
+    "víno Marsala"
+   ],
+   "cv": [
+    "Мадера",
+    "Мистель",
+    "Портвейн",
+    "Сотерн",
+    "Эрех",
+    "мюскаде",
+    "херес"
+   ],
+   "cy": [
+    "Gwin gwyn",
+    "gwin",
+    "sieri"
+   ],
+   "da": [
+    "Hedvin",
+    "Madeira",
+    "Mousserende vin",
+    "Portvin",
+    "fransk hvidvin",
+    "hvidvin",
+    "hvidvin fra Frankrig",
+    "rosévin",
+    "rødvin",
+    "rødvin fra Frankrig",
+    "sherry",
+    "tør hvidvin",
+    "vin"
+   ],
+   "de": [
+    "Amontillado-Sherry",
+    "Likörwein",
+    "Madeira",
+    "Muscadet",
+    "Perlwein",
+    "Portwein",
+    "Roséwein",
+    "Rotwein",
+    "Rotwein aus Frankreich",
+    "Rotwein-Extrakt",
+    "Sauternes",
+    "Schaumwein",
+    "Sekt",
+    "Wein",
+    "Weisswein",
+    "Weissweinextrakt",
+    "Weißwein",
+    "Weißwein aus Frankreich",
+    "Weißweinextrakt",
+    "französischer Rotwein",
+    "französischer Weißwein",
+    "modifizierter roter Portwein",
+    "roter Port",
+    "roter Portwein",
+    "sherry",
+    "trockener Weißwein"
+   ],
+   "el": [
+    "Οίνος της Μαδέρας",
+    "Πόρτο",
+    "αφρώδης οίνος",
+    "κρασί",
+    "κρασί Μαρσάλα"
+   ],
+   "en": [
+    "Jura white wine",
+    "Madeira",
+    "Madeira wine",
+    "Marsala wine",
+    "amontillado sherry",
+    "apple wine",
+    "blackberry wine",
+    "dry white wine",
+    "fortified wine",
+    "fruit wine",
+    "liqueur wine",
+    "modified red port",
+    "muscadet",
+    "natural sweet wine",
+    "organic red wine",
+    "pedro ximenez wine",
+    "port",
+    "port wine",
+    "red port",
+    "red wine",
+    "red wine extract",
+    "red wine from France",
+    "rosé",
+    "rosé wine",
+    "ruby port",
+    "sauternes",
+    "sherry",
+    "sherry wine",
+    "sparkling wine",
+    "stale wine",
+    "sweet wine",
+    "white wine",
+    "white wine extract",
+    "white wine from France",
+    "white wine from cava",
+    "wine"
+   ],
+   "eo": [
+    "Madejra vino",
+    "Oporto",
+    "fortigita vino",
+    "ruĝa vino",
+    "vino",
+    "Ŝaŭmvino",
+    "ŝereo"
+   ],
+   "es": [
+    "Extracto de vino blanco",
+    "Madeira",
+    "Marsala",
+    "Oporto",
+    "Sauternes",
+    "jerez",
+    "vino",
+    "vino Pedro Ximenez",
+    "vino blanco",
+    "vino blanco base cava",
+    "vino de Marsala",
+    "vino espumoso",
+    "vino fortificado",
+    "vino oporto",
+    "vino rancio",
+    "vino rosado",
+    "vino tinto",
+    "vino tinto Mencia",
+    "vino tinto de Francia",
+    "vino tinto francés"
+   ],
+   "et": [
+    "Madeira",
+    "Vahuvein",
+    "vein",
+    "šerri"
+   ],
+   "eu": [
+    "Ardo gorri",
+    "Ardo zuri",
+    "Madeira",
+    "Porto",
+    "ardo",
+    "ardo beltz",
+    "jerez"
+   ],
+   "fa": [
+    "شراب",
+    "شراب تقویت شده",
+    "شراب سرخ",
+    "شراب سفید",
+    "شراب مارسالا",
+    "شراب پورت",
+    "شراب گازدار",
+    "شراب گلی"
+   ],
+   "fi": [
+    "Kuohuviini",
+    "Marsala",
+    "Portviini",
+    "Roseeviini",
+    "Väkevä viini",
+    "kuiva valkoviini",
+    "luomu punaviini",
+    "luomupunaviini",
+    "madeira",
+    "madeira-viini",
+    "marsala-viini",
+    "punainen portviini",
+    "punaviini",
+    "punaviiniuute",
+    "sauternes",
+    "sauternes-viini",
+    "sherry",
+    "valkoviini",
+    "valkoviiniuute",
+    "viini"
+   ],
+   "fo": [
+    "Brúsandi vín",
+    "Heitvín",
+    "Hvítvín",
+    "Madeiravín",
+    "Marsalavín",
+    "Portvín",
+    "Reyðvín",
+    "Rosévín",
+    "Vín"
+   ],
+   "fr": [
+    "Madère",
+    "apéritif à base de vin",
+    "extrait de vin blanc",
+    "extrait de vin blanc distillé",
+    "extrait de vin rouge",
+    "marsala",
+    "muscadet",
+    "porto",
+    "porto rouge",
+    "porto rouge modifié",
+    "sauternes",
+    "vin",
+    "vin Marsala AOC",
+    "vin aromatisé",
+    "vin biologique contient des sulfites",
+    "vin blanc",
+    "vin blanc arbois aoc",
+    "vin blanc condrieu aop",
+    "vin blanc coteaux du layon aop",
+    "vin blanc coteaux du lyonnais aop",
+    "vin blanc de France",
+    "vin blanc du Jura",
+    "vin blanc modifié",
+    "vin blanc muscadet",
+    "vin blanc réduit",
+    "vin blanc sec",
+    "vin bordeaux rouge",
+    "vin cremant de Loire aop",
+    "vin de France",
+    "vin de Madère",
+    "vin de liqueur",
+    "vin doux",
+    "vin doux naturel",
+    "vin français",
+    "vin marsala",
+    "vin mousseux",
+    "vin rosé",
+    "vin rouge",
+    "vin rouge bio",
+    "vin rouge biologique",
+    "vin rouge bordeaux",
+    "vin rouge bordeaux aoc",
+    "vin rouge cote de brouilly",
+    "vin rouge coteaux du lyonnais",
+    "vin rouge de Bourgogne",
+    "vin rouge de France",
+    "vin rouge issu des cépages merlot",
+    "vin rouge issu du cépage pinot noir",
+    "vin rouge puy de dome igp",
+    "vins blancs du Jura",
+    "xérès",
+    "xérès amontillado"
+   ],
+   "fy": [
+    "Port",
+    "Wyn"
+   ],
+   "ga": [
+    "Fíon",
+    "Fíon cúrach",
+    "Pórt",
+    "seiris"
+   ],
+   "gd": [
+    "Fìon"
+   ],
+   "gl": [
+    "Viño",
+    "Viño branco",
+    "Viño da Madeira",
+    "Viño do Porto",
+    "Viño tinto",
+    "Viño xeneroso",
+    "xerez"
+   ],
+   "gv": [
+    "Feeyn"
+   ],
+   "he": [
+    "יין",
+    "יין אדום",
+    "יין לבן",
+    "יין מאדירה",
+    "יין מחוזק",
+    "יין נתזים",
+    "יין סוטרן",
+    "מרסלה",
+    "פורט",
+    "שרי"
+   ],
+   "hi": [
+    "शराब"
+   ],
+   "hr": [
+    "amontillado sherry",
+    "bijelo vino",
+    "bijelo vino iz Francuske",
+    "bijelo vino iz cave",
+    "biser vino",
+    "crno vino",
+    "crno vino sa zaštićenom oznakom zemljopisnog podrijetla iz Francuske",
+    "crvena luka",
+    "desertno vino",
+    "ekstrakt bijelog vina",
+    "ekstrakt crnog vina",
+    "kupinovo vino",
+    "likersko vino",
+    "madeira",
+    "marsala",
+    "modificirani crveni port",
+    "muskadet",
+    "organsko crno vino",
+    "prirodno slatko vino",
+    "rubin luka",
+    "ružičasto vino",
+    "sauternes",
+    "slatko vino",
+    "suho bijelo vino",
+    "ustajalo vino",
+    "vina",
+    "vinho do Porto",
+    "vino",
+    "vino marsala",
+    "vino od jabuke",
+    "vino pedro ximenez",
+    "šeri"
+   ],
+   "ht": [
+    "Diven"
+   ],
+   "hu": [
+    "Madeira",
+    "Portói bor",
+    "bio vörösbor",
+    "bor",
+    "fehérbor",
+    "fehérbor kivonat",
+    "francia bor",
+    "francia borok",
+    "francia fehérbor",
+    "francia vörösbor",
+    "gyöngyözőbor",
+    "habzóbor",
+    "kékoportó",
+    "likőrbor",
+    "portói",
+    "rozébor",
+    "sherry",
+    "száraz fehérbor",
+    "vörös portói",
+    "vörösbor",
+    "vörösbor kivonat"
+   ],
+   "hy": [
+    "գինի",
+    "խերես",
+    "փրփրուն գինի"
+   ],
+   "ia": [
+    "Vino rosate",
+    "vino"
+   ],
+   "id": [
+    "Anggur Marsala",
+    "sherry"
+   ],
+   "io": [
+    "vino"
+   ],
+   "is": [
+    "Madeiravín",
+    "Púrtvín",
+    "Rauðvín",
+    "Styrkt vín",
+    "vín"
+   ],
+   "it": [
+    "Madeira",
+    "Porto",
+    "estratto di vino bianco",
+    "estratto di vino rosso",
+    "porto Ruby",
+    "porto rosso",
+    "porto rosso modificato",
+    "rosato",
+    "sauternes",
+    "sherry",
+    "sherry Amontillado",
+    "vino",
+    "vino Pedro Ximenez",
+    "vino bianco",
+    "vino bianco dalla Francia",
+    "vino bianco di cava",
+    "vino bianco secco",
+    "vino di Marsala",
+    "vino di mela",
+    "vino di mele",
+    "vino di more",
+    "vino dolce",
+    "vino dolce naturale",
+    "vino liquoroso",
+    "vino marsala",
+    "vino rosso",
+    "vino rosso biologico",
+    "vino rosso dalla Francia",
+    "vino spumante",
+    "vino stantio"
+   ],
+   "ja": [
+    "シェリー",
+    "ソーテルヌ",
+    "ポートワイン",
+    "マデイラ・ワイン",
+    "ミュスカデ",
+    "ロゼワイン",
+    "ワイン",
+    "強化ワイン",
+    "発泡性ワイン",
+    "白ワイン",
+    "赤ワイン",
+    "酒精強化ワイン"
+   ],
+   "ka": [
+    "მადერა",
+    "პორტვაინი",
+    "ღვინო",
+    "წითელი ღვინო"
+   ],
+   "kk": [
+    "Ақ шарап",
+    "Күшейтілген шараптар",
+    "Мадера",
+    "Шарап",
+    "херес",
+    "Қызыл таң"
+   ],
+   "km": [
+    "ស្រា"
+   ],
+   "ko": [
+    "강화 포도주",
+    "로제 와인",
+    "마데이라 포도주",
+    "발포성 포도주",
+    "백포도주",
+    "셰리",
+    "적포도주",
+    "포도주",
+    "포르투 포도주"
+   ],
+   "ku": [
+    "Şerab"
+   ],
+   "ky": [
+    "Шарап"
+   ],
+   "la": [
+    "Mixtella",
+    "vinum"
+   ],
+   "lb": [
+    "Roude Wäin",
+    "Wäin",
+    "Wäisse Wäin",
+    "sherry"
+   ],
+   "li": [
+    "Port",
+    "Wien"
+   ],
+   "lt": [
+    "Portveinas",
+    "Putojantis vynas",
+    "Rožinis vynas",
+    "Spirituotas vynas",
+    "cheresas",
+    "vynas"
+   ],
+   "lv": [
+    "Portvīns",
+    "baltvīna ekstrakts",
+    "dzirkstošais vīns",
+    "vīns"
+   ],
+   "mk": [
+    "Бело вино",
+    "Пенливо вино",
+    "Порто",
+    "Розе вино",
+    "Црвено вино",
+    "вино",
+    "зајакнато вино"
+   ],
+   "ml": [
+    "റൊസേ വീഞ്ഞ്",
+    "വീഞ്ഞ്"
+   ],
+   "mn": [
+    "Дарс"
+   ],
+   "mr": [
+    "वाईन"
+   ],
+   "ms": [
+    "Wain",
+    "syeri"
+   ],
+   "mt": [
+    "nbid"
+   ],
+   "my": [
+    "ဝိုင်"
+   ],
+   "nb": [
+    "Hvitvin",
+    "Madeira",
+    "Musserende vin",
+    "Portvin",
+    "Sauternes",
+    "Sterkvin",
+    "rosévin",
+    "rødvin",
+    "sherry",
+    "vin"
+   ],
+   "ne": [
+    "वाइन"
+   ],
+   "nl": [
+    "Madeira",
+    "Sauternes",
+    "biologische rode wijn",
+    "droge witte wijn",
+    "likeurwijn",
+    "mousserende wijn",
+    "port",
+    "rode port",
+    "rode wijn",
+    "rosé wijn",
+    "roséwijn",
+    "sherry",
+    "versterkte wijn",
+    "wijn",
+    "witte wijn",
+    "witte wijnextract"
+   ],
+   "nn": [
+    "Portvin",
+    "Raudvin",
+    "Sterkvin",
+    "rosévin",
+    "sherry",
+    "vin"
+   ],
+   "oc": [
+    "Porto",
+    "Vin efervescent",
+    "vin"
+   ],
+   "pa": [
+    "ਰੋਜ਼ੇ",
+    "ਵਾਈਨ"
+   ],
+   "pl": [
+    "Białe wino",
+    "Madera",
+    "Porto",
+    "Wino czerwone",
+    "Wino musujące",
+    "Wino różowe",
+    "Wino wzmacniane",
+    "czerwone wino",
+    "sherry",
+    "wino"
+   ],
+   "pt": [
+    "Sauternes",
+    "Vinho Marsala",
+    "Vinho da Madeira",
+    "Vinho do Porto",
+    "Vinho rosé",
+    "vinho",
+    "vinho branco",
+    "vinho de Marsala",
+    "vinho espumante",
+    "vinho fortificado",
+    "vinho tinto",
+    "xerez"
+   ],
+   "qu": [
+    "Winu"
+   ],
+   "ro": [
+    "Sauternes",
+    "Vin de Madeira",
+    "Vin de Marsala",
+    "Vin de Porto",
+    "Vin fortificat",
+    "vin",
+    "vin alb",
+    "vin rose",
+    "vin roșu",
+    "vin spumant"
+   ],
+   "ru": [
+    "Белое вино",
+    "Игристое вино",
+    "Креплёное вино",
+    "Мадера",
+    "Марсала",
+    "Портвейн",
+    "Розовое вино",
+    "Сотерн",
+    "вино",
+    "красное вино",
+    "мюскаде",
+    "сухое белое вино",
+    "херес"
+   ],
+   "sc": [
+    "Binu"
+   ],
+   "se": [
+    "Viidna"
+   ],
+   "sh": [
+    "Crno vino",
+    "Desertno vino",
+    "Porto",
+    "Vino",
+    "šeri"
+   ],
+   "sk": [
+    "Marsala",
+    "Portské víno",
+    "sekt",
+    "víno",
+    "víno Marsala",
+    "víno červené"
+   ],
+   "sl": [
+    "belo vino",
+    "vino",
+    "šeri"
+   ],
+   "sq": [],
+   "sr": [
+    "Црно вино",
+    "бијело вино",
+    "вино"
+   ],
+   "sv": [
+    "Madeiravin",
+    "Marsalavin",
+    "Mousserande vin",
+    "Portvin",
+    "Sauternesviner",
+    "Starkvin",
+    "rosévin",
+    "rödvin",
+    "rött vin",
+    "sherry",
+    "vin",
+    "vitt vin",
+    "vitvinsextrakt"
+   ],
+   "sw": [
+    "divai"
+   ],
+   "ta": [
+    "திராட்சைச் செங்கள்",
+    "வைன்"
+   ],
+   "tg": [
+    "Шароб"
+   ],
+   "th": [
+    "ไวน์"
+   ],
+   "tl": [
+    "Alak"
+   ],
+   "tr": [
+    "Beyaz şarap",
+    "Köpüklü şarap",
+    "Kırmızı şarap",
+    "Madeira şarabı",
+    "Porto şarabı",
+    "şarap"
+   ],
+   "tt": [
+    "Шәраб"
+   ],
+   "ug": [
+    "ۋىنو"
+   ],
+   "uk": [
+    "Ігристі вина",
+    "Біле вино",
+    "Вина кріплені",
+    "Мадера",
+    "Марсала",
+    "Портвейн",
+    "Рожеве вино",
+    "Червоне вино",
+    "вино",
+    "херес"
+   ],
+   "ur": [
+    "شراب",
+    "شیری"
+   ],
+   "uz": [
+    "Madera",
+    "Sharob"
+   ],
+   "vi": [
+    "Rượu vang Port",
+    "Rượu vang hồng",
+    "Rượu vang trắng",
+    "Rượu vang đỏ",
+    "Vang sủi",
+    "rượu vang",
+    "sherry"
+   ],
+   "vo": [
+    "Vein"
+   ],
+   "wa": [
+    "Vén"
+   ],
+   "xh": [
+    "Iveyn"
+   ],
+   "xx": [
+    "Marsala",
+    "muscadet"
+   ],
+   "yi": [
+    "וויין"
+   ],
+   "zh": [
+    "乾白葡萄酒",
+    "加强葡萄酒",
+    "桃红葡萄酒",
+    "气泡酒",
+    "波特酒",
+    "玛萨拉酒",
+    "白葡萄酒",
+    "紅葡萄酒",
+    "索泰爾納",
+    "葡萄酒",
+    "雪利酒",
+    "马德拉酒"
+   ]
+  },
+  "beer": {
+   "bg": [
+    "бира"
+   ],
+   "ca": [
+    "cervesa"
+   ],
+   "da": [
+    "øl"
+   ],
+   "de": [
+    "Bier"
+   ],
+   "el": [
+    "μπύρα"
+   ],
+   "en": [
+    "beer",
+    "brown beer",
+    "dark beer",
+    "malt beer",
+    "stout"
+   ],
+   "es": [
+    "Cerveza"
+   ],
+   "fi": [
+    "olut"
+   ],
+   "fr": [
+    "bière",
+    "bière blonde",
+    "bière brune"
+   ],
+   "hr": [
+    "pivo"
+   ],
+   "hu": [
+    "sör"
+   ],
+   "it": [
+    "birra"
+   ],
+   "nl": [
+    "Bier"
+   ],
+   "pl": [
+    "piwo"
+   ],
+   "ro": [
+    "bere"
+   ],
+   "ru": [
+    "Пиво"
+   ],
+   "sl": [
+    "pivo"
+   ],
+   "xx": [
+    "stout"
+   ]
+  },
+  "gelatin": {
+   "bg": [
+    "говежди желатин",
+    "желатин",
+    "желатин от телешко месо",
+    "птичи желатин",
+    "рибен желатин",
+    "свински желатин",
+    "телешки желатин"
+   ],
+   "ca": [
+    "gelatina d'aviram",
+    "gelatina de peix",
+    "gelatina de porc"
+   ],
+   "cs": [
+    "jedlá želatina"
+   ],
+   "da": [
+    "fjerkrægelatine",
+    "svin gelatine"
+   ],
+   "de": [
+    "Fisch-Gelatine",
+    "Geflügelgelatine",
+    "Koschere Gelatine",
+    "Rindergelatine",
+    "Schweinegelatine",
+    "schweinefreie Gelatine"
+   ],
+   "en": [
+    "beef gelatin",
+    "bovine gelatin",
+    "bovine gelatine",
+    "fish gelatine",
+    "gelatin",
+    "gelatin powder",
+    "gelatin sheet",
+    "gelatine powder",
+    "gelatine sheet",
+    "kosher gelatin",
+    "leaf gelatin",
+    "pork gelatin",
+    "powdered gelatin",
+    "powdered gelatine",
+    "sheet gelatin"
+   ],
+   "es": [
+    "Gelatina de ternera",
+    "gelatina de cerdo",
+    "gelatina de pescado",
+    "gelatina de pollo",
+    "gelatina kosher",
+    "gelatina no porcina"
+   ],
+   "fi": [
+    "kalagelatiini",
+    "kalaliivate",
+    "kalan liivate",
+    "liivate kalasta",
+    "liivate naudasta",
+    "liivate siasta",
+    "naudan liivate",
+    "nautagelatiini",
+    "nautaliivate",
+    "sian liivate",
+    "siipikarjaliivate",
+    "sikagelatiini",
+    "sikaliivate"
+   ],
+   "fr": [
+    "Gélatine kasher",
+    "feuille de gélatine",
+    "gélatine bovine",
+    "gélatine de boeuf",
+    "gélatine de bœuf",
+    "gélatine de poisson",
+    "gélatine de porc",
+    "gélatine de volaille",
+    "gélatine en feuille",
+    "gélatine en poudre",
+    "gélatine non porcine",
+    "gélatine porcine",
+    "poudre de gélatine"
+   ],
+   "hr": [
+    "goveda želatina",
+    "goveđa želatina",
+    "košer želatinu",
+    "riblja želatina",
+    "svinjska želatina",
+    "želatina",
+    "želatina od peradi"
+   ],
+   "hu": [
+    "baromfihús-zselatin",
+    "marhazselatin",
+    "sertészselatin"
+   ],
+   "it": [
+    "Gelatina kosher",
+    "gelatina",
+    "gelatina di maiale",
+    "gelatina di manzo",
+    "gelatina di pesce",
+    "gelatina di pollame",
+    "gelatina non suina"
+   ],
+   "ja": [
+    "ゼラチン"
+   ],
+   "lt": [
+    "jautienos želatina",
+    "kiaulienos želatina",
+    "paukštienos želatina",
+    "želatina",
+    "želatinos",
+    "žuvies želatina"
+   ],
+   "lv": [
+    "pārtikas želatīns",
+    "želatīns"
+   ],
+   "nl": [
+    "gevogeltegelatine",
+    "koosjere gelatine",
+    "rundergelatine",
+    "varkensgelatine",
+    "visgelatine"
+   ],
+   "pl": [
+    "koszerna żelatyna",
+    "żelatyna",
+    "żelatyna drobiowa",
+    "żelatyna spożywcza",
+    "żelatyna spożywcza wieprzowa",
+    "żelatyna wieprzowa",
+    "żelatyna wołowa",
+    "żelatynę wieprzową"
+   ],
+   "pt": [
+    "Gelatina de porco",
+    "gelatina de aves",
+    "gelatina kosher"
+   ],
+   "ro": [
+    "gelatină alimentară"
+   ],
+   "sl": [
+    "jedilna želatina",
+    "želatina"
+   ],
+   "sr": [
+    "jestivi želatin",
+    "želatin od peradi"
+   ],
+   "zh": [
+    "家禽明胶"
+   ]
+  },
+  "blood": {
+   "de": [
+    "Blut"
+   ],
+   "en": [
+    "blood"
+   ],
+   "es": [
+    "sangre"
+   ],
+   "fr": [
+    "sang"
+   ],
+   "it": [
+    "sangue"
+   ],
+   "nl": [
+    "bloed"
+   ],
+   "pt": [
+    "sangue"
+   ]
+  },
+  "lard": {
+   "an": [
+    "redetiu"
+   ],
+   "ca": [
+    "saïm"
+   ],
+   "cs": [
+    "sádlo",
+    "vepřové sádlo"
+   ],
+   "cv": [
+    "смалец"
+   ],
+   "de": [
+    "Schmalz"
+   ],
+   "en": [
+    "lard",
+    "lard and vegetable oil household shortening",
+    "lard and vegetable oil industrial shortening",
+    "lard and vegetable oil shortening",
+    "pork lard"
+   ],
+   "eo": [
+    "ŝmalco"
+   ],
+   "es": [
+    "manteca de cerdo",
+    "manteca de cerdo iberico"
+   ],
+   "fi": [
+    "silava"
+   ],
+   "fr": [
+    "lard gras",
+    "saindoux"
+   ],
+   "fy": [
+    "riezel"
+   ],
+   "ga": [
+    "blonag"
+   ],
+   "gd": [
+    "blonag"
+   ],
+   "gl": [
+    "manteiga de porco"
+   ],
+   "hr": [
+    "svinjski mast"
+   ],
+   "hu": [
+    "disznózsír"
+   ],
+   "io": [
+    "saimo"
+   ],
+   "it": [
+    "strutto"
+   ],
+   "ja": [
+    "ラード"
+   ],
+   "ko": [
+    "라드"
+   ],
+   "lb": [
+    "schmalz"
+   ],
+   "nb": [
+    "smult"
+   ],
+   "nl": [
+    "reuzel"
+   ],
+   "nn": [
+    "smult"
+   ],
+   "pl": [
+    "smalec",
+    "smalec wieprzowy"
+   ],
+   "pt": [
+    "banha"
+   ],
+   "ru": [
+    "смалец"
+   ],
+   "sv": [
+    "ister"
+   ],
+   "th": [
+    "มันหมู"
+   ],
+   "uk": [
+    "смалець"
+   ],
+   "wa": [
+    "saeyén"
+   ],
+   "zh": [
+    "豬油"
+   ]
+  },
+  "ham": {
+   "bg": [
+    "свинска шунка",
+    "шунка"
+   ],
+   "ca": [
+    "pernil",
+    "pernil cru",
+    "pernil cuit",
+    "pernil cuit de qualitat superior",
+    "pernil de porc",
+    "pernil serrà"
+   ],
+   "da": [
+    "kogt skinke",
+    "skinke"
+   ],
+   "de": [
+    "Delikatess Kochschinken",
+    "Italiänischer Rohschinken",
+    "Kochschinken",
+    "Rohschinken",
+    "Schinken",
+    "Serrano Rohschinken",
+    "britischer Schinken",
+    "gekochter Schinken",
+    "geräucherter Schinken mit natürlichen Säften"
+   ],
+   "en": [
+    "Bayonne ham",
+    "Coppa",
+    "Ham in cube",
+    "Italian raw ham",
+    "Serrano raw ham",
+    "british ham",
+    "cooked ham",
+    "dry-cured Parma ham",
+    "dry-cured Serrano ham",
+    "dry-cured ham",
+    "ham",
+    "pork ham",
+    "raw ham",
+    "smoked cured ham",
+    "smoked ham with natural juices",
+    "superior cooked ham"
+   ],
+   "es": [
+    "jamón",
+    "jamón cocido",
+    "jamón cocido de calidad superior",
+    "jamón crudo",
+    "jamón de cerdo",
+    "jamón serrano"
+   ],
+   "fi": [
+    "Superior keittokinkku",
+    "keittokinkku",
+    "kinkku",
+    "kinkkua",
+    "kypsennetty kinkku",
+    "porsaankinkku",
+    "raakakinkku",
+    "siankinkku"
+   ],
+   "fr": [
+    "Coppa",
+    "Dés de jambon",
+    "Jambon de Bayonne",
+    "jambon",
+    "jambon cru",
+    "jambon cru de Serrano",
+    "jambon cru fumé",
+    "jambon cru italien",
+    "jambon cuit",
+    "jambon cuit choix",
+    "jambon cuit choix fumé",
+    "jambon cuit de qualité supérieure avec couenne jambon de porc",
+    "jambon cuit standard",
+    "jambon cuit supérieur",
+    "jambon de porc",
+    "jambon de porc frais",
+    "jambon de porc français",
+    "jambon de porc issu d'animaux nourris sans ogm",
+    "jambon frais de porc",
+    "jambon sec",
+    "jambon sec Serrano",
+    "jambon sec de Parme",
+    "jambon serrano",
+    "jambons serrano"
+   ],
+   "hr": [
+    "bajon šunka",
+    "britanska šunka",
+    "coppa",
+    "dimljena pršuta",
+    "kuhana šunka",
+    "pršut",
+    "pršuta s prirodnim sokovima",
+    "serrano sirova šunka",
+    "sirova šunka",
+    "sušena parma šunka",
+    "sušena serrano šunka",
+    "talijanska sirova šunka",
+    "vrhunska kuhana šunka",
+    "šunka",
+    "šunka u kockama"
+   ],
+   "hu": [
+    "főtt sonka",
+    "sonka"
+   ],
+   "it": [
+    "coppa",
+    "prosciutto",
+    "prosciutto a cubetti",
+    "prosciutto affumicato con succhi naturali",
+    "prosciutto britannico",
+    "prosciutto cotto",
+    "prosciutto cotto Superiore",
+    "prosciutto crudo",
+    "prosciutto crudo affumicato",
+    "prosciutto crudo italiano",
+    "prosciutto crudo serrano",
+    "prosciutto di Bayonne"
+   ],
+   "ja": [
+    "ハム"
+   ],
+   "lt": [
+    "kiaulienos kumpis"
+   ],
+   "lv": [
+    "šķiņķis"
+   ],
+   "nb": [
+    "skinke"
+   ],
+   "nl": [
+    "Italiaanse rauwe ham",
+    "gekookte ham",
+    "ham",
+    "rauwe ham"
+   ],
+   "pl": [
+    "mięso wieprzowe z szynki",
+    "mięso z szynki wieprzowej",
+    "szynka",
+    "szynka wieprzowa",
+    "szynki",
+    "szynki wieprzowej"
+   ],
+   "pt": [
+    "fiambre",
+    "fiambre cozinhado",
+    "presunto"
+   ],
+   "ro": [
+    "șuncă",
+    "șuncă de porc"
+   ],
+   "ru": [
+    "Ветчина"
+   ],
+   "sv": [
+    "kokt skinka",
+    "skinka",
+    "skinka av gris",
+    "svinskinka"
+   ],
+   "zh": [
+    "火腿"
+   ]
+  },
+  "bacon": {
+   "ar": [
+    "باكون"
+   ],
+   "be": [
+    "Бекон"
+   ],
+   "bg": [
+    "Сланина",
+    "пушен бекон"
+   ],
+   "br": [
+    "Kig-sall",
+    "lardez"
+   ],
+   "ca": [
+    "cansalada",
+    "cansalada de porc",
+    "cansalada fumada",
+    "cansalada fumat fregit"
+   ],
+   "cs": [
+    "slanina"
+   ],
+   "cv": [
+    "Бекон"
+   ],
+   "cy": [
+    "Bacwn"
+   ],
+   "da": [
+    "Bacon"
+   ],
+   "de": [
+    "Schweinespeck",
+    "Speck",
+    "Speckstreifen",
+    "Speckwürfel",
+    "Speckwürfel gekocht und geräuchert",
+    "gekochte Speckwürfel",
+    "geräucherte Speckwürfel",
+    "geräucherter Speck"
+   ],
+   "el": [
+    "Μπέικον"
+   ],
+   "en": [
+    "bacon",
+    "cooked lardoons",
+    "lardon",
+    "lardoon",
+    "smoked bacon",
+    "smoked cooked lardoons",
+    "smoked lardoons",
+    "unprepared canadian bacon"
+   ],
+   "eo": [
+    "lardo"
+   ],
+   "es": [
+    "Tocino ahumado",
+    "bacon",
+    "mechar",
+    "mechas de tocino",
+    "mechas de tocino ahumadas",
+    "mechas de tocino cocidas",
+    "panceta",
+    "tocineta",
+    "tocino",
+    "tocino ahumado frito"
+   ],
+   "eu": [
+    "Hirugihar"
+   ],
+   "fa": [
+    "بیکن"
+   ],
+   "fi": [
+    "Pekoni",
+    "savupekoni",
+    "savustettu pekoni"
+   ],
+   "fr": [
+    "bacon",
+    "bacon canadien non préparé",
+    "barde",
+    "lard",
+    "lard de porc",
+    "lard fumé",
+    "lardon fumé",
+    "lardons",
+    "lardons cuits",
+    "lardons cuits fumés",
+    "lardons cuits fumés rissolés",
+    "lardons fumés",
+    "lardons supérieurs"
+   ],
+   "ga": [
+    "Bagún"
+   ],
+   "gl": [
+    "Touciño"
+   ],
+   "he": [
+    "לארדון",
+    "קותל חזיר"
+   ],
+   "hr": [
+    "dimljena slanina",
+    "dimljeni kuhani lardoons",
+    "dimljeni lonci",
+    "kuhane masnice",
+    "slanina",
+    "šunka kockice"
+   ],
+   "ht": [
+    "La"
+   ],
+   "hu": [
+    "bacon",
+    "bacon szalonna",
+    "füstölt bacon",
+    "füstölt bacon szalonna",
+    "szalonna"
+   ],
+   "id": [
+    "Bacon"
+   ],
+   "io": [
+    "Lardo"
+   ],
+   "is": [
+    "Beikon"
+   ],
+   "it": [
+    "Lardi affumicati",
+    "Lardo",
+    "bacon",
+    "lardo affumicato",
+    "lardo cotto",
+    "lardo cotto affumicato",
+    "pancetta",
+    "pancetta affumicata",
+    "pancetta di suino",
+    "pancetta suina",
+    "speck"
+   ],
+   "ja": [
+    "ベーコン",
+    "ラードン"
+   ],
+   "kk": [
+    "Бекон"
+   ],
+   "ko": [
+    "베이컨"
+   ],
+   "lv": [
+    "cūku speķis",
+    "speķis"
+   ],
+   "mk": [
+    "Сланина"
+   ],
+   "ml": [
+    "പന്നിയിറച്ചി"
+   ],
+   "mo": [
+    "Bacon"
+   ],
+   "nb": [
+    "bacon",
+    "spekk"
+   ],
+   "nl": [
+    "gerookt spek",
+    "gerookte spek",
+    "gerookte spekjes",
+    "spek",
+    "spekjes",
+    "spekreepjes",
+    "varkensspek"
+   ],
+   "nn": [
+    "flesk"
+   ],
+   "pa": [
+    "ਬੇਕਨ"
+   ],
+   "pl": [
+    "Boczek",
+    "boczek wieprzowy"
+   ],
+   "pt": [
+    "toucinho",
+    "toucinho cozido",
+    "toucinho cozido fumado",
+    "toucinho fumado"
+   ],
+   "ro": [
+    "bacon"
+   ],
+   "ru": [
+    "бекон"
+   ],
+   "sh": [
+    "Slanina"
+   ],
+   "sk": [
+    "Slanina"
+   ],
+   "sl": [
+    "Slanina"
+   ],
+   "sr": [
+    "сланина"
+   ],
+   "sv": [
+    "Bacon",
+    "rökt bacon",
+    "späck"
+   ],
+   "ta": [
+    "பன்றி இறைச்சி"
+   ],
+   "th": [
+    "เบคอน"
+   ],
+   "tl": [
+    "Bacon"
+   ],
+   "tr": [
+    "Domuz pastırması"
+   ],
+   "uk": [
+    "Бекон",
+    "Шпиковање меса"
+   ],
+   "ur": [
+    "بیکن"
+   ],
+   "uz": [
+    "Bekon"
+   ],
+   "vi": [
+    "Thịt muối"
+   ],
+   "wa": [
+    "lård"
+   ],
+   "yi": [
+    "שפעק"
+   ],
+   "zh": [
+    "煙肉"
+   ]
+  }
+ }
+}

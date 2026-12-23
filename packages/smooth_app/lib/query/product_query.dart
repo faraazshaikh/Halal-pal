@@ -304,6 +304,8 @@ abstract class ProductQuery {
     ProductField.NUTRIMENT_ENERGY_UNIT,
     ProductField.ADDITIVES,
     ProductField.INGREDIENTS_ANALYSIS_TAGS,
+    // Language-neutral ingredient ids, for the halal check.
+    ProductField.INGREDIENTS,
     ProductField.INGREDIENTS_TEXT,
     ProductField.INGREDIENTS_TEXT_ALL_LANGUAGES,
     ProductField.LABELS_TAGS,
