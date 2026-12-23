@@ -409,6 +409,30 @@ void main() {
     });
   });
 
+  test('soya lecithin is fine in other languages too (Nutella)', () {
+    final HalalResult r = checkHalal(
+      ingredientsText:
+          'Sucre, huile de palme, lait écrémé en poudre, cacao maigre, '
+          'émulsifiants: lécithines [SOJA], vanilline',
+      additiveNames: <String>['E322', 'E322i'],
+      ingredients: const <HalalIngredient>[
+        HalalIngredient('en:sugar', known: true),
+        HalalIngredient('en:emulsifier', known: true),
+        HalalIngredient('en:e322', known: true),
+        HalalIngredient('en:soya-lecithin', known: true),
+      ],
+    );
+    expect(r.verdict, HalalVerdict.clear);
+    expect(
+      checkHalal(
+        ingredientsText: 'Zucker, Emulgator: Lecithine',
+        additiveNames: <String>['E322'],
+      ).verdict,
+      HalalVerdict.mushbooh,
+    );
+    expect(verdictOf('Sugar, E322 (soya lecithin)'), HalalVerdict.clear);
+  });
+
   group('labels and wording', () {
     test('a label that denies halal never counts', () {
       for (final String tag in <String>[

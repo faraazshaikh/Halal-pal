@@ -113,13 +113,13 @@ HalalResult checkHalal({
   // The same rules on the names Open Food Facts gave each ingredient. If an
   // English text already mentions the word, that text decides: it knows the
   // context ("microbial rennet", "alcohol-free").
-  if (ingredients.isNotEmpty) {
-    final String names = _normalise(
-      ingredients
-          .where((HalalIngredient i) => i.known && i.id.startsWith('en:'))
-          .map((HalalIngredient i) => i.id.substring(3).replaceAll('-', ' '))
-          .join(', '),
-    );
+  final String names = _normalise(
+    ingredients
+        .where((HalalIngredient i) => i.known && i.id.startsWith('en:'))
+        .map((HalalIngredient i) => i.id.substring(3).replaceAll('-', ' '))
+        .join(', '),
+  );
+  if (names.isNotEmpty) {
     _checkText(
       names,
       found,
@@ -128,12 +128,15 @@ HalalResult checkHalal({
     );
   }
 
+  // Open Food Facts works these out from the list, so anything the list itself
+  // already settled ("soya lecithin" for E322) is not asked again.
   for (final String additive in additives) {
     _checkENumbers(
       _extractENumbers(additive),
       found,
       halalCertified: halalCertified,
-      unlessMentionedIn: readable,
+      unlessMentionedIn: <String>[...readable, names],
+      wordsIn: texts,
     );
   }
 
@@ -444,6 +447,7 @@ void _checkText(
     found,
     halalCertified: halalCertified,
     unlessMentionedIn: unlessMentionedIn,
+    wordsIn: <String>[text],
   );
 }
 
@@ -502,6 +506,7 @@ void _checkENumbers(
   _Findings found, {
   required bool halalCertified,
   List<String> unlessMentionedIn = const <String>[],
+  Iterable<String> wordsIn = const <String>[],
 }) {
   bool mentioned(String code) {
     if (unlessMentionedIn.any(
@@ -509,9 +514,13 @@ void _checkENumbers(
     )) {
       return true;
     }
-    // E472E and E472 both belong to the word rule of their plain number.
+    if (code == 'E322' && wordsIn.any(_PLANT_LECITHIN.hasMatch)) {
+      return true;
+    }
+    // "E322 (soya lecithin)": the word rule has already judged it.
     final _CompiledRule? word = _byTerm[HALAL_E_NUMBER_WORDS[code]];
-    return word != null && unlessMentionedIn.any(word.pattern.hasMatch);
+    return word != null &&
+        <String>[...unlessMentionedIn, ...wordsIn].any(word.pattern.hasMatch);
   }
 
   for (final HalalRule rule in HALAL_HARAM_E_NUMBERS) {
@@ -532,6 +541,18 @@ void _checkENumbers(
     }
   }
 }
+
+/// Lecithin from a plant, in the languages of most labels: "lécithines
+/// [soja]", "Sojalecithin", "соев лецитин".
+final RegExp _PLANT_LECITHIN = RegExp(
+  '(?:$_LECITHIN_PLANTS)[\\p{L}\\s-]{0,12}$_LECITHIN|'
+  '$_LECITHIN\\p{L}*[\\s(\\[:]*(?:\\p{L}{1,4}\\s)?(?:$_LECITHIN_PLANTS)',
+  unicode: true,
+);
+const String _LECITHIN = '(?:l[eé][ck]i[tz]h?in|лецитин)';
+const String _LECITHIN_PLANTS =
+    'soj|soy|soi|соев|соя|tournesol|sonnenblum|zonnebloem|girasol|'
+    'słonecz|slneč|slunečn|solros|solsik|подсолнеч|ayçiçe|colza|raps|řepk';
 
 /// Haram words of other languages. Runs on every text, because an English list
 /// can hold a foreign word, but words that the English rules know are left to
