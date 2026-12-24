@@ -1,159 +1,204 @@
-name: 🕌 Halal debug APK
+name: 🕌 Halal Pal build and release
 
-# Builds an installable debug APK of this fork and runs the halal checker tests.
-# Download the APK from the run page: Actions > this run > Artifacts.
+# /!\ Never rename, move or delete this file. Android only installs an update
+# with a higher build number, and the build number is this workflow's run count
+# plus 1000. A new file name would start again at 1.
+#
+# Every job gets only the access it needs:
+#
+#   plan            reads the version and decides whether this is a release
+#   checks          formatting, code analysis and every test
+#   build           builds the app, without the signing key
+#   emulator-smoke  opens the app on an emulator and checks real verdicts
+#   evidence        keeps the emulator's screenshots and logs
+#   sign            the only job that sees the signing key; no outside code in it
+#   publish         the only job that can change the public download; no key in it
+#
+# A release is a push to halalpal-rebrand with a new version number in
+# packages/smooth_app/pubspec.yaml. Any other push is tested, not published.
+# More in docs/RELEASING.md.
+#
+# Outside tools are locked to an exact commit (the version is in the comment),
+# so nobody can change what runs here by moving a tag.
 on:
   workflow_dispatch:
   push:
     branches:
-      - halal-badge
       - halalpal-rebrand
-      - halalpal-reports
-    # The download page lives in site/ and needs no app build.
+      # Tried here first: tested like a release, never signed or published.
+      - halalpal-next
+    # The download page and the documentation need no app build.
     paths-ignore:
       - 'site/**'
+      - 'n8n/**'
+      - 'fastlane/**'
+      - '**/*.md'
 
+# Read-only unless a job asks for more.
 permissions:
-  # contents: write lets the last step update the public 'latest' release.
-  contents: write
+  contents: read
 
 jobs:
-  build:
-    name: Test and build debug APK
+  plan:
+    name: Is this a release?
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    defaults:
-      run:
-        shell: bash
+    timeout-minutes: 5
     outputs:
-      signed: ${{ steps.sign.outputs.signed }}
-      release_built: ${{ steps.release.outcome }}
+      version: ${{ steps.plan.outputs.version }}
+      build: ${{ steps.plan.outputs.build }}
+      release: ${{ steps.plan.outputs.release }}
     steps:
       - name: 📂 Checkout code
-        uses: actions/checkout@v7
-
-      - name: ☕ Setup Java
-        uses: actions/setup-java@v6.2.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          distribution: temurin
-          java-version: 21
+          persist-credentials: false
 
-      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> $GITHUB_OUTPUT
+      - name: 🧭 Compare with the published version
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/release/plan.sh
+
+  checks:
+    name: Code analysis and all tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # A newer push makes the older run pointless: stop it.
+    concurrency:
+      group: halalpal-checks-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: 📂 Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> "$GITHUB_OUTPUT"
         id: flutter-version
 
       - name: 🪺 Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           cache: true
           flutter-version: ${{ steps.flutter-version.outputs.FLUTTER_VERSION }}
           cache-key: flutter-${{ hashFiles('flutter-version.txt')}}-${{ hashFiles('packages/smooth_app/pubspec.lock')}}
 
-      - name: 🔧 Enable scanner and store dependencies
+      - name: 📦 Get dependencies
+        run: ci/pub_get.sh
+
+      - name: 🧹 Formatting
         run: |
-          chmod +x ci/dependencies/scanner/enable_mlkit_dependency.sh ci/dependencies/app_store/enable_google_play_dependency.sh
-          ci/dependencies/scanner/enable_mlkit_dependency.sh
-          ci/dependencies/app_store/enable_google_play_dependency.sh
+          dart format . > /dev/null
+          git diff --exit-code -- '*.dart' || { echo "::error::Run 'dart format .' and commit the result (see the changes above)"; exit 1; }
+
+      - name: 🔎 Code analysis
+        if: ${{ !cancelled() }}
+        run: flutter analyze --fatal-infos --fatal-warnings .
+
+      - name: 🧪 Every test of every package
+        if: ${{ !cancelled() }}
+        run: bash ci/run_all_tests.sh
+
+      - name: 🚢 Tests of the release scripts
+        if: ${{ !cancelled() }}
+        run: bash ci/release/test_release_scripts.sh
+
+  build:
+    name: Build the app (unsigned)
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: halalpal-build-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: 📂 Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: ☕ Setup Java
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> "$GITHUB_OUTPUT"
+        id: flutter-version
+
+      # No cache: other workflows can write to it, and this is the build that
+      # people install.
+      - name: 🪺 Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          cache: false
+          flutter-version: ${{ steps.flutter-version.outputs.FLUTTER_VERSION }}
+
+      - name: 🔧 Enable the ML Kit scanner
+        run: bash ci/dependencies/scanner/enable_mlkit_dependency.sh
 
       - name: 📦 Get dependencies
         run: ci/pub_get.sh
 
-      - name: 🧪 Halal checker tests
-        working-directory: packages/smooth_app
-        run: flutter test test/helpers/halal_checker_test.dart test/helpers/halal_official_names_test.dart test/helpers/update_checker_test.dart test/helpers/analytics_tracker_test.dart test/pages/navigator/card_to_page_transition_test.dart test/helpers/halal_reporting_test.dart test/database/dao_product_list_test.dart test/data_models/preferences/usage_consent_migration_test.dart test/data_models/fetched_product_test.dart test/pages/product/halal_card_test.dart test/pages/scan/scan_announcer_test.dart test/pages/scan/scan_product_card_not_found_layout_test.dart
-
-      - name: 📱 Build debug APK
+      # Without the release key in the environment, Gradle signs with the public
+      # debug key. The sign job replaces that signature.
+      - name: 🚀 Build the release app
         working-directory: packages/smooth_app
         env:
           # sentry_flutter needs minSdk 26 (Android 8.0+); build.gradle.kts
           # reads this Gradle project property.
           ORG_GRADLE_PROJECT_minSdk: 26
-        # Build number goes up with every CI run so a new APK always installs
-        # over the previous one (pubspec starts at 1000, above the old 734).
-        run: flutter build apk --debug --build-number=$((1000 + ${{ github.run_number }})) -t lib/entrypoints/android/main_google_play.dart --target-platform android-arm64
-
-      - name: ⬆️ Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: halal-pal-debug-apk
-          path: packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk
-          retention-days: 14
-
-      - name: 🔑 Prepare release signing key (if secrets are set)
-        id: sign
-        env:
-          KS_B64: ${{ secrets.SIGN_KEYSTORE_B64 || secrets.SIGN_KEYSTORE_864 }}
-        run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/halalpal-release.jks"
-            echo "SIGN_STORE_PATH=$RUNNER_TEMP/halalpal-release.jks" >> "$GITHUB_ENV"
-            echo "signed=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "signed=no" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: 🚀 Build release APK (fast, personal sideload)
-        id: release
-        continue-on-error: true
-        working-directory: packages/smooth_app
-        env:
-          ORG_GRADLE_PROJECT_minSdk: 26
           ORG_GRADLE_PROJECT_arm64Only: true
-          SIGN_STORE_PASSWORD: ${{ secrets.SIGN_STORE_PASSWORD }}
-          SIGN_KEY_ALIAS: ${{ secrets.SIGN_KEY_ALIAS }}
-          SIGN_KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
-        run: flutter build apk --release --build-number=$((1000 + ${{ github.run_number }})) -t lib/entrypoints/android/main_google_play.dart --target-platform android-arm64
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: flutter build apk --release --build-number="$BUILD" -t lib/entrypoints/android/main_google_play.dart --target-platform android-arm64
 
-      # A phone the app has no engine for must refuse the install, not crash.
-      - name: 📵 Check that the release fits 64-bit phones only
-        if: steps.release.outcome == 'success'
-        working-directory: packages/smooth_app
-        run: |
-          unzip -Z1 build/app/outputs/flutter-apk/app-release.apk 'lib/*' | cut -d/ -f2 | sort | uniq -c
-          test "$(unzip -Z1 build/app/outputs/flutter-apk/app-release.apk 'lib/*' | cut -d/ -f2 | sort -u)" = "arm64-v8a"
-          unzip -Z1 build/app/outputs/flutter-apk/app-release.apk 'lib/arm64-v8a/*' | grep -q libapp.so
+      - name: 📵 Check the app file
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: bash ci/release/check_apk.sh packages/smooth_app/build/app/outputs/flutter-apk/app-release.apk
 
-      - name: ⬆️ Upload release APK
-        if: steps.release.outcome == 'success'
-        uses: actions/upload-artifact@v4
+      - name: ⬆️ Keep the unsigned app for the sign job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: halal-pal-release-apk
+          name: halal-pal-unsigned
           path: packages/smooth_app/build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 14
+          if-no-files-found: error
+          retention-days: 7
 
-  # Opens the real app on an Android emulator and visits every main screen.
-  # A screen that crashes fails this job, and then nothing is published.
+  # Opens the real app on an Android emulator, visits every main screen and
+  # compares the verdicts on screen with the expected ones.
   emulator-smoke:
-    name: Emulator smoke test (every screen opens)
+    name: Emulator test (screens and verdicts)
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    defaults:
-      run:
-        shell: bash
+    concurrency:
+      group: halalpal-emulator-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: 📂 Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: ☕ Setup Java
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
         with:
           distribution: temurin
           java-version: 21
 
-      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> $GITHUB_OUTPUT
+      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> "$GITHUB_OUTPUT"
         id: flutter-version
 
       - name: 🪺 Setup Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           cache: true
           flutter-version: ${{ steps.flutter-version.outputs.FLUTTER_VERSION }}
           cache-key: flutter-${{ hashFiles('flutter-version.txt')}}-${{ hashFiles('packages/smooth_app/pubspec.lock')}}
 
-      - name: 🔧 Enable scanner and store dependencies
-        run: |
-          chmod +x ci/dependencies/scanner/enable_mlkit_dependency.sh ci/dependencies/app_store/enable_google_play_dependency.sh
-          ci/dependencies/scanner/enable_mlkit_dependency.sh
-          ci/dependencies/app_store/enable_google_play_dependency.sh
+      - name: 🔧 Enable the ML Kit scanner
+        run: bash ci/dependencies/scanner/enable_mlkit_dependency.sh
 
       - name: 📦 Get dependencies
         run: ci/pub_get.sh
@@ -164,8 +209,8 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: 🤖 Run the smoke test on an emulator
-        uses: reactivecircus/android-emulator-runner@v2
+      - name: 🤖 Run the test on an emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
           target: google_apis
@@ -177,23 +222,40 @@ jobs:
 
       - name: ⬆️ Upload evidence (screenshots, test log, app log)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: emulator-evidence
           path: evidence/
           retention-days: 14
           if-no-files-found: warn
 
-      # Keep the screenshots where they can be opened without a login: a
-      # pre-release (never shown as the latest download) replaced on every run.
-      - name: 🖼️ Attach evidence to the test-evidence pre-release
-        if: always() && (github.ref == 'refs/heads/halalpal-rebrand' || github.ref == 'refs/heads/halalpal-reports')
-        continue-on-error: true
+  # Keeps the screenshots where they can be opened without a login: a
+  # pre-release (never shown as the latest download) replaced on every run.
+  evidence:
+    name: Keep the emulator's screenshots
+    needs: emulator-smoke
+    if: always() && contains(fromJSON('["success", "failure"]'), needs.emulator-smoke.result)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: halalpal-evidence
+      cancel-in-progress: false
+    steps:
+      - name: ⬇️ Download evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: emulator-evidence
+          path: evidence
+
+      - name: 🖼️ Attach it to the test-evidence pre-release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          zip -qr emulator-evidence.zip evidence || true
-          NOTES="Screenshots and logs from the emulator smoke test of run ${{ github.run_number }} (commit ${GITHUB_SHA::7}). Not an app download."
+          zip -qr emulator-evidence.zip evidence
+          NOTES="Screenshots and logs from the emulator test of run $GITHUB_RUN_NUMBER (commit ${GITHUB_SHA::7}). Not an app download."
           if gh release view test-evidence >/dev/null 2>&1; then
             gh release edit test-evidence --prerelease --notes "$NOTES"
           else
@@ -201,38 +263,77 @@ jobs:
           fi
           gh release upload test-evidence emulator-evidence.zip --clobber
 
-  # Permanent download link, no login and no expiry:
-  # https://github.com/faraazshaikh/halal-pal/releases/download/latest/HalalPal.apk
-  # The download page links here, so visitors always get the newest build.
-  # Runs only when the unit tests, the build AND the emulator smoke test passed.
-  publish:
-    name: Publish latest signed APK (only after all tests passed)
-    needs: [build, emulator-smoke]
-    if: needs.build.outputs.release_built == 'success' && needs.build.outputs.signed == 'yes' && github.ref == 'refs/heads/halalpal-rebrand'
+  sign:
+    name: Sign the app
+    needs: [plan, checks, build, emulator-smoke]
+    if: needs.plan.outputs.release == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: 📂 Checkout code
-        uses: actions/checkout@v7
-
-      - name: ⬇️ Download the tested release APK
-        uses: actions/download-artifact@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: halal-pal-release-apk
-          path: tested-apk
+          persist-credentials: false
 
-      - name: 📢 Publish latest signed APK
+      - name: ⬇️ Download the tested app
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: halal-pal-unsigned
+          path: unsigned
+
+      - name: 🔏 Sign it with the Halal Pal key
+        env:
+          # The first name is the intended one; the secret was saved as the second.
+          SIGN_KEYSTORE_B64: ${{ secrets.SIGN_KEYSTORE_B64 || secrets.SIGN_KEYSTORE_864 }}
+          SIGN_STORE_PASSWORD: ${{ secrets.SIGN_STORE_PASSWORD }}
+          SIGN_KEY_ALIAS: ${{ secrets.SIGN_KEY_ALIAS }}
+          SIGN_KEY_PASSWORD: ${{ secrets.SIGN_KEY_PASSWORD }}
+        run: bash ci/release/sign.sh unsigned/app-release.apk signed/HalalPal.apk
+
+      - name: 📵 Check the signed file
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: bash ci/release/check_apk.sh signed/HalalPal.apk
+
+      - name: ⬆️ Keep the signed app for the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: halal-pal-signed
+          path: signed/HalalPal.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  # Permanent download link, no login and no expiry:
+  # https://github.com/faraazshaikh/halal-pal/releases/download/latest/HalalPal.apk
+  # The download page links here, so visitors always get the newest version.
+  publish:
+    name: Publish the app
+    needs: [plan, sign]
+    if: needs.plan.outputs.release == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    # One at a time, and never stopped halfway.
+    concurrency:
+      group: halalpal-publish
+      cancel-in-progress: false
+    steps:
+      - name: 📂 Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: ⬇️ Download the signed app
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: halal-pal-signed
+          path: signed
+
+      - name: 📢 Publish it
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          cp tested-apk/app-release.apk HalalPal.apk
-          VER=$(grep '^version:' packages/smooth_app/pubspec.yaml | sed 's/version: *//; s/+.*//')
-          BUILD=$((1000 + ${{ github.run_number }}))
-          TITLE="Halal Pal $VER (build $BUILD)"
-          NOTES="Halal Pal $VER, build $BUILD. Built $(date -u +%Y-%m-%d). Passed the unit tests and the emulator smoke test (every main screen opens). A helper based on the ingredient list, not a halal certificate."
-          if gh release view latest >/dev/null 2>&1; then
-            gh release edit latest --title "$TITLE" --notes "$NOTES"
-            gh release upload latest HalalPal.apk --clobber
-          else
-            gh release create latest HalalPal.apk --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA"
-          fi
+          VERSION: ${{ needs.plan.outputs.version }}
+          BUILD: ${{ needs.plan.outputs.build }}
+        run: bash ci/release/publish.sh signed/HalalPal.apk

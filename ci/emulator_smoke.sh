@@ -22,7 +22,7 @@ adb -s "$DEVICE" shell getprop ro.build.version.sdk > "$EVID/android_sdk.txt" ||
 # exists, so the Scan screen takes the same path as on a phone.
 (
   for _ in $(seq 1 900); do
-    if adb -s "$DEVICE" shell pm list packages 2>/dev/null | grep -q "$APP_ID"; then
+    if [[ "$(adb -s "$DEVICE" shell pm list packages 2>/dev/null)" == *"$APP_ID"* ]]; then
       if adb -s "$DEVICE" shell pm grant "$APP_ID" android.permission.CAMERA; then
         echo "camera permission granted $(date +%H:%M:%S)" >> "$EVID/events.txt"
         break
@@ -59,7 +59,7 @@ echo "animation scales: $(adb -s "$DEVICE" shell settings get global animator_du
 ) &
 REC_PID=$!
 
-cd packages/smooth_app
+cd packages/smooth_app || exit 1
 # The test takes about 10 minutes, build included. Sometimes the tool never
 # connects to the app: stop then, so the logs below are still collected.
 timeout --signal=INT --kill-after=30 25m \
