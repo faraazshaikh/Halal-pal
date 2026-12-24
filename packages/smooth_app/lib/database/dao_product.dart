@@ -353,6 +353,26 @@ class DaoProduct extends AbstractSqlDao implements BulkDeletable {
     return localDatabase.database.delete(_TABLE_PRODUCT);
   }
 
+  /// Deletes the downloaded pages of these products and when they were opened.
+  Future<void> forget(List<String> barcodes) async =>
+      localDatabase.database.transaction((Transaction transaction) async {
+        const int slice = 500;
+        for (int start = 0; start < barcodes.length; start += slice) {
+          final List<String> some = barcodes.skip(start).take(slice).toList();
+          final String marks = List<String>.filled(some.length, '?').join(',');
+          for (final String table in <String>[
+            _TABLE_PRODUCT,
+            DaoProductLastAccess.TABLE,
+          ]) {
+            await transaction.delete(
+              table,
+              where: '$_TABLE_PRODUCT_COLUMN_BARCODE in ($marks)',
+              whereArgs: some,
+            );
+          }
+        }
+      });
+
   /// Returns the most recently locally accessed products with wrong language.
   ///
   /// Typical use-case: when the user changes the app language, downloading

@@ -3,9 +3,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:provider/provider.dart';
 import 'package:scanner_ml_kit/scanner_ml_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_card_found.dart';
+import 'package:smooth_app/data_models/product_list.dart';
+import 'package:smooth_app/database/dao_product.dart';
+import 'package:smooth_app/database/dao_product_list.dart';
+import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/helpers/entry_points_helper.dart';
 import 'package:smooth_app/main.dart' as app;
 import 'package:smooth_app/pages/navigator/card_to_page_transition.dart';
@@ -310,6 +315,53 @@ void main() {
         findsWidgets,
         reason: 'the list must be back after Back',
       );
+    });
+
+    await stage(tester, 'Clear erases the history everywhere', () async {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      final BuildContext context = tester.element(
+        find.byType(SmoothNavigationBar),
+      );
+      final LocalDatabase database = Provider.of<LocalDatabase>(
+        context,
+        listen: false,
+      );
+      final DaoProductList lists = DaoProductList(database);
+      final DaoProduct products = DaoProduct(database);
+      final ProductList history = ProductList.history();
+      await lists.get(history);
+      final List<String> before = List<String>.from(history.barcodes);
+      log('history holds ${before.length} product(s) before Clear');
+      expect(before, isNotEmpty, reason: 'the opened products are not there');
+      expect(await products.get(before.last), isNotNull);
+
+      await tester.tap(navIcon(Icons.history_rounded));
+      await wait(tester, 4);
+      await tester.tap(find.byIcon(Icons.more_vert_rounded).first);
+      await wait(tester, 1);
+      final Finder clear = find.text('Empty the list');
+      expect(clear, findsWidgets, reason: 'no Empty the list in the History menu');
+      await tester.tap(clear.first);
+      await wait(tester, 2);
+      final Finder yes = find.textContaining(
+        RegExp(r'^yes$', caseSensitive: false),
+      );
+      expect(yes, findsWidgets, reason: 'Clear did not ask for confirmation');
+      await tester.tap(yes.last);
+      await wait(tester, 4);
+
+      for (final ProductList list in <ProductList>[
+        ProductList.history(),
+        ProductList.scanHistory(),
+        ProductList.scanSession(),
+      ]) {
+        await lists.get(list);
+        expect(list.barcodes, isEmpty, reason: '${list.listType} is not empty');
+      }
+      expect(prefs.getString('halalpal_scan_times'), isNull);
+      // A product that is also in the saved search results may stay.
+      log('erased product still stored: '
+          '${await products.get(before.last) != null}');
     });
 
     log('FINISHED with ${failures.length} failed stage(s)');

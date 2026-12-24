@@ -11,6 +11,7 @@ class UserPreferencesMigrationTool {
         const _UserPreferencesMigrationV2(),
         const _UserPreferencesMigrationV3(),
         const _UserPreferencesMigrationV4(),
+        const _UserPreferencesMigrationV5(),
       ];
 
   static Future<void> onUpgrade(
@@ -122,4 +123,26 @@ class _UserPreferencesMigrationV4 extends UserPreferencesMigration {
 
   @override
   int get version => 4;
+}
+
+/// Before 1.1.1 the onboarding switched the usage counts on by itself, and that
+/// choice stayed after they became opt-in. Nobody can tell those installs from
+/// the ones where the user turned the counts on, so all of them start again
+/// from "off".
+class _UserPreferencesMigrationV5 extends UserPreferencesMigration {
+  const _UserPreferencesMigrationV5();
+
+  @override
+  Future<void> onUpgrade(
+    UserPreferences preferences,
+    int? oldVersion,
+    int newVersion,
+  ) async {
+    if (preferences.userTracking) {
+      await preferences.setUserTracking(false);
+    }
+  }
+
+  @override
+  int get version => 5;
 }

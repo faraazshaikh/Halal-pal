@@ -29,6 +29,11 @@ class LegalInformationRoot extends PreferencesRoot {
       PreferenceCard(
         tiles: <PreferenceTile>[
           UrlPreferenceTile(
+            icon: const icons.Incognito(),
+            title: 'Privacy: what Halal Pal sends',
+            url: 'https://halalpal.intellisenselabs.com/#privacy',
+          ),
+          UrlPreferenceTile(
             icon: const icons.Document(),
             title: 'Product data: Open Food Facts contributors (ODbL)',
             url: 'https://world.openfoodfacts.org/legal',

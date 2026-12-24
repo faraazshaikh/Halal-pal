@@ -10,13 +10,13 @@ class ScanTimes {
   static const String _KEY = 'halalpal_scan_times';
   static final Map<String, int> _times = <String, int>{};
   static final ValueNotifier<int> changes = ValueNotifier<int>(0);
-  static bool _loaded = false;
+  static Future<void>? _loading;
 
-  static Future<void> _load() async {
-    if (_loaded) {
-      return;
-    }
-    _loaded = true;
+  /// Reads the saved times once. Everyone waits for the same read, so a scan
+  /// made meanwhile cannot overwrite them.
+  static Future<void> _load() => _loading ??= _read();
+
+  static Future<void> _read() async {
     try {
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final String? raw = prefs.getString(_KEY);
@@ -33,16 +33,60 @@ class ScanTimes {
     }
   }
 
+  static Future<void> _save() async {
+    changes.value++;
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      if (_times.isEmpty) {
+        await prefs.remove(_KEY);
+      } else {
+        await prefs.setString(_KEY, jsonEncode(_times));
+      }
+    } catch (_) {}
+  }
+
   static Future<void> init() => _load();
 
   static Future<void> record(String barcode) async {
     await _load();
     _times[barcode] = DateTime.now().millisecondsSinceEpoch;
-    changes.value++;
-    try {
-      final SharedPreferences prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_KEY, jsonEncode(_times));
-    } catch (_) {}
+    await _save();
+  }
+
+  /// Forgets every barcode that is not in [barcodes]: a product that left the
+  /// history must not stay on record here.
+  static Future<void> keepOnly(Iterable<String> barcodes) async {
+    await _load();
+    final Set<String> keep = barcodes.toSet();
+    final int before = _times.length;
+    _times.removeWhere((String barcode, _) => !keep.contains(barcode));
+    if (_times.length != before) {
+      await _save();
+    }
+  }
+
+  /// Forgets these barcodes.
+  static Future<void> forget(Set<String> barcodes) async {
+    await _load();
+    final int before = _times.length;
+    _times.removeWhere((String barcode, _) => barcodes.contains(barcode));
+    if (_times.length != before) {
+      await _save();
+    }
+  }
+
+  /// Puts a time back, when the user undoes a removal.
+  static Future<void> restore(String barcode, DateTime time) async {
+    await _load();
+    _times[barcode] = time.millisecondsSinceEpoch;
+    await _save();
+  }
+
+  /// Starts again as if the app had just been opened.
+  @visibleForTesting
+  static void reset() {
+    _times.clear();
+    _loading = null;
   }
 
   static DateTime? of(String barcode) {

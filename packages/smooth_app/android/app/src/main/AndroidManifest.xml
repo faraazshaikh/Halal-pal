@@ -22,8 +22,7 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:hasFragileUserData="true"
-        android:allowBackup="true"
-        android:fullBackupContent="@xml/backup_scheme"
+        android:allowBackup="false"
         tools:targetApi="q">
 
         <property

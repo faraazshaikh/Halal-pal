@@ -128,11 +128,71 @@ class DaoProductList extends AbstractDao {
   }
 
   Future<void> _put(String key, _BarcodeList barcodeList) async {
+    final bool isHistory = key == getKey(ProductList.history());
+    final Set<String> removed = isHistory
+        ? (await _barcodesOf(key)).toSet().difference(
+            barcodeList.barcodes.toSet(),
+          )
+        : const <String>{};
     await _getBox().put(key, barcodeList);
     localDatabase.upToDateProductList.setLocalUpToDate(
       key,
       barcodeList.barcodes,
     );
+    // A product removed from the history must not stay on record in a place
+    // the user cannot see.
+    if (removed.isNotEmpty) {
+      await _filterOtherScanLists((String it) => !removed.contains(it));
+      await ScanTimes.forget(removed);
+    }
+  }
+
+  Future<List<String>> _barcodesOf(dynamic key) async =>
+      (await _getBox().get(key))?.barcodes ?? const <String>[];
+
+  Future<void> _filterOtherScanLists(bool Function(String) keep) async {
+    for (final ProductList list in _otherScanLists()) {
+      final String key = getKey(list);
+      final List<String> barcodes = await _barcodesOf(key);
+      final List<String> kept = barcodes.where(keep).toList();
+      if (kept.length != barcodes.length) {
+        await _put(key, _BarcodeList.now(kept));
+      }
+    }
+  }
+
+  /// Removes what earlier versions kept after a product left the history.
+  Future<void> dropForgottenScans() async {
+    final Set<String> history = (await _barcodesOf(
+      getKey(ProductList.history()),
+    )).toSet();
+    await _filterOtherScanLists(history.contains);
+    await ScanTimes.keepOnly(history);
+  }
+
+  static List<ProductList> _otherScanLists() => <ProductList>[
+    ProductList.scanSession(),
+    ProductList.scanHistory(),
+  ];
+
+  /// Clears the history and everything that follows it.
+  ///
+  /// Returns the barcodes that are now in no list at all, so that the product
+  /// pages downloaded for them can be deleted as well.
+  Future<List<String>> eraseHistory() async {
+    final Set<String> erased = <String>{
+      for (final ProductList list in <ProductList>[
+        ProductList.history(),
+        ..._otherScanLists(),
+      ])
+        ...await _barcodesOf(getKey(list)),
+    };
+    await clear(ProductList.history());
+    await dropForgottenScans();
+    for (final dynamic key in _getBox().keys.toList()) {
+      erased.removeAll(await _barcodesOf(key));
+    }
+    return erased.toList();
   }
 
   Future<void> put(ProductList productList) async =>

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_app/data_models/news_feed/newsfeed_provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
@@ -435,7 +434,6 @@ class _SmoothGoRouter {
     final UserPreferences userPreferences = context.read<UserPreferences>();
     ProductQuery.setLanguage(context, userPreferences);
     AnalyticsHelper.trackAppOpen(userPreferences);
-    context.read<AppNewsProvider>().loadLatestNews();
     return context.read<ProductPreferences>().refresh();
   }
 

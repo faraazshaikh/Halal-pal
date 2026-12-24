@@ -112,7 +112,7 @@
     <h1>Halal Pal</h1>
     <p class="tagline">Scan a barcode. See <strong>No haram found, Haram or Mushbooh</strong> first, with the reason.</p>
     <a class="btn" id="download" href="/download" rel="noopener">Download for Android</a>
-    <p class="meta" id="version">Version 1.2.2 &middot; Android 8 or newer &middot; about 80 MB</p>
+    <p class="meta" id="version">Version 1.2.3 &middot; Android 8 or newer &middot; about 80 MB</p>
   </div>
 </header>
 
@@ -178,8 +178,18 @@
   </section>
 
   <section>
-    <h2>Privacy</h2>
-    <p>No account, no ads. Your scan history stays on your phone. To fetch a product, the app sends its barcode to Open Food Facts. When opened, it also asks GitHub whether a newer version exists, and shows a bell if so. By default, Halal Pal sends its own team a short error report when the app crashes, so problems can be fixed; you can switch this off in Settings. Anonymous counts of which screens are used and which verdicts appear are off unless you turn them on in Settings. Neither includes your name, account, location or any barcode.</p>
+    <h2 id="privacy">Privacy</h2>
+    <p>No account and no ads. Your scan history stays on your phone and is not part of Android&rsquo;s cloud backup. <strong>Empty the list</strong> in the History menu erases it, with the products downloaded for it.</p>
+    <div class="card">
+      <ul>
+        <li><strong>Open Food Facts</strong> gets the barcode you scan or the words you search for, so it can send the product back. The request names the app and its version, with no ID for you or your phone. Like any website, it sees your internet address.</li>
+        <li><strong>Google</strong> makes the barcode reader (ML Kit). It reads barcodes on your phone and does not send camera pictures to Google. It does send Google figures about how well it runs and how often it is used.</li>
+        <li><strong>GitHub</strong> is asked, when the app opens, whether a newer version exists.</li>
+        <li><strong>Crash reports</strong> go to the Halal Pal team so problems can be fixed. They are on by default. Each holds the error, the app version and the time. Web addresses, long numbers such as barcodes, and email addresses are removed first.</li>
+        <li><strong>Usage counts</strong> are off unless you turn them on. They count which screens are used and which verdicts appear.</li>
+      </ul>
+    </div>
+    <p class="note" style="margin-top:12px">You can switch both off in Settings. Neither includes your name, account, location or any barcode.</p>
   </section>
 
   <section>

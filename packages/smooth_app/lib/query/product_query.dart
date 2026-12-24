@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/database/dao_secured_string.dart';
 import 'package:smooth_app/database/dao_string.dart';
@@ -11,7 +10,6 @@ import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/pages/preferences/country_selector/country.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_dev_mode.dart';
 import 'package:smooth_app/pages/product/product_type_extensions.dart';
-import 'package:uuid/uuid.dart';
 
 // ignore: avoid_classes_with_only_static_members
 abstract class ProductQuery {
@@ -139,23 +137,13 @@ abstract class ProductQuery {
 
   static const String _UUID_NAME = 'UUID_NAME_REV_1';
 
-  /// Sets the uuid id as "final variable", for instance for API queries.
+  /// Deletes the random id that earlier versions gave this phone and sent to
+  /// Open Food Facts with every request. Without one, requests carry no id.
   ///
   /// To be called at main / init.
-  static Future<void> setUuid(LocalDatabase localDatabase) async {
-    final DaoString uuidString = DaoString(localDatabase);
-    String? uuid = await uuidString.get(_UUID_NAME);
-
-    if (uuid == null) {
-      // Crop down to 16 letters for matomo
-      uuid = const Uuid().v4().replaceAll('-', '').substring(0, 16);
-      await uuidString.put(_UUID_NAME, uuid);
-    }
-    OpenFoodAPIConfiguration.uuid = uuid;
-    await Sentry.configureScope((Scope scope) {
-      scope.contexts['uuid'] = OpenFoodAPIConfiguration.uuid;
-      scope.setUser(SentryUser(username: OpenFoodAPIConfiguration.uuid));
-    });
+  static Future<void> forgetDeviceId(LocalDatabase localDatabase) async {
+    OpenFoodAPIConfiguration.uuid = null;
+    await DaoString(localDatabase).put(_UUID_NAME, null);
   }
 
   /// We don't track users for READ operations if they didn't consent.

@@ -2,9 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/up_to_date_product_list_provider.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
+import 'package:smooth_app/helpers/scan_times.dart';
 
 import '../tests_utils/local_database_mock.dart';
 
@@ -59,6 +61,74 @@ void main() {
     await box.close();
     await dao.init();
   }
+
+  group('history', () {
+    Future<List<String>> read(ProductList list) async {
+      await dao.get(list);
+      return list.barcodes;
+    }
+
+    Future<void> scan(String barcode) async {
+      await dao.push(ProductList.scanSession(), barcode);
+      await dao.push(ProductList.scanHistory(), barcode);
+      await dao.push(ProductList.history(), barcode);
+    }
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      ScanTimes.reset();
+    });
+
+    test('Clear leaves no barcode behind, but keeps the user lists', () async {
+      await scan('111');
+      await scan('222');
+      final ProductList groceries = ProductList.user('Groceries');
+      groceries.set(<String>['222', '333']);
+      await dao.put(groceries);
+
+      // 222 is still in a list of the user: its page must not be deleted.
+      expect(await dao.eraseHistory(), <String>['111']);
+
+      expect(await read(ProductList.history()), isEmpty);
+      expect(await read(ProductList.scanHistory()), isEmpty);
+      expect(await read(ProductList.scanSession()), isEmpty);
+      expect(await read(ProductList.user('Groceries')), <String>['222', '333']);
+      expect(ScanTimes.of('111'), isNull);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('halalpal_scan_times'), isNull);
+    });
+
+    test('a product removed from it is forgotten everywhere', () async {
+      await scan('111');
+      await scan('222');
+      await dao.set(ProductList.history(), '111', false);
+
+      expect(await read(ProductList.scanHistory()), <String>['222']);
+      expect(await read(ProductList.scanSession()), <String>['222']);
+      expect(ScanTimes.of('111'), isNull);
+      expect(ScanTimes.of('222'), isNotNull);
+    });
+
+    test('a scan in progress is not lost when another one lands', () async {
+      await dao.push(ProductList.scanSession(), '222');
+      await scan('111');
+
+      expect(await read(ProductList.scanSession()), <String>['222', '111']);
+    });
+
+    test('what earlier versions left behind is dropped', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'halalpal_scan_times': '{"111":1000,"222":2000}',
+      });
+      await dao.push(ProductList.scanHistory(), '111');
+      await scan('222');
+      await dao.dropForgottenScans();
+
+      expect(await read(ProductList.scanHistory()), <String>['222']);
+      expect(ScanTimes.of('111'), isNull);
+      expect(ScanTimes.of('222'), isNotNull);
+    });
+  });
 
   test('lists user lists without parsing unrelated database keys', () async {
     await populateLists();

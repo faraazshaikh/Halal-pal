@@ -32,8 +32,9 @@ class AppNewsProvider extends ChangeNotifier {
       _prodEnv = preferences.getFlag(
         UserPreferencesDevMode.userPreferencesFlagProd,
       ) {
+    // Halal Pal shows no Open Food Facts news, so nothing is downloaded unless
+    // the developer page asks for it.
     _preferences.addListener(_onPreferencesChanged);
-    loadLatestNews();
   }
 
   final UserPreferences _preferences;

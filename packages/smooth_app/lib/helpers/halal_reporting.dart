@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' show ErrorCallback, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
@@ -15,7 +16,9 @@ import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 ///
 /// What is sent: the app version, the platform, the error and its stack
 /// (crash reports) or event names such as "tab: history" and the verdict of a
-/// scan (usage). Never: names, accounts, locations or barcodes.
+/// scan (usage). Never: names, accounts, locations or barcodes. Error texts can
+/// hold a web address with the barcode in it, so [scrub] removes addresses,
+/// long numbers and emails before anything leaves the phone.
 ///
 /// Each of the two kinds is controlled by its own switch in the settings.
 /// Debug builds (tests, the emulator) never send anything.
@@ -122,10 +125,16 @@ class HalalReporting {
   /// Sends a crash report, if the switch is on. The same error is sent once,
   /// and at most five reports leave the phone per run.
   static Future<void> reportCrash(Object error, StackTrace? stack) async {
-    if (!_crashOn) {
+    if (!_crashOn || _isConnectionProblem(error)) {
       return;
     }
-    final String message = error.toString();
+    // The text of a FormatException repeats the data it could not read.
+    // In the message, unlike in the stack, every long number has to go.
+    final String message = scrub(
+      error is FormatException
+          ? 'FormatException: ${error.message}'
+          : error.toString(),
+    ).replaceAll(RegExp(r'\d{6,}'), '<number>');
     final String key = _cut(message, 200);
     if (_crashesSent >= 5 || !_crashKeys.add(key)) {
       return;
@@ -137,9 +146,32 @@ class HalalReporting {
       'platform': defaultTargetPlatform.name,
       'time': DateTime.now().toUtc().toIso8601String(),
       'error': _cut(message, 1500),
-      'stack': _cut(stack?.toString() ?? '', 6000),
+      'stack': _cut(scrub(stack?.toString() ?? ''), 6000),
     });
   }
+
+  /// Being offline, or a picture that does not load, is not a crash.
+  static bool _isConnectionProblem(Object error) =>
+      error is SocketException ||
+      error is HttpException ||
+      error is TlsException ||
+      error is http.ClientException ||
+      error is TimeoutException ||
+      error is NetworkImageLoadException;
+
+  /// Removes what could identify a product or a person from an error text: the
+  /// path of web addresses, email addresses, and numbers as long as a barcode.
+  @visibleForTesting
+  static String scrub(String text) => text
+      .replaceAllMapped(
+        RegExp(r'''(https?://)(?:[^\s/@"'<>]*@)?([^\s/?#"'<>)\],]+)[^\s"'<>)\],]*'''),
+        (Match m) => '${m[1]}${m[2]}/...',
+      )
+      .replaceAll(RegExp(r'[\w.+-]+(?:@|%40)[\w-]+\.[\w.-]+'), '<email>')
+      // Open Food Facts splits barcodes in picture paths: 301/762/042/2003.
+      .replaceAll(RegExp(r'\d{3}/\d{3}/\d{3}/\d+'), '<number>')
+      // Not inside the longer hexadecimal addresses of a stack trace.
+      .replaceAll(RegExp(r'(?<![0-9A-Fa-fx])\d{6,14}(?![0-9A-Fa-f])'), '<number>');
 
   /// Counts one anonymous usage event, if the switch is on.
   static void trackUsage(String name, [Map<String, String>? props]) {

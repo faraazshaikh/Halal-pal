@@ -5,7 +5,9 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:smooth_app/data_models/continuous_scan_model.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
@@ -128,7 +130,17 @@ class ProductListPopupClear extends ProductListPopupItem {
       ),
     );
     if (ok == true) {
-      await daoProductList.clear(productList);
+      if (productList.listType == ProductListType.HISTORY) {
+        // The products just scanned are still on the Scan screen.
+        final ContinuousScanModel? scans = context.mounted
+            ? context.read<ContinuousScanModel?>()
+            : null;
+        final List<String> erased = await daoProductList.eraseHistory();
+        await DaoProduct(localDatabase).forget(erased);
+        await scans?.refresh();
+      } else {
+        await daoProductList.clear(productList);
+      }
       await daoProductList.get(productList);
       return productList;
     }

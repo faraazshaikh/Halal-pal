@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -56,6 +59,73 @@ void main() {
         await HalalReporting.reportCrash(StateError('different $i'), null);
       }
       expect(sent, hasLength(5));
+    });
+
+    test('carry no barcode, web address path or email', () async {
+      setUpReporting(crash: true, usage: false);
+      await HalalReporting.reportCrash(
+        StateError(
+          'no product for code3017620422003 at '
+          'https://world.openfoodfacts.org/api/v3/product/3017620422003.json'
+          '?search_terms=pork+pie, picture '
+          '/images/products/301/762/042/2003/front.jpg, '
+          'text 01030176204220031719112510AB, user someone@example.com, line 42',
+        ),
+        StackTrace.fromString(
+          '#0 load (package:smooth_app/a.dart:12:34) 3017620422003',
+        ),
+      );
+      final String body = sent.single.body;
+      expect(body, isNot(contains('3017620422003')));
+      expect(body, isNot(contains('30176204220031')));
+      expect(body, isNot(contains('2003')));
+      expect(body, isNot(contains('pork')));
+      expect(body, isNot(contains('someone')));
+      // What is needed to fix the problem is still there.
+      expect(body, contains('https://world.openfoodfacts.org/...'));
+      expect(body, contains('line 42'));
+      expect(body, contains('package:smooth_app/a.dart:12:34'));
+    });
+
+    test('keep the addresses of a release stack trace', () {
+      const String frame =
+          '#00 abs 0000007a12345678 virt 00000000003b2f11 '
+          '_kDartIsolateSnapshotInstructions+0x1234567';
+      expect(HalalReporting.scrub(frame), frame);
+    });
+
+    test('do not repeat the data that could not be read', () async {
+      setUpReporting(crash: true, usage: false);
+      await HalalReporting.reportCrash(
+        const FormatException('Unexpected character', 'secret page text', 3),
+        null,
+      );
+      expect(sent.single.body, contains('Unexpected character'));
+      expect(sent.single.body, isNot(contains('secret')));
+    });
+
+    test('are not sent for a lost connection', () async {
+      setUpReporting(crash: true, usage: false);
+      for (final Object error in <Object>[
+        const SocketException('Failed host lookup'),
+        const HttpException('closed'),
+        const HandshakeException('bad'),
+        TimeoutException('slow'),
+        http.ClientException('gone'),
+        NetworkImageLoadException(
+          statusCode: 404,
+          uri: Uri.parse('https://images.example/3017620422003.jpg'),
+        ),
+      ]) {
+        await HalalReporting.reportCrash(error, null);
+      }
+      expect(sent, isEmpty);
+      // A problem with a file on the phone is a real one.
+      await HalalReporting.reportCrash(
+        const FileSystemException('disk full'),
+        null,
+      );
+      expect(sent, hasLength(1));
     });
 
     test('a failing server never throws', () async {

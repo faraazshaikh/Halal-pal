@@ -19,6 +19,7 @@ class _HistoryPageState extends State<HistoryPage> {
   void initState() {
     super.initState();
     ScanTimes.init();
+    DaoProductList(context.read<LocalDatabase>()).dropForgottenScans();
   }
 
   @protected

@@ -22,6 +22,7 @@ import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
 import 'package:smooth_app/helpers/app_helper.dart';
 import 'package:smooth_app/helpers/update_checker.dart';
 import 'package:smooth_app/helpers/robotoff_insight_helper.dart';
+import 'package:smooth_app/helpers/scan_times.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/all_product_list_modal.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_dev_mode.dart';
@@ -416,6 +417,7 @@ class _ProductListPageState extends State<ProductListPage>
         ),
         key: Key(barcode),
         onDismissed: (DismissDirection direction) async {
+          final DateTime? scannedAt = ScanTimes.of(barcode);
           final bool removed = productList.remove(barcode);
           bool removedFromSelectedBarcodes = false;
           if (removed) {
@@ -451,6 +453,10 @@ class _ProductListPageState extends State<ProductListPage>
                           _selectedBarcodes.add(barcode);
                         }
                         await DaoProductList(localDatabase).put(productList);
+                        if (productList.listType == ProductListType.HISTORY &&
+                            scannedAt != null) {
+                          await ScanTimes.restore(barcode, scannedAt);
+                        }
                         setState(() {});
                       },
                     ),

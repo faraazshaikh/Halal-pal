@@ -103,15 +103,32 @@ class _OnboardingWelcomePageContent extends StatelessWidget {
               widthFactor: 0.75,
               child: Align(
                 alignment: const Alignment(0, -0.2),
-                child: Text(
-                  'Scan any packaged food and see at once whether it is halal, doubtful or haram.',
-                  style: TextStyle(
-                    fontSize: 22 * fontMultiplier,
-                    height: 1.4,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF0B2A2B),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        'Scan any packaged food and see at once whether it has anything haram or doubtful in it.',
+                        style: TextStyle(
+                          fontSize: 22 * fontMultiplier,
+                          height: 1.4,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF0B2A2B),
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      SizedBox(height: 16 * fontMultiplier),
+                      Text(
+                        'If the app crashes, it sends us a short error report. You can switch this off in Settings.',
+                        style: TextStyle(
+                          fontSize: 14 * fontMultiplier,
+                          height: 1.4,
+                          color: const Color(0xFF0B2A2B),
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
-                  textAlign: TextAlign.center,
                 ),
               ),
             ),

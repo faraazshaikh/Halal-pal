@@ -253,7 +253,7 @@ class AppSettingsRoot extends PreferencesRoot {
       subtitleText:
           'If the app crashes, a short error report is sent to the Halal Pal '
           'team so the bug can be fixed. It holds the error and the app '
-          'version, with no name, account or location.',
+          'version, with no name, account, location or barcode.',
       state: userPreferences.crashReports,
       onToggle: (bool value) => userPreferences.setCrashReports(value),
     );

@@ -179,7 +179,7 @@ Future<bool> _init1() async {
   _themeProvider = ThemeProvider(_userPreferences);
 
   await CameraHelper.init();
-  await ProductQuery.setUuid(_localDatabase);
+  await ProductQuery.forgetDeviceId(_localDatabase);
   _init1done = true;
   return true;
 }
