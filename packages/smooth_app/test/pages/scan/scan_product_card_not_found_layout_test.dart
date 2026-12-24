@@ -76,6 +76,9 @@ void main() {
             ),
           );
 
+          // The first frame is empty: the translations are still loading.
+          await tester.pump();
+
           expect(tester.takeException(), isNull);
           expect(find.text('Not in the database'), findsOneWidget);
           expect(find.textContaining('on the pack'), findsOneWidget);

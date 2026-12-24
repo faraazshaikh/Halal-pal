@@ -60,7 +60,10 @@ echo "animation scales: $(adb -s "$DEVICE" shell settings get global animator_du
 REC_PID=$!
 
 cd packages/smooth_app
-flutter test integration_test/halalpal_smoke_test.dart -d "$DEVICE" 2>&1 | tee "$EVID/test.log"
+# The test takes about 10 minutes, build included. Sometimes the tool never
+# connects to the app: stop then, so the logs below are still collected.
+timeout --signal=INT --kill-after=30 25m \
+  flutter test integration_test/halalpal_smoke_test.dart -d "$DEVICE" 2>&1 | tee "$EVID/test.log"
 RESULT=${PIPESTATUS[0]}
 
 kill "$SHOT_PID" "$GRANT_PID" "$REC_PID" 2>/dev/null || true
