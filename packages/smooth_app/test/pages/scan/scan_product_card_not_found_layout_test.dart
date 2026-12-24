@@ -77,6 +77,8 @@ void main() {
           );
 
           expect(tester.takeException(), isNull);
+          expect(find.text('Not in the database'), findsOneWidget);
+          expect(find.textContaining('on the pack'), findsOneWidget);
         }
       }
     });

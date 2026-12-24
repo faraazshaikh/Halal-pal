@@ -6,6 +6,7 @@ import 'package:smooth_app/data_models/fetched_product.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/buttons/smooth_large_button_with_icon.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
+import 'package:smooth_app/helpers/unknown_product.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/product/common/product_refresher.dart';
@@ -118,8 +119,6 @@ class _ProductLoaderNotFoundState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations localizations = AppLocalizations.of(context);
-
     return FractionallySizedBox(
       widthFactor: 0.8,
       child: Column(
@@ -128,18 +127,18 @@ class _ProductLoaderNotFoundState extends StatelessWidget {
           SvgPicture.asset('assets/misc/error.svg'),
           const SizedBox(height: VERY_LARGE_SPACE),
           Text(
-            localizations.product_loader_not_found_title,
+            UnknownProduct.title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.displayMedium,
           ),
           const SizedBox(height: LARGE_SPACE),
           Text(
-            localizations.product_loader_not_found_message(barcode),
+            '${UnknownProduct.text}\n\n$barcode',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: VERY_LARGE_SPACE * 2),
           SmoothLargeButtonWithIcon(
-            text: localizations.add_product_information_button_label,
+            text: UnknownProduct.addButton,
             leadingIcon: const Icon(Icons.add),
             padding: const EdgeInsets.symmetric(vertical: LARGE_SPACE),
             onPressed: () {

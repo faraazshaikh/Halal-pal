@@ -81,8 +81,23 @@ class FetchedProduct {
     }
   }
 
-  /// A valid product needs to have photos (otherwise, we consider it as new)
-  bool get isValid =>
-      product?.statesTags != null &&
-      !product!.statesTags!.contains('en:photos-to-be-uploaded');
+  /// A valid product has something to show: a photo, a name or ingredients.
+  /// Without any of them it is an empty entry, treated like an unknown barcode.
+  bool get isValid {
+    final Product? product = this.product;
+    if (product == null) {
+      return false;
+    }
+    final bool hasPhotos =
+        product.statesTags != null &&
+        !product.statesTags!.contains('en:photos-to-be-uploaded');
+    return hasPhotos ||
+        product.ingredients?.isNotEmpty == true ||
+        <String?>[
+          product.ingredientsText,
+          ...?product.ingredientsTextInLanguages?.values,
+          product.productName,
+          ...?product.productNameInLanguages?.values,
+        ].any((String? text) => text?.trim().isNotEmpty == true);
+  }
 }

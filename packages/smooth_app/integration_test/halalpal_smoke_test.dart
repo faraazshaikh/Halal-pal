@@ -233,6 +233,25 @@ void main() {
       await wait(tester, 2);
     });
 
+    await stage(tester, 'Unknown barcode says: check the pack', () async {
+      final Finder field = find.byType(TextField);
+      expect(field, findsWidgets, reason: 'no search box');
+      final TextField box = tester.widget<TextField>(field.first);
+      box.controller!.text = '9780201379624';
+      box.onSubmitted!('9780201379624');
+      await wait(tester, 20);
+      expect(find.textContaining('New product found'), findsNothing);
+      expect(
+        find.textContaining(
+          RegExp('check the pack yourself', caseSensitive: false),
+        ),
+        findsWidgets,
+        reason: 'an unknown barcode must send people to the pack',
+      );
+      await tester.binding.handlePopRoute();
+      await wait(tester, 2);
+    });
+
     await stage(tester, 'Search results list', () async {
       final Finder field = find.byType(TextField);
       expect(field, findsWidgets, reason: 'no search box');

@@ -57,6 +57,17 @@ android {
         }
     }
 
+    // The published app holds the engine for 64-bit ARM phones only. Libraries
+    // that also bring files for other phones would let it install there and
+    // then crash at the start: without them Android refuses the install.
+    if (project.hasProperty("arm64Only")) {
+        packaging {
+            jniLibs {
+                excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             signingConfig = signingConfigs.getByName("debug")

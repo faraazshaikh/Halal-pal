@@ -9,6 +9,7 @@ import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/loading_dialog.dart';
 import 'package:smooth_app/helpers/haptic_feedback_helper.dart';
+import 'package:smooth_app/helpers/unknown_product.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/query/barcode_product_query.dart';
@@ -16,7 +17,6 @@ import 'package:smooth_app/resources/app_animations.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/smooth_barcode_widget.dart';
-import 'package:smooth_app/widgets/text/text_highlighter.dart';
 
 /// Dialog helper for product barcode search
 class ProductDialogHelper {
@@ -64,13 +64,12 @@ class ProductDialogHelper {
     showSmoothModalSheet(
       context: context,
       builder: (BuildContext context) {
-        final AppLocalizations appLocalizations = AppLocalizations.of(context);
         final SmoothColorsThemeExtension theme = context
             .extension<SmoothColorsThemeExtension>();
         final bool lightTheme = context.lightTheme();
 
         return SmoothModalSheet(
-          title: appLocalizations.new_product_found_title,
+          title: UnknownProduct.title,
           prefixIndicator: true,
           bodyPadding: const EdgeInsetsDirectional.only(
             start: VERY_LARGE_SPACE,
@@ -92,21 +91,9 @@ class ProductDialogHelper {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  TextWithBubbleParts(
-                    text: appLocalizations.new_product_found_text,
-                    backgroundColor: theme.primarySemiDark,
-                    textStyle: const TextStyle(fontSize: 15.5),
-                    bubbleTextStyle: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14.5,
-                    ),
-                    bubblePadding: const EdgeInsetsDirectional.only(
-                      top: 2.5,
-                      bottom: 3.5,
-                      start: 10.0,
-                      end: 10.0,
-                    ),
+                  const Text(
+                    '${UnknownProduct.advice}. ${UnknownProduct.text}',
+                    style: TextStyle(fontSize: 15.5),
                   ),
                   const SizedBox(height: LARGE_SPACE),
                   DecoratedBox(
@@ -131,7 +118,7 @@ class ProductDialogHelper {
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: SmoothButtonWithArrow(
-                      text: appLocalizations.new_product_found_button,
+                      text: UnknownProduct.addButton,
                       onTap: () async {
                         await AppNavigator.of(
                           context,
@@ -154,7 +141,7 @@ class ProductDialogHelper {
       },
     );
 
-    SmoothHapticFeedback.tadam();
+    SmoothHapticFeedback.lightNotification();
   }
 
   static Widget getErrorMessage(String message) => Row(

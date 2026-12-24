@@ -12,6 +12,7 @@ import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/product/halal_card.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_header.dart';
 import 'package:smooth_app/pages/product/summary_card.dart';
+import 'package:smooth_app/pages/scan/scan_announcer.dart';
 
 class ScanProductCardFound extends StatelessWidget {
   ScanProductCardFound({required this.product, required this.onRemoveProduct})
@@ -44,25 +45,25 @@ class ScanProductCardFound extends StatelessWidget {
         headerBackgroundColor: halalStyle.color,
         childPadding: EdgeInsets.zero,
         onRemove: onRemoveProduct,
-        child: Column(
-          children: <Widget>[
-            // Halal verdict first, everything else below it.
-            HalalCard(product, showDisclaimer: false),
-            Expanded(
-              child: SummaryCard(
-                product,
-                productPreferences,
-                heroTag: _heroTag,
-                margin: EdgeInsetsDirectional.zero,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: LARGE_SPACE,
-                  vertical: VERY_SMALL_SPACE,
-                ),
-                scrollableContent: true,
-                isTextSelectable: false,
+        // Halal verdict first, everything else below it.
+        child: ScanAnnouncer(
+          barcode: product.barcode!,
+          message: '${halalStyle.label}. ${halalStyle.subtitle}.',
+          child: HalalScanCardBody(
+            product: product,
+            child: SummaryCard(
+              product,
+              productPreferences,
+              heroTag: _heroTag,
+              margin: EdgeInsetsDirectional.zero,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: LARGE_SPACE,
+                vertical: VERY_SMALL_SPACE,
               ),
+              scrollableContent: true,
+              isTextSelectable: false,
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -36,6 +36,7 @@ class SmoothProductCardItemFound extends StatelessWidget {
     final bool light = Theme.of(context).brightness == Brightness.light;
     final HalalResult halal = watchHalalProduct(context, product);
     final HalalStyle style = HalalStyle.of(halal);
+    final Color verdictColor = style.textColor(Theme.of(context).brightness);
     final Color secondary = light
         ? const Color(0xFF6D6D72)
         : const Color(0xFF98989F);
@@ -88,7 +89,7 @@ class SmoothProductCardItemFound extends StatelessWidget {
                       width: 10.0,
                       height: 10.0,
                       decoration: BoxDecoration(
-                        color: style.color,
+                        color: verdictColor,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -98,7 +99,7 @@ class SmoothProductCardItemFound extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14.0,
                         fontWeight: FontWeight.w700,
-                        color: style.color,
+                        color: verdictColor,
                       ),
                     ),
                   ],
