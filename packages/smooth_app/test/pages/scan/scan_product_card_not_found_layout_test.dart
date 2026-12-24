@@ -13,6 +13,7 @@ import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/smooth_theme.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
+import 'package:smooth_app/widgets/autosize_text.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../tests_utils/mocks.dart';
@@ -80,7 +81,14 @@ void main() {
           await tester.pump();
 
           expect(tester.takeException(), isNull);
-          expect(find.text('Not in the database'), findsOneWidget);
+          expect(
+            find.byWidgetPredicate(
+              (Widget widget) =>
+                  widget is AutoSizeText &&
+                  widget.text == 'Not in the database',
+            ),
+            findsOneWidget,
+          );
           expect(find.textContaining('on the pack'), findsOneWidget);
         }
       }
