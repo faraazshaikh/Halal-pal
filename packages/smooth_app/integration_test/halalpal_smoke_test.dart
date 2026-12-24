@@ -237,14 +237,12 @@ void main() {
       final Finder field = find.byType(TextField);
       expect(field, findsWidgets, reason: 'no search box');
       final TextField box = tester.widget<TextField>(field.first);
-      box.controller!.text = '9780201379624';
-      box.onSubmitted!('9780201379624');
+      box.controller!.text = '5901982347167';
+      box.onSubmitted!('5901982347167');
       await wait(tester, 20);
       expect(find.textContaining('New product found'), findsNothing);
       expect(
-        find.textContaining(
-          RegExp('check the pack yourself', caseSensitive: false),
-        ),
+        find.textContaining('Open Food Facts has no details'),
         findsWidgets,
         reason: 'an unknown barcode must send people to the pack',
       );
