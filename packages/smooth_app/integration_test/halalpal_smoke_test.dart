@@ -318,9 +318,23 @@ void main() {
     });
 
     await stage(tester, 'Clear erases the history everywhere', () async {
+      // The search results cover the tab bar: go back until it is there.
+      for (
+        int i = 0;
+        i < 4 && find.byType(SmoothNavigationBar).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.binding.handlePopRoute();
+        await wait(tester, 2);
+      }
+      expect(
+        find.byType(SmoothNavigationBar),
+        findsWidgets,
+        reason: 'Back never reached the tab bar',
+      );
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final BuildContext context = tester.element(
-        find.byType(SmoothNavigationBar),
+        find.byType(SmoothNavigationBar).first,
       );
       final LocalDatabase database = Provider.of<LocalDatabase>(
         context,
