@@ -83,7 +83,9 @@ class _SearchFieldState extends State<SearchField> {
     }
 
     final bool light = context.lightTheme();
-    final Color fill = light ? const Color(0xFFE9E9EB) : const Color(0xFF1C1C1E);
+    final Color fill = light
+        ? const Color(0xFFE9E9EB)
+        : const Color(0xFF1C1C1E);
     final TextStyle textStyle = TextStyle(
       color: light ? Colors.black : Colors.white,
       fontSize: 16.0,
@@ -240,9 +242,6 @@ class SearchFieldUIHelper {
   static TextStyle get textStyle => const TextStyle(color: Colors.black);
 
   static BoxDecoration decoration(BuildContext context) {
-    final SmoothColorsThemeExtension theme = Theme.of(
-      context,
-    ).extension<SmoothColorsThemeExtension>()!;
     final bool lightTheme = context.lightTheme();
 
     return BoxDecoration(

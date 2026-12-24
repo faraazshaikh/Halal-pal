@@ -94,7 +94,10 @@ class _OnboardingWelcomePageContent extends StatelessWidget {
           Expanded(
             flex: 37,
             child: Center(
-              child: SvgPicture.asset('assets/app/release_icon.svg', width: 170),
+              child: SvgPicture.asset(
+                'assets/app/release_icon.svg',
+                width: 170,
+              ),
             ),
           ),
           Expanded(

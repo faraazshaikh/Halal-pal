@@ -164,14 +164,19 @@ class HalalReporting {
   @visibleForTesting
   static String scrub(String text) => text
       .replaceAllMapped(
-        RegExp(r'''(https?://)(?:[^\s/@"'<>]*@)?([^\s/?#"'<>)\],]+)[^\s"'<>)\],]*'''),
+        RegExp(
+          r'''(https?://)(?:[^\s/@"'<>]*@)?([^\s/?#"'<>)\],]+)[^\s"'<>)\],]*''',
+        ),
         (Match m) => '${m[1]}${m[2]}/...',
       )
       .replaceAll(RegExp(r'[\w.+-]+(?:@|%40)[\w-]+\.[\w.-]+'), '<email>')
       // Open Food Facts splits barcodes in picture paths: 301/762/042/2003.
       .replaceAll(RegExp(r'\d{3}/\d{3}/\d{3}/\d+'), '<number>')
       // Not inside the longer hexadecimal addresses of a stack trace.
-      .replaceAll(RegExp(r'(?<![0-9A-Fa-fx])\d{6,14}(?![0-9A-Fa-f])'), '<number>');
+      .replaceAll(
+        RegExp(r'(?<![0-9A-Fa-fx])\d{6,14}(?![0-9A-Fa-f])'),
+        '<number>',
+      );
 
   /// Counts one anonymous usage event, if the switch is on.
   static void trackUsage(String name, [Map<String, String>? props]) {

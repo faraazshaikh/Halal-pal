@@ -169,18 +169,18 @@ bool isHalalCertifiedByLabels(List<String>? labelsTags) {
     if (!t.contains('halal')) {
       continue;
     }
-    if (_NEGATIVE_LABEL.hasMatch(t)) {
+    if (_negativeLabel.hasMatch(t)) {
       return false;
     }
-    if (_HALAL_LABEL.hasMatch(t)) {
+    if (_halalLabel.hasMatch(t)) {
       certified = true;
     }
   }
   return certified;
 }
 
-final RegExp _HALAL_LABEL = RegExp(r'^[a-z]{2}:(?:certified-)?halal$');
-final RegExp _NEGATIVE_LABEL = RegExp(
+final RegExp _halalLabel = RegExp(r'^[a-z]{2}:(?:certified-)?halal$');
+final RegExp _negativeLabel = RegExp(
   r'(?:^|[:-])(?:non?|not|un\w*|without|pas|sans|nicht|kein\w*|ohne|sin|senza|'
   r'niet|geen|nie|bez|inte|ikke|sem|degil|haram)(?:-|$)',
 );
@@ -191,12 +191,12 @@ bool isReadableEnglish(String text) {
   int known = 0;
   int unknown = 0;
   bool anyWord = false;
-  for (final RegExpMatch match in _WORD.allMatches(text.toLowerCase())) {
+  for (final RegExpMatch match in _word.allMatches(text.toLowerCase())) {
     final String word = match.group(0)!;
     anyWord = anyWord || word.length > 2;
-    if (HALAL_FOREIGN_WORDS.contains(word)) {
+    if (halalForeignWords.contains(word)) {
       unknown += 2;
-    } else if (word.length < 3 || HALAL_NEUTRAL_WORDS.contains(word)) {
+    } else if (word.length < 3 || halalNeutralWords.contains(word)) {
       continue;
     } else if (_isKnownWord(word)) {
       known++;
@@ -216,14 +216,14 @@ const double _READABLE_SHARE = 0.65;
 
 /// The ingredient list words, and every word the English rules look for.
 final Set<String> _knownWords = <String>{
-  ...HALAL_INGREDIENT_WORDS,
+  ...halalIngredientWords,
   for (final HalalRule rule in <HalalRule>[
     ...HALAL_HARAM_RULES,
     ...HALAL_MUSHBOOH_RULES,
   ])
     for (final String name in <String>[rule.term, ...rule.also])
-      for (final RegExpMatch m in _WORD.allMatches(name))
-        if (!HALAL_FOREIGN_WORDS.contains(m[0])) m[0]!,
+      for (final RegExpMatch m in _word.allMatches(name))
+        if (!halalForeignWords.contains(m[0])) m[0]!,
 };
 
 bool _isKnownWord(String word) =>
@@ -232,12 +232,12 @@ bool _isKnownWord(String word) =>
         word.endsWith('s') &&
         _knownWords.contains(word.substring(0, word.length - 1)));
 
-final RegExp _WORD = RegExp(r'(?<![\p{L}\d])\p{L}+', unicode: true);
-final RegExp _LETTERS = RegExp(r'\p{L}{2,}', unicode: true);
+final RegExp _word = RegExp(r'(?<![\p{L}\d])\p{L}+', unicode: true);
+final RegExp _letters = RegExp(r'\p{L}{2,}', unicode: true);
 
 /// False for "-", "." or "12345", which some products have as their list.
 bool _saysSomething(String text) =>
-    _LETTERS.hasMatch(text) || _extractENumbers(text).isNotEmpty;
+    _letters.hasMatch(text) || _extractENumbers(text).isNotEmpty;
 
 /// Short English words that mean something harmless in another language
 /// (Turkish "ham" is "raw"). Not matched in text that is not English: the
@@ -423,15 +423,15 @@ void _checkText(
       found.add(r.rule.term, r.rule.reason, HalalVerdict.haram);
     }
   }
-  if (_NOT_HALAL.hasMatch(text)) {
+  if (_notHalal.hasMatch(text)) {
     found.add('not halal', 'The pack says it is not halal', HalalVerdict.haram);
   }
 
   if (!halalCertified) {
     _checkGelatin(text, found, unlessMentionedIn: unlessMentionedIn);
     final bool rennetStated =
-        _RENNET_STATED.hasMatch(text) ||
-        unlessMentionedIn.any(_RENNET_STATED.hasMatch);
+        _rennetStated.hasMatch(text) ||
+        unlessMentionedIn.any(_rennetStated.hasMatch);
     for (final _CompiledRule r in _mushbooh) {
       if (rennetStated && r.rule.term == HALAL_CHEESE_TERM) {
         continue;
@@ -451,12 +451,12 @@ void _checkText(
   );
 }
 
-final RegExp _NOT_HALAL = RegExp(
-  r"\bnon[\s-]halal\b(?! certif)|\bnot halal\b(?! certif)|"
+final RegExp _notHalal = RegExp(
+  r'\bnon[\s-]halal\b(?! certif)|\bnot halal\b(?! certif)|'
   r'\bnot suitable for (?:a )?halal|\bunsuitable for (?:a )?halal|'
   r'\bhalal\s?:\s?no\b',
 );
-final RegExp _RENNET_STATED = RegExp(
+final RegExp _rennetStated = RegExp(
   r'\b(?:microbial|vegetarian|vegetable|non[\s-]animal|plant|fermented)'
   r'[\s-](?:rennet|coagulant|enzyme)|'
   r'\brennet\s?[(\[]\s?(?:microbial|vegetarian|vegetable|non[\s-]animal)',
@@ -479,7 +479,7 @@ void _checkGelatin(
     }
     any = true;
     final String own = _ownIngredient(text, match);
-    if (!_GELATIN_SOURCE.hasMatch(own) && !_saysHalal(own)) {
+    if (!_gelatinSource.hasMatch(own) && !_saysHalal(own)) {
       sourceStated = false;
     }
   }
@@ -496,7 +496,7 @@ void _addGelatin(_Findings found, {required bool sourceStated}) => found.add(
   sourceStated ? HalalVerdict.mushbooh : HalalVerdict.haram,
 );
 
-final RegExp _GELATIN_SOURCE = RegExp(
+final RegExp _gelatinSource = RegExp(
   '(?<!\\p{L})(?:${HALAL_GELATIN_SOURCE_WORDS.join('|')})',
   unicode: true,
 );
@@ -514,7 +514,7 @@ void _checkENumbers(
     )) {
       return true;
     }
-    if (code == 'E322' && wordsIn.any(_PLANT_LECITHIN.hasMatch)) {
+    if (code == 'E322' && wordsIn.any(_plantLecithin.hasMatch)) {
       return true;
     }
     // "E322 (soya lecithin)": the word rule has already judged it.
@@ -544,7 +544,7 @@ void _checkENumbers(
 
 /// Lecithin from a plant, in the languages of most labels: "lécithines
 /// [soja]", "Sojalecithin", "соев лецитин".
-final RegExp _PLANT_LECITHIN = RegExp(
+final RegExp _plantLecithin = RegExp(
   '(?:$_LECITHIN_PLANTS)[\\p{L}\\s-]{0,12}$_LECITHIN|'
   '$_LECITHIN\\p{L}*[\\s(\\[:]*(?:\\p{L}{1,4}\\s)?(?:$_LECITHIN_PLANTS)',
   unicode: true,
@@ -594,16 +594,16 @@ void _checkForeignText(
 String _wholeWord(String text, Match match) {
   int start = match.start;
   int end = match.end;
-  while (start > 0 && _LETTER.hasMatch(text[start - 1])) {
+  while (start > 0 && _letter.hasMatch(text[start - 1])) {
     start--;
   }
-  while (end < text.length && _LETTER.hasMatch(text[end])) {
+  while (end < text.length && _letter.hasMatch(text[end])) {
     end++;
   }
   return text.substring(start, end);
 }
 
-final RegExp _LETTER = RegExp(r'\p{L}', unicode: true);
+final RegExp _letter = RegExp(r'\p{L}', unicode: true);
 
 // ---------------------------------------------------------------------------
 // Context of a match
@@ -635,17 +635,17 @@ bool _isHarmless(String text, Match match, _CompiledRule r) {
       return _isVegan(text, match);
     case HalalGroup.porkStyle:
       return _isVegan(text, match) ||
-          _OTHER_ANIMAL.hasMatch(before) ||
+          _otherAnimal.hasMatch(before) ||
           _saysHalal(_ownIngredient(text, match));
     case HalalGroup.alcohol:
-      return _VINEGAR_AFTER.hasMatch(after) ||
-          _DEALCOHOLISED_BEFORE.hasMatch(before) ||
+      return _vinegarAfter.hasMatch(after) ||
+          _dealcoholisedBefore.hasMatch(before) ||
           (_enclosingLabel(text, match.start)?.contains('vinegar') ?? false) ||
           RegExp(r'\balcohol[\s-]free\b|\bnon[\s-]alcoholic\b')
               .hasMatch(_ownIngredient(text, match));
     case HalalGroup.meat:
       return _isVegan(text, match) ||
-          _MEAT_WORD_ONLY.hasMatch(after) ||
+          _meatWordOnly.hasMatch(after) ||
           _saysHalal(_ownIngredient(text, match)) ||
           _saysHalal(_enclosingLabel(text, match.start) ?? '');
     case HalalGroup.other:
@@ -654,51 +654,51 @@ bool _isHarmless(String text, Match match, _CompiledRule r) {
 }
 
 /// "wine vinegar", "sherry wine vinegar", but not "wine and vinegar".
-final RegExp _VINEGAR_AFTER = RegExp(
+final RegExp _vinegarAfter = RegExp(
   r'^(?:\s+(?!and\b|or\b|with\b)\w+)?\s+vinegar',
 );
-final RegExp _DEALCOHOLISED_BEFORE = RegExp(
+final RegExp _dealcoholisedBefore = RegExp(
   r'(?:non[\s-]alcoholic|alcohol[\s-]free|de-?alcoholi[sz]ed)\s+(?:\w+\s+)?$',
 );
 
 /// "turkey ham", "beef bacon": not pork, but the other meat is still flagged.
-final RegExp _OTHER_ANIMAL = RegExp(
+final RegExp _otherAnimal = RegExp(
   r'\b(?:turkey|beef|chicken|duck|lamb|veal|goat|mutton)\s+$',
 );
 
 /// "chicken flavour" and "duck egg" hold no meat, and neither does goat milk.
-final RegExp _MEAT_WORD_ONLY = RegExp(
+final RegExp _meatWordOnly = RegExp(
   r"^(?:'?s)?'?\s*(?:flavou?r|flavou?red|style|seasoning|taste|spice|eggs?\b|"
   r'milk|cheese|curd|yogh?urt|butter\b|cream\b)',
 );
 
 /// "vegan chicken pieces", "plant-based beef".
 bool _isVegan(String text, Match match) =>
-    _VEGAN_BEFORE.hasMatch(text.substring(0, match.start));
-final RegExp _VEGAN_BEFORE = RegExp(
+    _veganBefore.hasMatch(text.substring(0, match.start));
+final RegExp _veganBefore = RegExp(
   r'\b(?:vegan|vegetarian|veggie|plant[\s-]based|meat[\s-]?free|meatless|'
   r'imitation|mock)(?:\s+[a-z-]+){0,2}\s+$',
 );
 
 /// "no pork", "free from alcohol", "gelatin free", "alcohol: 0%".
 bool _isNegated(String text, Match match) =>
-    _NEGATED_BEFORE.hasMatch(text.substring(0, match.start)) ||
-    _NEGATED_AFTER.hasMatch(text.substring(match.end));
-final RegExp _NEGATED_BEFORE = RegExp(
+    _negatedBefore.hasMatch(text.substring(0, match.start)) ||
+    _negatedAfter.hasMatch(text.substring(match.end));
+final RegExp _negatedBefore = RegExp(
   r"(?:^|[^a-z])(?:no|non|zero|without|not contain(?:ing)?|n't contain|"
   r'free (?:from|of)|(?<![\d.,])0\s?%)'
   r'(?:\s+(?:any|added|artificial|animal))?[\s-]+$',
 );
-final RegExp _NEGATED_AFTER = RegExp(
+final RegExp _negatedAfter = RegExp(
   r'^(?:[\s-]+free\b(?![\s-]*(?:range|run|from))|'
   r'\s*[:(]?\s*0(?:[.,]0+)?\s?%)',
 );
 
 /// True if [text] claims to be halal, and does not deny it.
 bool _saysHalal(String text) =>
-    _HALAL_WORD.hasMatch(text) && !_HALAL_DENIED.hasMatch(text);
-final RegExp _HALAL_WORD = RegExp(r'\b(?:halal|zabiha?h?|dhabiha?h?)\b');
-final RegExp _HALAL_DENIED = RegExp(
+    _halalWord.hasMatch(text) && !_halalDenied.hasMatch(text);
+final RegExp _halalWord = RegExp(r'\b(?:halal|zabiha?h?|dhabiha?h?)\b');
+final RegExp _halalDenied = RegExp(
   r"\b(?:non?|not|never|without|isn't)\b[\s\w-]{0,25}\bhalal|"
   r'\bhalal[\s:-]+(?:no\b|not\b|unknown|uncertified)',
 );
@@ -715,8 +715,8 @@ String _ownIngredient(String text, Match match) {
   }
   String before = text.substring(start, match.start);
   // "halal beef and chicken" is one claim, "vegetable oil and gelatin" is not.
-  final int split = before.lastIndexOf(_JOINER);
-  if (split >= 0 && !_HALAL_WORD.hasMatch(before)) {
+  final int split = before.lastIndexOf(_joiner);
+  if (split >= 0 && !_halalWord.hasMatch(before)) {
     before = before.substring(split);
   }
 
@@ -725,7 +725,7 @@ String _ownIngredient(String text, Match match) {
     end++;
   }
   String after = text.substring(match.end, end);
-  final int join = after.indexOf(_JOINER);
+  final int join = after.indexOf(_joiner);
   if (join >= 0) {
     return before + match[0]! + after.substring(0, join);
   }
@@ -744,7 +744,7 @@ String _ownIngredient(String text, Match match) {
   return before + match[0]! + after;
 }
 
-final RegExp _JOINER = RegExp(
+final RegExp _joiner = RegExp(
   r'\s(?:and|&|with|contain\w*|from concentrate)\s',
 );
 
@@ -786,11 +786,11 @@ Set<String> _extractENumbers(String text) {
     codes.add('E$number${s.length == 1 ? s.toUpperCase() : ''}');
   }
 
-  for (final RegExpMatch m in _E_NUMBER.allMatches(text)) {
+  for (final RegExpMatch m in _eNumber.allMatches(text)) {
     add(m.group(1)!, m.group(2) ?? m.group(3));
   }
-  for (final RegExpMatch m in _CLASS_NUMBERS.allMatches(text)) {
-    for (final RegExpMatch n in _BARE_NUMBER.allMatches(m.group(1)!)) {
+  for (final RegExpMatch m in _classNumbers.allMatches(text)) {
+    for (final RegExpMatch n in _bareNumber.allMatches(m.group(1)!)) {
       add(n.group(1)!, n.group(2) ?? n.group(3));
     }
   }
@@ -798,12 +798,12 @@ Set<String> _extractENumbers(String text) {
 }
 
 /// The end excludes weights, such as the estimated sign read as "e 120 g".
-final RegExp _E_NUMBER = RegExp(
+final RegExp _eNumber = RegExp(
   r'(?<![a-z0-9])(?:e|ins)(?:\s?no\.?)?[\s-]?(\d{3,4})'
   r'(?:\s?\(([a-z]{1,3})\)|([a-g]?(?:iv|v|i{1,3})?)(?![a-z0-9]))'
   r'(?!\s?(?:g|kg|mg|ml|cl|l|oz|lb)\b)',
 );
-final RegExp _CLASS_NUMBERS = RegExp(
+final RegExp _classNumbers = RegExp(
   r'(?:emulsifier|colou?r|colou?ring|stabili[sz]er|thickener|gelling agent|'
   r'raising agent|leavening agent|acidity regulator|acid|antioxidant|'
   r'preservative|humectant|glazing agent|flavou?r enhancer|'
@@ -811,6 +811,6 @@ final RegExp _CLASS_NUMBERS = RegExp(
   r'\s?[:(\[-]*\s?((?:(?:ins\s?)?\d{3,4}\s?(?:\([a-z]{1,3}\)|[a-g]?(?:iv|v|i{1,3})?)'
   r'(?![a-z0-9%.])\s?(?:,|&|and|;|/)?\s?)+)',
 );
-final RegExp _BARE_NUMBER = RegExp(
+final RegExp _bareNumber = RegExp(
   r'(\d{3,4})(?:\s?\(([a-z]{1,3})\)|([a-g]?(?:iv|v|i{1,3})?)(?![a-z0-9]))',
 );

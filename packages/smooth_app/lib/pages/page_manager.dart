@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_app/helpers/halal_reporting.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
+import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
+import 'package:smooth_app/helpers/halal_reporting.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/helpers/update_checker.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
-import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_dev_mode.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_header.dart';
+import 'package:smooth_app/pages/scan/carousel/scan_carousel_manager.dart';
 import 'package:smooth_app/pages/search/search_page.dart';
 import 'package:smooth_app/pages/search/search_product_helper.dart';
-import 'package:smooth_app/pages/scan/carousel/scan_carousel_manager.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/widgets/smooth_navigation_bar.dart';
 import 'package:smooth_app/widgets/tab_navigator.dart';
@@ -81,7 +81,7 @@ class PageManagerState extends State<PageManager> {
       SnackBar(
         content: Text('A new version of Halal Pal is available ($newer)'),
         duration: const Duration(seconds: 12),
-        action: SnackBarAction(
+        action: const SnackBarAction(
           label: 'Update',
           onPressed: UpdateChecker.openDownloadPage,
         ),
@@ -169,8 +169,8 @@ class PageManagerState extends State<PageManager> {
         size: 20.0,
         child: SmoothNavigationBar(
           destinations: <SmoothNavigationDestination>[
-            SmoothNavigationDestination(
-              icon: const Icon(Icons.history_rounded),
+            const SmoothNavigationDestination(
+              icon: Icon(Icons.history_rounded),
               label: 'History',
             ),
             SmoothNavigationDestination(
@@ -185,8 +185,8 @@ class PageManagerState extends State<PageManager> {
               visible: showNewHomePage,
               prominent: true,
             ),
-            SmoothNavigationDestination(
-              icon: const Icon(Icons.search_rounded),
+            const SmoothNavigationDestination(
+              icon: Icon(Icons.search_rounded),
               label: 'Search',
             ),
           ].nonNulls,

@@ -27,22 +27,25 @@ void main() {
   }
 
   group('crash reports', () {
-    test('are sent when the switch is on, with no email address in them', () async {
-      setUpReporting(crash: true, usage: false);
-      await HalalReporting.reportCrash(
-        StateError('boom'),
-        StackTrace.fromString('#0 main'),
-      );
-      expect(sent, hasLength(1));
-      expect(sent.single.url.toString(), 'https://example.test/hook');
-      expect(sent.single.headers['x-halalpal-key'], HalalReporting.appKey);
-      final Map<String, dynamic> body =
-          jsonDecode(sent.single.body) as Map<String, dynamic>;
-      expect(body['kind'], 'crash');
-      expect(body['app'], '1.1.0+9');
-      expect(body['error'], contains('boom'));
-      expect(sent.single.body, isNot(contains('@')));
-    });
+    test(
+      'are sent when the switch is on, with no email address in them',
+      () async {
+        setUpReporting(crash: true, usage: false);
+        await HalalReporting.reportCrash(
+          StateError('boom'),
+          StackTrace.fromString('#0 main'),
+        );
+        expect(sent, hasLength(1));
+        expect(sent.single.url.toString(), 'https://example.test/hook');
+        expect(sent.single.headers['x-halalpal-key'], HalalReporting.appKey);
+        final Map<String, dynamic> body =
+            jsonDecode(sent.single.body) as Map<String, dynamic>;
+        expect(body['kind'], 'crash');
+        expect(body['app'], '1.1.0+9');
+        expect(body['error'], contains('boom'));
+        expect(sent.single.body, isNot(contains('@')));
+      },
+    );
 
     test('are not sent when the switch is off', () async {
       setUpReporting(crash: false, usage: true);
@@ -151,7 +154,7 @@ void main() {
       final Map<String, dynamic> body =
           jsonDecode(sent.single.body) as Map<String, dynamic>;
       expect(body['kind'], 'usage');
-      expect((body['events'] as List<dynamic>), hasLength(2));
+      expect(body['events'] as List<dynamic>, hasLength(2));
       expect(sent.single.body, isNot(contains('123')));
     });
 

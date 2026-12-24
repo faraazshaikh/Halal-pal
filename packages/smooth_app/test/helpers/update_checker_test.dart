@@ -14,7 +14,10 @@ void main() {
   });
 
   test('builds a readable version label', () {
-    expect(parseReleaseLabel('Halal Pal 1.0.0 (build 1034)'), '1.0.0 (build 1034)');
+    expect(
+      parseReleaseLabel('Halal Pal 1.0.0 (build 1034)'),
+      '1.0.0 (build 1034)',
+    );
     expect(parseReleaseLabel('nothing here'), isNull);
   });
 }

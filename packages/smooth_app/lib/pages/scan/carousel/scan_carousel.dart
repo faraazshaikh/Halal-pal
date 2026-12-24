@@ -1,7 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:scanner_shared/scanner_shared.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_card_error.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_card_loading.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_card_not_found.dart';
@@ -189,11 +188,6 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
   }
 
   double _computeViewPortFraction() {
-    final double screenWidth = MediaQuery.sizeOf(context).width;
-    if (barcodes.isEmpty) {
-      return 1.0;
-    }
-
     return 1.0;
   }
 }

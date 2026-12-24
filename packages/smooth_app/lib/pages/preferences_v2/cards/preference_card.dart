@@ -171,7 +171,7 @@ class PreferenceCard extends StatelessWidget {
                       padding: const EdgeInsetsDirectional.all(MEDIUM_SPACE),
                       child: Text(bannerText!),
                     ),
-                  if (header != null) header!,
+                  ?header,
                   ...rows,
                 ],
               ),

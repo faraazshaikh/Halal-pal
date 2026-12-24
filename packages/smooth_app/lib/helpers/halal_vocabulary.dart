@@ -10,7 +10,7 @@ Set<String> _words(String text) => text.split(RegExp(r'\s+')).toSet();
 
 /// Words found on labels in English that say nothing about the ingredients:
 /// "see pack" must not count as an ingredient list.
-final Set<String> HALAL_NEUTRAL_WORDS = _words(
+final Set<String> halalNeutralWords = _words(
   '''
 added advice africa agriculture alcoholic all allergen allergens allergy also
 america american and any applicable approx approximately are argentina
@@ -37,7 +37,7 @@ vegetarians vietnam wales weight when where which with you your zabiha zealand''
 
 /// Everyday words of other languages. One of them weighs as much as two
 /// unknown words, because "carbonate de calcium" is not English.
-final Set<String> HALAL_FOREIGN_WORDS = _words('''
+final Set<String> halalForeignWords = _words('''
 aceite acqua agua air apă au aus aux av avec azúcar açúcar beurre bloem carne
 con cukier cukor cukr daging das de degli dei del della delle der des di die
 dos du eau een el em et farina farine farinha fleisch foie fra fromage garam
@@ -49,7 +49,7 @@ vetemjöl viande vin vinho vino voda von víz wasser water- wein woda zahăr ze
 zout zucchero zucker óleo öl đường şeker''');
 
 /// English ingredient words.
-final Set<String> HALAL_INGREDIENT_WORDS = _words('''
+final Set<String> halalIngredientWords = _words('''
 abalone abietate abiyuch abondance absinth absinthe acai acerola acesulfame
 acetate acetates acetic acetone acetyl acetylated achillea achiote acid
 acidified acidifier acidity acidophilus acids acidulant ackee acorn

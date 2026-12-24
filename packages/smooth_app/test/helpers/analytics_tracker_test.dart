@@ -43,52 +43,55 @@ void main() {
   // because the tracker was never set up and threw when a screen opened.
   // The tracker is a single shared object, so everything runs in one test
   // and in the order the app does it: set up first, then open screens.
-  test('tracker is set up, opted out, and screens open without error', () async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
-    PackageInfo.setMockInitialValues(
-      appName: 'Halal Pal',
-      packageName: 'com.intelisenselabs.halalpal',
-      version: '1.0.0',
-      buildNumber: '1',
-      buildSignature: '',
-    );
+  test(
+    'tracker is set up, opted out, and screens open without error',
+    () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      PackageInfo.setMockInitialValues(
+        appName: 'Halal Pal',
+        packageName: 'com.intelisenselabs.halalpal',
+        version: '1.0.0',
+        buildNumber: '1',
+        buildSignature: '',
+      );
 
-    // The bug: before set-up, a screen opening throws.
-    expect(MatomoTracker.instance.initialized, isFalse);
-    expect(
-      () => MatomoTracker.instance.trackPageViewWithName(actionName: 'x'),
-      throwsA(isA<MatomoException>()),
-      reason: 'sanity check: this is the crash the fix removes',
-    );
+      // The bug: before set-up, a screen opening throws.
+      expect(MatomoTracker.instance.initialized, isFalse);
+      expect(
+        () => MatomoTracker.instance.trackPageViewWithName(actionName: 'x'),
+        throwsA(isA<MatomoException>()),
+        reason: 'sanity check: this is the crash the fix removes',
+      );
 
-    final _CountingClient client = _CountingClient();
-    await AnalyticsHelper.initMatomo(false, httpClient: client);
+      final _CountingClient client = _CountingClient();
+      await AnalyticsHelper.initMatomo(false, httpClient: client);
 
-    expect(MatomoTracker.instance.initialized, isTrue);
-    expect(
-      MatomoTracker.instance.optOut,
-      isTrue,
-      reason: 'Halal Pal must never record or send analytics',
-    );
+      expect(MatomoTracker.instance.initialized, isTrue);
+      expect(
+        MatomoTracker.instance.optOut,
+        isTrue,
+        reason: 'Halal Pal must never record or send analytics',
+      );
 
-    // What every screen does when it opens: must not throw.
-    MatomoTracker.instance.trackPageViewWithName(actionName: 'History');
-    MatomoTracker.instance.trackEvent(
-      eventInfo: EventInfo(category: 'c', action: 'a'),
-    );
+      // What every screen does when it opens: must not throw.
+      MatomoTracker.instance.trackPageViewWithName(actionName: 'History');
+      MatomoTracker.instance.trackEvent(
+        eventInfo: EventInfo(category: 'c', action: 'a'),
+      );
 
-    // Try to send everything that was recorded: nothing may leave the phone.
-    await MatomoTracker.instance.dispatchActions();
-    expect(
-      client.requests,
-      0,
-      reason: 'the tracker must not make any network request',
-    );
+      // Try to send everything that was recorded: nothing may leave the phone.
+      await MatomoTracker.instance.dispatchActions();
+      expect(
+        client.requests,
+        0,
+        reason: 'the tracker must not make any network request',
+      );
 
-    // Nothing may pile up in memory either.
-    MatomoTracker.instance.dropActions();
-    expect(MatomoTracker.instance.queue, isEmpty);
-  });
+      // Nothing may pile up in memory either.
+      MatomoTracker.instance.dropActions();
+      expect(MatomoTracker.instance.queue, isEmpty);
+    },
+  );
 
   testWidgets('a screen with the tracking mixin builds after set-up', (
     WidgetTester tester,

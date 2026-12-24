@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_app/cards/data_cards/score_card.dart';
 import 'package:smooth_app/cards/product_cards/product_title_card.dart';
 import 'package:smooth_app/data_models/continuous_scan_model.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
@@ -12,7 +11,6 @@ import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/attributes_card_helper.dart';
 import 'package:smooth_app/helpers/haptic_feedback_helper.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
-import 'package:smooth_app/helpers/ui_helpers.dart';
 import 'package:smooth_app/knowledge_panel/knowledge_panels/knowledge_panel_page.dart';
 import 'package:smooth_app/knowledge_panel/knowledge_panels_builder.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -360,35 +358,6 @@ class _SummaryCardState extends State<SummaryCard> with UpToDateMixin {
         : const SizedBox(height: SMALL_SPACE);
     // cf. https://github.com/openfoodfacts/smooth-app/issues/2147
     return attributesContainer;
-  }
-
-  List<Widget> _getAttributes(List<Attribute> scoreAttributes) {
-    final List<Widget> attributes = <Widget>[];
-
-    for (final Attribute attribute in scoreAttributes) {
-      if (widget.isFullVersion) {
-        attributes.add(
-          Padding(
-            padding: const EdgeInsetsDirectional.only(top: SMALL_SPACE),
-            child: InkWell(
-              onTap: () async => _isAttributeClickable(attribute)
-                  ? _openFullKnowledgePanel(attribute: attribute)
-                  : null,
-              child: ScoreCard.attribute(
-                attribute: attribute,
-                isClickable: true,
-                margin: EdgeInsets.zero,
-              ),
-            ),
-          ),
-        );
-      } else {
-        attributes.add(
-          ScoreCard.attribute(attribute: attribute, isClickable: false),
-        );
-      }
-    }
-    return attributes;
   }
 
   List<Widget> _buildAttributeChips(

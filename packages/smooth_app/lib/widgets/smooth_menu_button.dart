@@ -80,11 +80,11 @@ class _SmoothPopupMenuButtonState<T> extends State<SmoothPopupMenuButton<T>> {
       position: RelativeRect.fromRect(below, Offset.zero & overlayBox.size),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
       elevation: 8.0,
-      popUpAnimationStyle: AnimationStyle(
+      popUpAnimationStyle: const AnimationStyle(
         curve: Curves.easeOutCubic,
         reverseCurve: Curves.easeInCubic,
-        duration: const Duration(milliseconds: 280),
-        reverseDuration: const Duration(milliseconds: 180),
+        duration: Duration(milliseconds: 280),
+        reverseDuration: Duration(milliseconds: 180),
       ),
       items: <PopupMenuEntry<int>>[
         for (int i = 0; i < list.length; i++)

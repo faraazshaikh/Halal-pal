@@ -197,8 +197,10 @@ class _Rise extends StatelessWidget {
       child: child,
       builder: (BuildContext context, Widget? page) {
         final bool closing = animation.status == AnimationStatus.reverse;
-        final double t = (closing ? CardToPage._curve.flipped : CardToPage._curve)
-            .transform(animation.value.clamp(0.0, 1.0));
+        final double t =
+            (closing ? CardToPage._curve.flipped : CardToPage._curve).transform(
+              animation.value.clamp(0.0, 1.0),
+            );
         return Opacity(
           opacity: t,
           child: Transform.translate(

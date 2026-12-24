@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:smooth_app/pages/product/halal_card.dart';
-import 'package:smooth_app/helpers/scan_times.dart';
-import 'package:smooth_app/helpers/halal_checker.dart';
-import 'package:smooth_app/helpers/halal_product.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_image.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/picture_not_found.dart';
+import 'package:smooth_app/helpers/halal_checker.dart';
+import 'package:smooth_app/helpers/halal_product.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
+import 'package:smooth_app/helpers/scan_times.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/navigator/card_to_page_transition.dart';
+import 'package:smooth_app/pages/product/halal_card.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_header.dart';
 
 class SmoothProductCardItemFound extends StatelessWidget {
@@ -150,7 +150,7 @@ class _TimeAgo extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<int>(
       valueListenable: ScanTimes.changes,
-      builder: (BuildContext context, int _, Widget? __) {
+      builder: (BuildContext context, int _, Widget? _) {
         final String text = ScanTimes.ago(ScanTimes.of(barcode));
         if (text.isEmpty) {
           return EMPTY_WIDGET;

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
-import 'package:smooth_app/helpers/halal_reporting.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/halal_checker.dart';
 import 'package:smooth_app/helpers/halal_product.dart';
+import 'package:smooth_app/helpers/halal_reporting.dart';
 import 'package:smooth_app/helpers/report_issue.dart';
 
 /// Colours, icon and wording for each halal verdict.

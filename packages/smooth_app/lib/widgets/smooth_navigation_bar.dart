@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
 import 'package:smooth_app/helpers/num_utils.dart';
-import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/widget_height.dart';
 
@@ -41,83 +40,86 @@ class _SmoothNavigationBarState extends State<SmoothNavigationBar> {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 28.0, sigmaY: 28.0),
             child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: context.lightTheme()
-                ? const Color(0xFFF9F9F9).withValues(alpha: 0.82)
-                : const Color(0xFF1C1C1E).withValues(alpha: 0.82),
-            border: Border(
-              top: BorderSide(
+              decoration: BoxDecoration(
                 color: context.lightTheme()
-                    ? const Color(0x33000000)
-                    : const Color(0x40FFFFFF),
-                width: 0.5,
+                    ? const Color(0xFFF9F9F9).withValues(alpha: 0.82)
+                    : const Color(0xFF1C1C1E).withValues(alpha: 0.82),
+                border: Border(
+                  top: BorderSide(
+                    color: context.lightTheme()
+                        ? const Color(0x33000000)
+                        : const Color(0x40FFFFFF),
+                    width: 0.5,
+                  ),
+                ),
               ),
-            ),
-          ),
-          child: Padding(
-            padding: EdgeInsetsDirectional.only(
-              bottom: math.max(
-                0,
-                MediaQuery.viewPaddingOf(context).bottom -
-                    (Platform.isIOS ? 5.0 : 0.0),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: widget.destinations
-                  .mapIndexed((
-                    int position,
-                    SmoothNavigationDestination destination,
-                  ) {
-                    if (!destination.visible) {
-                      return EMPTY_WIDGET;
-                    }
+              child: Padding(
+                padding: EdgeInsetsDirectional.only(
+                  bottom: math.max(
+                    0,
+                    MediaQuery.viewPaddingOf(context).bottom -
+                        (Platform.isIOS ? 5.0 : 0.0),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: widget.destinations
+                      .mapIndexed((
+                        int position,
+                        SmoothNavigationDestination destination,
+                      ) {
+                        if (!destination.visible) {
+                          return EMPTY_WIDGET;
+                        }
 
-                    final int index = widget.destinations.indexOf(destination);
-                    return Expanded(
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: Listener(
-                          onPointerDown: (PointerDownEvent event) =>
-                              _lastEvent = event,
-                          child: InkWell(
-                            onTap: () => widget.onDestinationSelected(index),
-                            customBorder: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(
-                                  MediaQuery.sizeOf(context).width / 2,
+                        final int index = widget.destinations.indexOf(
+                          destination,
+                        );
+                        return Expanded(
+                          child: Material(
+                            type: MaterialType.transparency,
+                            child: Listener(
+                              onPointerDown: (PointerDownEvent event) =>
+                                  _lastEvent = event,
+                              child: InkWell(
+                                onTap: () =>
+                                    widget.onDestinationSelected(index),
+                                customBorder: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(
+                                      MediaQuery.sizeOf(context).width / 2,
+                                    ),
+                                  ),
+                                ),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  child: _SmoothNavigationBarItem(
+                                    destination: destination,
+                                    selected: index == widget.selectedIndex,
+                                    lastPointerEvent: _lastEvent,
+                                    coordinates: _size != null
+                                        ? Rect.fromLTWH(
+                                            position *
+                                                _size!.width /
+                                                widget.destinations.length,
+                                            0.0,
+                                            _size!.width /
+                                                widget.destinations.length,
+                                            _size!.height,
+                                          )
+                                        : null,
+                                  ),
                                 ),
                               ),
                             ),
-                            child: SizedBox(
-                              width: double.infinity,
-                              child: _SmoothNavigationBarItem(
-                                destination: destination,
-                                selected: index == widget.selectedIndex,
-                                lastPointerEvent: _lastEvent,
-                                coordinates: _size != null
-                                    ? Rect.fromLTWH(
-                                        position *
-                                            _size!.width /
-                                            widget.destinations.length,
-                                        0.0,
-                                        _size!.width /
-                                            widget.destinations.length,
-                                        _size!.height,
-                                      )
-                                    : null,
-                              ),
-                            ),
                           ),
-                        ),
-                      ),
-                    );
-                  })
-                  .toList(growable: false),
+                        );
+                      })
+                      .toList(growable: false),
+                ),
+              ),
             ),
           ),
-        ),
-        ),
         ),
       ),
     );
@@ -162,8 +164,6 @@ class _SmoothNavigationBarItemState extends State<_SmoothNavigationBarItem>
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    final SmoothColorsThemeExtension extension = context
-        .extension<SmoothColorsThemeExtension>();
     final bool lightTheme = context.lightTheme();
 
     // iOS tab bar: grey when idle, system green when selected, no pill.
@@ -199,8 +199,6 @@ class _SmoothNavigationBarItemState extends State<_SmoothNavigationBarItem>
 
   @override
   Widget build(BuildContext context) {
-    final SmoothColorsThemeExtension extension = context
-        .extension<SmoothColorsThemeExtension>();
     final bool lightTheme = context.lightTheme();
 
     if (widget.destination.prominent) {
@@ -211,37 +209,38 @@ class _SmoothNavigationBarItemState extends State<_SmoothNavigationBarItem>
         padding: const EdgeInsetsDirectional.only(top: 6.0, bottom: 6.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: <Widget>[AnimatedScale(
-            scale: widget.selected ? 1.0 : 0.94,
-            duration: const Duration(milliseconds: 200),
-            child: Container(
-              width: 54.0,
-              height: 54.0,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: <Color>[
-                    Color.lerp(accent, Colors.white, 0.18)!,
-                    accent,
+          children: <Widget>[
+            AnimatedScale(
+              scale: widget.selected ? 1.0 : 0.94,
+              duration: const Duration(milliseconds: 200),
+              child: Container(
+                width: 54.0,
+                height: 54.0,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[
+                      Color.lerp(accent, Colors.white, 0.18)!,
+                      accent,
+                    ],
+                  ),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: accent.withValues(alpha: 0.45),
+                      blurRadius: 14.0,
+                      offset: const Offset(0.0, 4.0),
+                    ),
                   ],
                 ),
-                boxShadow: <BoxShadow>[
-                  BoxShadow(
-                    color: accent.withValues(alpha: 0.45),
-                    blurRadius: 14.0,
-                    offset: const Offset(0.0, 4.0),
-                  ),
-                ],
-              ),
-              child: IconTheme(
-                data: const IconThemeData(color: Colors.white, size: 28.0),
-                child: widget.destination.icon,
+                child: IconTheme(
+                  data: const IconThemeData(color: Colors.white, size: 28.0),
+                  child: widget.destination.icon,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
         ),
       );
     }

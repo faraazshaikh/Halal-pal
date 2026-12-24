@@ -128,7 +128,8 @@ class _ScanPageState extends State<ScanPage> {
                                   stayAwake: false,
                                   contentType: AndroidContentType.sonification,
                                   usageType: AndroidUsageType.notification,
-                                  audioFocus: AndroidAudioFocus.gainTransientMayDuck,
+                                  audioFocus:
+                                      AndroidAudioFocus.gainTransientMayDuck,
                                 ),
                                 iOS: AudioContextIOS(
                                   category: AVAudioSessionCategory.soloAmbient,

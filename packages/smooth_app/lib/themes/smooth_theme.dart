@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/color_schemes.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
@@ -190,9 +189,7 @@ class SmoothTheme {
           if (states.contains(WidgetState.selected)) {
             return const Color(0xFF34C759); // iOS system green
           }
-          return lightTheme
-              ? const Color(0xFFE5E5EA)
-              : const Color(0xFF39393D);
+          return lightTheme ? const Color(0xFFE5E5EA) : const Color(0xFF39393D);
         }),
         trackOutlineColor: const WidgetStatePropertyAll<Color>(
           Colors.transparent,

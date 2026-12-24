@@ -5,9 +5,9 @@ import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/unknown_product.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/scan/carousel/scan_carousel.dart';
+import 'package:smooth_app/pages/scan/scan_announcer.dart';
 import 'package:smooth_app/resources/app_animations.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
-import 'package:smooth_app/pages/scan/scan_announcer.dart';
 
 class ScanProductCardNotFound extends StatelessWidget {
   ScanProductCardNotFound({
@@ -60,8 +60,8 @@ class ScanProductCardNotFound extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: dense ? BALANCED_SPACE : LARGE_SPACE),
-                ScanProductBaseCardText(
-                  text: const Text(UnknownProduct.text),
+                const ScanProductBaseCardText(
+                  text: Text(UnknownProduct.text),
                 ),
                 ScanProductBaseCardBarcode(
                   barcode: barcode,

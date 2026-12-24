@@ -301,6 +301,7 @@ void main() {
         'Quinoa',
         'Medjool dates',
         'Whole Grain Oats (100%)',
+        // ignore: no_adjacent_strings_in_list
         'Tomatoes (34%), Water, Sugar, Spirit Vinegar, Modified Cornflour, '
             'Salt, Spice Extracts, Herb Extract',
         'Chickpeas, water, salt, tahini, garlic, lemon juice',

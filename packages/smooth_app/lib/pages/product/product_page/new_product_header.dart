@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart' hide Listener;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -11,9 +9,7 @@ import 'package:smooth_app/helpers/num_utils.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
-import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_page.dart';
-import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -55,7 +51,6 @@ class _ProductHeader extends StatefulWidget {
 
 class _ProductHeaderState extends State<_ProductHeader> {
   double _titleOpacity = 0.0;
-  double _compatibilityScoreOpacity = 0.0;
   double _shadow = 0.0;
 
   @override
@@ -108,10 +103,6 @@ class _ProductHeaderState extends State<_ProductHeader> {
                                   ),
                                 ),
                               ),
-                              if (false)
-                                _ProductCompatibilityScore(
-                                  progress: _compatibilityScoreOpacity,
-                                ),
                             ],
                           ),
                         ),
@@ -146,28 +137,21 @@ class _ProductHeaderState extends State<_ProductHeader> {
       LARGE_SPACE * 2 + kToolbarHeight * 1.5,
       1.0,
     );
-    final double compatibilityScoreOpacity = scrollController.offset
-        .progressAndClamp(
-          LARGE_SPACE * 1.5,
-          LARGE_SPACE + kToolbarHeight * 2,
-          1.0,
-        );
     final double shadow = scrollController.offset.progressAndClamp(
       0.0,
       kToolbarHeight / 2,
       2.0,
     );
 
-    if (_titleOpacity != titleOpacity ||
-        _compatibilityScoreOpacity != compatibilityScoreOpacity ||
-        _shadow != shadow) {
+    if (_titleOpacity != titleOpacity || _shadow != shadow) {
       _titleOpacity = titleOpacity;
-      _compatibilityScoreOpacity = compatibilityScoreOpacity;
       _shadow = shadow;
 
       // Calling setState() may already be in a build() call
       SchedulerBinding.instance.addPostFrameCallback((_) {
-        setState(() {});
+        if (mounted) {
+          setState(() {});
+        }
       });
     }
   }
@@ -226,143 +210,6 @@ class _ProductHeaderName extends StatelessWidget {
           );
         },
       ),
-    );
-  }
-}
-
-class _ProductCompatibilityScore extends StatelessWidget {
-  const _ProductCompatibilityScore({required this.progress});
-
-  //ignore: constant_identifier_names
-  static const double MAX_WIDTH = 40.0;
-  static const EdgeInsetsGeometry PADDING = EdgeInsetsDirectional.only(
-    start: MEDIUM_SPACE,
-    end: BALANCED_SPACE,
-  );
-
-  final double progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final ProductPageCompatibility compatibility = context
-        .watch<ProductPageCompatibility>();
-
-    final String tooltipMessage = AppLocalizations.of(
-      context,
-    ).product_page_compatibility_score_tooltip(compatibility.score!);
-
-    return Semantics(
-      excludeSemantics: true,
-      button: true,
-      label: tooltipMessage,
-      child: Tooltip(
-        message: tooltipMessage,
-        child: Padding(
-          padding: PADDING,
-          child: SizedBox(
-            width: computeWidth(context) + (MAX_WIDTH * progress),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: ROUNDED_BORDER_RADIUS,
-                border: Border.all(color: Colors.white),
-              ),
-              child: InkWell(
-                onTap: () =>
-                    AppNavigator.of(context).push(AppRoutes.FOOD_PREFERENCES),
-                borderRadius: ROUNDED_BORDER_RADIUS,
-                child: ClipRRect(
-                  borderRadius: ROUNDED_BORDER_RADIUS,
-                  child: _getScoreWidget(context, compatibility),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _getScoreWidget(
-    BuildContext context,
-    ProductPageCompatibility compatibility,
-  ) {
-    final String compatibilityLabel = AppLocalizations.of(
-      context,
-    ).product_page_compatibility_score;
-
-    return IntrinsicHeight(
-      child: Row(
-        children: <Widget>[
-          Opacity(
-            opacity: progress,
-            child: Container(
-              width: MAX_WIDTH * progress,
-              height: double.infinity,
-              alignment: Alignment.center,
-              padding: const EdgeInsetsDirectional.only(start: 2.5),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadiusDirectional.horizontal(
-                  start: Radius.circular(18.0),
-                ),
-              ),
-              child: Transform.translate(
-                offset: Offset((1 - progress) * 10, 0.0),
-                child: SizedBox(child: icons.Info(color: compatibility.color)),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(
-                top: 6.0,
-                bottom: SMALL_SPACE,
-                start: 5.0,
-                end: 6.0,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    '${compatibility.score}%',
-                    maxLines: 1,
-                    textAlign: TextAlign.center,
-                    textScaler: TextScaler.noScaling,
-                    style: const TextStyle(
-                      fontSize: 12.0,
-                      height: 0.9,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  FittedBox(
-                    alignment: Alignment.center,
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      compatibilityLabel,
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.fade,
-                      textScaler: TextScaler.noScaling,
-                      style: const TextStyle(
-                        height: 1.0,
-                        fontSize: 11.0,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  double computeWidth(BuildContext context) {
-    return math.min(
-      90.0,
-      (MediaQuery.sizeOf(context).width - PADDING.horizontal) * (20 / 100),
     );
   }
 }

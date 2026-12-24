@@ -172,8 +172,11 @@ class _SmoothBarcodeScannerMLKitState extends State<_SmoothBarcodeScannerMLKit>
               controller: _cameraController.controller,
               fit: BoxFit.cover,
               // Show why the camera failed instead of a blank area.
-              errorBuilder: (BuildContext context, MobileScannerException error) =>
-                  ColoredBox(
+              errorBuilder:
+                  (
+                    BuildContext context,
+                    MobileScannerException error,
+                  ) => ColoredBox(
                     color: Colors.black,
                     child: Center(
                       child: Padding(

@@ -71,7 +71,8 @@ class UpdateChecker {
           .transform(utf8.decoder)
           .join()
           .timeout(const Duration(seconds: 10));
-      final Map<String, dynamic> json = jsonDecode(body) as Map<String, dynamic>;
+      final Map<String, dynamic> json =
+          jsonDecode(body) as Map<String, dynamic>;
       final String name = (json['name'] as String?) ?? '';
       final int? latest = parseReleaseBuild(name);
       if (latest != null && latest > installed) {
