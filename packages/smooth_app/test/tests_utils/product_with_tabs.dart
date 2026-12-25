@@ -2,9 +2,9 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 
 /// The tabs of [productWithTabs], in the order the server gives them.
 const List<String> tabIds = <String>[
-  'health_card_simplified',
-  'environment_card_simplified',
-  'packaging_card',
+  'health',
+  'environment',
+  'packaging',
 ];
 
 /// A product whose page has three tabs. In Halal Pal all tabs come from the

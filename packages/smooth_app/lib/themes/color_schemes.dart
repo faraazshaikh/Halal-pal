@@ -21,7 +21,7 @@ const ColorScheme darkColorScheme = ColorScheme(
   primary: Color(0xFFFFFFFF),
   inversePrimary: Color(0xFFFFFFFF),
   onPrimary: Color(0xFF000000),
-  secondary: Color(0xFF8FC4A5),
+  secondary: Color(0xFF2E6B4A),
   onSecondary: Color(0xFFFFFFFF),
   error: Color(0xFFEB5757),
   onError: Color(0xFFFFFFFF),
