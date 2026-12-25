@@ -75,7 +75,7 @@ class FetchedProduct {
             failedPingedHost,
           );
         }
-        return appLocalizations.product_refresher_internet_no_ping(
+        return appLocalizations.product_refresher_internet_error(
           exceptionString,
         );
     }

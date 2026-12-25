@@ -5,6 +5,7 @@ import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:smooth_app/data_models/fetched_product.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/data_models/up_to_date_changes.dart';
@@ -25,6 +26,7 @@ import 'package:smooth_app/pages/product/product_page/footer/new_product_footer.
 import 'package:smooth_app/pages/product/product_page/header/product_page_tabs.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_header.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_page_loading_indicator.dart';
+import 'package:smooth_app/pages/product/product_page/product_page_missing_details.dart';
 import 'package:smooth_app/pages/product/product_page/product_page_tab_controller.dart';
 import 'package:smooth_app/pages/product/summary_card.dart';
 import 'package:smooth_app/pages/scan/carousel/scan_carousel_manager.dart';
@@ -58,6 +60,10 @@ class ProductPageState extends State<ProductPage>
   late ProductPreferences _productPreferences;
   double bottomPadding = 0.0;
 
+  /// What the server said about the details that are not on the phone yet.
+  /// Null while it has not answered.
+  FetchedProduct? _details;
+
   @override
   String get actionName => 'Opened product_page';
 
@@ -69,25 +75,35 @@ class ProductPageState extends State<ProductPage>
     DaoProductLastAccess(localDatabase).put(barcode);
 
     onNextFrame(() {
-      if (widget.product.knowledgePanels == null) {
-        unawaited(
-          ProductRefresher().silentFetchAndRefresh(
-            localDatabase: localDatabase,
-            barcode: barcode,
-          ),
-        );
-      } else if (KnowledgePanelsBuilder.needsSimplifiedPanelsRefresh(
-        widget.product,
-      )) {
-        unawaited(
-          ProductRefresher().fetchAndRefresh(
-            barcode: barcode,
-            context: context,
-          ),
-        );
+      if (!mounted) {
+        return;
+      }
+      if (widget.product.knowledgePanels == null ||
+          KnowledgePanelsBuilder.needsSimplifiedPanelsRefresh(widget.product)) {
+        unawaited(_loadDetails());
       }
       _updateLocalDatabaseWithProductHistory(context);
     });
+  }
+
+  /// Loads what the tabs need. The verdict is already on the screen.
+  Future<void> _loadDetails() async {
+    setState(() => _details = null);
+    FetchedProduct details;
+    try {
+      details = await ProductRefresher().silentFetchAndRefresh(
+        localDatabase: context.read<LocalDatabase>(),
+        barcode: barcode,
+      );
+    } catch (error) {
+      details = FetchedProduct.error(
+        exceptionString: error.toString(),
+        isConnected: true,
+      );
+    }
+    if (mounted) {
+      setState(() => _details = details);
+    }
   }
 
   @override
@@ -163,47 +179,52 @@ class ProductPageState extends State<ProductPage>
       spaceBehindStatusBar: false,
       changeStatusBarBrightness: false,
       statusBarBackgroundColor: Colors.transparent,
-      body: tabs.isNotEmpty
-          ? RefreshIndicator(
-              // The pinned header is part of the NestedScrollView, so without
-              // this offset the spinner is drawn over the status bar.
-              edgeOffset: headerDelegate.minExtent,
-              // Tab lists only: NestedScrollView is depth 0, TabBarView depth 1.
-              notificationPredicate: (ScrollNotification notification) =>
-                  notification.depth == 2,
-              onRefresh: () async => ProductRefresher().fetchAndRefresh(
-                barcode: barcode,
-                context: context,
+      body: RefreshIndicator(
+        // The pinned header is part of the NestedScrollView, so without
+        // this offset the spinner is drawn over the status bar.
+        edgeOffset: headerDelegate.minExtent,
+        // Only the lists: NestedScrollView is depth 0, TabBarView depth 1.
+        notificationPredicate: (ScrollNotification notification) =>
+            notification.depth == (tabs.isEmpty ? 1 : 2),
+        onRefresh: () async => ProductRefresher().fetchAndRefresh(
+          barcode: barcode,
+          context: context,
+        ),
+        child: NestedScrollView(
+          controller: _scrollController,
+          headerSliverBuilder: (BuildContext context, bool value) {
+            return <Widget>[
+              SliverPersistentHeader(
+                delegate: headerDelegate,
+                pinned: true,
+                floating: false,
               ),
-              child: NestedScrollView(
-                controller: _scrollController,
-                headerSliverBuilder: (BuildContext context, bool value) {
-                  return <Widget>[
-                    SliverPersistentHeader(
-                      delegate: headerDelegate,
-                      pinned: true,
-                      floating: false,
-                    ),
-                    SliverToBoxAdapter(child: HalalCard(upToDateProduct)),
-                    SliverToBoxAdapter(
-                      child: HeroMode(
-                        enabled:
-                            widget.withHeroAnimation &&
-                            widget.heroTag?.isNotEmpty == true,
-                        child: SummaryCard(
-                          upToDateProduct,
-                          _productPreferences,
-                          heroTag: widget.heroTag,
-                          isFullVersion: true,
-                          borderRadius: ROUNDED_BORDER_RADIUS,
-                          attributeGroupsVisible: false,
-                        ),
-                      ),
-                    ),
-                    ProductPageTabBar(tabController: tabController, tabs: tabs),
-                  ];
-                },
-                body: TabBarView(
+              SliverToBoxAdapter(child: HalalCard(upToDateProduct)),
+              SliverToBoxAdapter(
+                child: HeroMode(
+                  enabled:
+                      widget.withHeroAnimation &&
+                      widget.heroTag?.isNotEmpty == true,
+                  child: SummaryCard(
+                    upToDateProduct,
+                    _productPreferences,
+                    heroTag: widget.heroTag,
+                    isFullVersion: true,
+                    borderRadius: ROUNDED_BORDER_RADIUS,
+                    attributeGroupsVisible: false,
+                  ),
+                ),
+              ),
+              if (tabs.isNotEmpty)
+                ProductPageTabBar(tabController: tabController, tabs: tabs),
+            ];
+          },
+          body: tabs.isEmpty
+              ? ProductPageMissingDetails(
+                  answer: _details,
+                  onRetry: _loadDetails,
+                )
+              : TabBarView(
                   controller: tabController,
                   children: tabs
                       .map(
@@ -212,9 +233,8 @@ class ProductPageState extends State<ProductPage>
                       )
                       .toList(growable: false),
                 ),
-              ),
-            )
-          : const Center(child: CircularProgressIndicator()),
+        ),
+      ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
