@@ -565,6 +565,41 @@ void main() {
         }
       });
 
+      // The list holds only a part of each product. The page must show the
+      // verdict from that part at once, and the rest when it has arrived.
+      await stage(
+        tester,
+        'A search result: the verdict, then the rest',
+        () async {
+          final Finder rows = find.byType(SmoothProductCardItemFound);
+          if (rows.evaluate().isEmpty) {
+            log('WARNING: not tested, there are no search results');
+            return;
+          }
+          await tester.tap(rows.first);
+          final Stopwatch watch = Stopwatch()..start();
+          expect(
+            await waitFor(tester, find.byType(HalalCard), 10),
+            isTrue,
+            reason: 'the page waits before it shows the verdict',
+          );
+          log('the verdict is there after ${watch.elapsedMilliseconds} ms');
+          final Finder tabs = find.byType(TabBarView);
+          final Finder tryAgain = find.text('Try Again');
+          for (int i = 0; i < 3 && !await waitFor(tester, tabs, 20); i++) {
+            if (tryAgain.evaluate().isNotEmpty) {
+              log('the rest did not load, trying again');
+              await tester.tap(tryAgain);
+            }
+          }
+          expect(tabs, findsOneWidget, reason: 'the rest never came');
+          log('the rest is there after ${watch.elapsedMilliseconds} ms');
+          await wait(tester, 2);
+          expect(find.byType(HalalCard), findsOneWidget);
+          await backTo(tester, rows, 'the search results');
+        },
+      );
+
       final Size screen =
           tester.view.physicalSize / tester.view.devicePixelRatio;
 
