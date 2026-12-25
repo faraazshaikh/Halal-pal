@@ -13,13 +13,13 @@ Try bigger changes on the branch `halalpal-next` first. It is tested in the same
 
 | Job | What it does | Access |
 |---|---|---|
-| plan | Reads the version. A new version number on `halalpal-rebrand` is a release, anything else is only tested. | Read |
+| plan | Reads the version. A new version number on `halalpal-rebrand` is a release, anything else is only tested. Also asks the crash report server whether it is there. | Read |
 | analysis | Formatting, code analysis, and the tests of the release scripts | Read |
 | tests | Every test of every package | Read |
 | build | Builds the app for 64-bit phones, without the signing key and without cached files | Read |
-| emulator-smoke | Opens the app on an emulator, visits every main screen, lets the camera scan a barcode, and compares the verdicts on screen with the expected ones | Read |
+| emulator-smoke | Opens the app on an emulator, visits every main screen, lets the camera scan a barcode, switches the internet off, and compares the verdicts on screen with the expected ones | Read |
 | evidence | Puts the emulator's screenshots and logs on the `test-evidence` pre-release | Write |
-| sign | Signs the app. The only job that sees the signing key, and it runs no outside code | Read, key |
+| sign | Signs the app. The only job that sees the signing key. It runs GitHub's own steps and our script, nothing else | Read, key |
 | publish | Replaces the file behind the download link, then announces it, then moves the `latest` tag | Write |
 
 Nothing is signed or published unless all the jobs before it passed.
@@ -34,7 +34,8 @@ Nothing is signed or published unless all the jobs before it passed.
 ## When a job fails
 
 - **"A download server was busy"** is only a warning: the job waits and tries again by itself, up to three times. If it still fails, start the failed jobs again on the run's page.
-- **A test failed.** Nothing was published. Screenshots and logs of the emulator are on the `test-evidence` pre-release.
+- **A test failed.** Nothing was published. Screenshots and logs of the emulator are on the `test-evidence` pre-release. In `evidence/test.log`, look for `STAGE FAILED`. In `evidence/events.txt`, see whether Open Food Facts was up.
+- **"The report server answered ..."** is only a warning, but crash reports of the app get lost until the workflow "Halal Pal - reports" in n8n runs again. Its code is in `n8n/`.
 - **A picture test failed** ("Pixel test failed") after a deliberate change of the look. Make the new pictures with `flutter test --update-goldens <test file>` in `packages/smooth_app`, look at them, and commit them.
 
 ## Outside tools

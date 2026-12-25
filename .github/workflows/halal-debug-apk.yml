@@ -60,6 +60,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash ci/release/plan.sh
 
+      - name: 📮 Does the crash report server answer?
+        run: bash ci/check_report_server.sh
+
   analysis:
     name: Formatting and code analysis
     runs-on: ubuntu-latest
