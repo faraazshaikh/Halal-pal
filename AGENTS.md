@@ -1,3 +1,17 @@
+# Halal Pal: read this first
+
+This is Halal Pal, a halal food scanner for Android, made from the Open Food Facts app. The guide below this section is the original project's. Where the two differ, this section is right.
+
+- **Branches:** work goes to `halalpal-next`. `halalpal-rebrand` is what people have on their phones: a push there with a new version number publishes the app. `develop` is an old copy of the original project.
+- **Release:** follow [docs/RELEASING.md](docs/RELEASING.md). Never rename `.github/workflows/halal-debug-apk.yml` and never change the signing key, or phones refuse every later update.
+- **The verdict comes first.** It must be on the screen before anything that needs the internet. A list that the app cannot read is never shown as fine.
+- **The rules** are in `packages/smooth_app/lib/helpers/halal_checker.dart`, `halal_rules.dart` and `halal_vocabulary.dart`, with tests in `test/helpers/halal_*_test.dart`. Every change to them needs a test. `integration_test/halalpal_smoke_test.dart` checks the verdicts on an emulator.
+- **Halal Pal's own texts** are written in English in the code, on purpose. They are short and use plain words.
+- **Not in Halal Pal:** prices, donations, the "For me" score, food preferences and the community feed. Do not bring them back when you take a fix from the original project. See [docs/UPSTREAM.md](docs/UPSTREAM.md).
+- **Nothing private in this public repository:** no keys, no customer data, no report of a person.
+
+---
+
 # Open Food Facts Mobile App (Smooth App) - Flutter Development Guide
 
 Always reference these instructions first and fallback to search or bash commands only when you

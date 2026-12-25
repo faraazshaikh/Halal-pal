@@ -4,9 +4,13 @@ A personal halal food scanner for Android. Scan a barcode and see **No haram fou
 
 Verdicts come from a keyword-based ingredient checker (`halal_rules.dart`, `halal_checker.dart`). It reads English lists, and lists in other languages when Open Food Facts recognised every ingredient; anything else is shown as "Can't read this list", never as fine. It is a helper, not a religious ruling: check the pack yourself when in doubt.
 
-## Build
+## Build and release
 
-Debug and release APKs are built by GitHub Actions (`.github/workflows/halal-debug-apk.yml`) on every push to `halalpal-rebrand`. The app code lives in `packages/smooth_app` (Flutter, version in `flutter-version.txt`).
+The app code lives in `packages/smooth_app` (Flutter, version in `flutter-version.txt`). GitHub Actions builds and tests every push to `halalpal-rebrand` (released) and `halalpal-next` (tried first): all tests, the code analysis, and a real run on an Android emulator that compares the verdicts on the screen with the expected ones. Nothing is published unless everything passed.
+
+- [How Halal Pal is released](docs/RELEASING.md)
+- [What it takes from the original project](docs/UPSTREAM.md)
+- [The workflow that receives crash reports and usage counts](n8n/README.md)
 
 ## Credits and licences
 
