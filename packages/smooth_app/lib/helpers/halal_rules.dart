@@ -66,6 +66,7 @@ const String _USUALLY_PORK = 'Usually pork';
 /// Always flagged as haram.
 const List<HalalRule> HALAL_HARAM_RULES = <HalalRule>[
   // Pork and blood.
+  HalalRule('pork', _PORK, group: HalalGroup.pork),
   HalalRule('pig', _PORK, group: HalalGroup.pork, also: <String>['piglet']),
   HalalRule('swine', _PORK, group: HalalGroup.pork),
   HalalRule('porcine', _PORK, group: HalalGroup.pork),
@@ -707,6 +708,7 @@ const List<HalalRule> HALAL_MUSHBOOH_E_NUMBERS = <HalalRule>[
   HalalRule('E470', _FATTY_ACIDS, relaxed: true),
   HalalRule('E470A', _FATTY_ACIDS, relaxed: true),
   HalalRule('E470B', _FATTY_ACIDS, relaxed: true),
+  HalalRule('E471', 'Mono/diglycerides: animal or plant source', relaxed: true),
   HalalRule('E472', _FATTY_ACIDS, relaxed: true),
   HalalRule('E472A', _FATTY_ACIDS, relaxed: true),
   HalalRule('E472B', _FATTY_ACIDS, relaxed: true),
