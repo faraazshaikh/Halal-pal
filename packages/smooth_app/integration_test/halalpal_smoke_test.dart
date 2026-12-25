@@ -60,45 +60,46 @@ class _Known {
 }
 
 /// Open Food Facts does not have these barcodes, so nothing on the internet
-/// can change what is expected here. The first one is on the picture that the
-/// emulator's camera sees (ci/emulator_camera.png).
+/// can change what is expected here. They start with 952, the numbers that are
+/// kept for examples: no shop sells anything with them. The first one is on the
+/// picture that the emulator's camera sees (ci/emulator_camera.png).
 const List<_Known> _known = <_Known>[
   _Known(
-    '2999999000017',
+    '9527340618012',
     'Test strawberry sweets',
     'Sugar, glucose syrup, pork gelatine, citric acid',
     'Haram',
     reason: 'pork: Pork',
   ),
   _Known(
-    '2999999000024',
+    '9527340618029',
     'Test biscuits',
     'Wheat flour, sugar, sunflower oil, salt',
     'No haram found',
   ),
   _Known(
-    '2999999000031',
+    '9527340618036',
     'Test crackers',
     'Wheat flour, palm oil, emulsifier: E471, salt',
     'Mushbooh',
     reason: 'E471: Mono/diglycerides: animal or plant source',
   ),
   _Known(
-    '2999999000048',
+    '9527340618043',
     'Test chicken with a halal label',
     'Chicken, water, salt',
     'Halal',
     halalLabel: true,
   ),
   _Known(
-    '2999999000055',
+    '9527340618050',
     'Test juice from Poland',
     'woda, cukier, sok jablkowy, kwas cytrynowy',
     "Can't read this list",
   ),
-  _Known('2999999000062', 'Test tin without a list', null, 'No data'),
+  _Known('9527340618067', 'Test tin without a list', null, 'No data'),
   _Known(
-    '2999999000079',
+    '9527340618074',
     'Test sweets from France',
     'Sucre, sirop de glucose, gélatine de porc, arôme',
     'Haram',
@@ -298,6 +299,32 @@ void main() {
       return '$error';
     } finally {
       client.close(force: true);
+    }
+  }
+
+  Future<bool> hasInternet() async {
+    try {
+      final List<InternetAddress> found = await InternetAddress.lookup(
+        'world.openfoodfacts.org',
+      ).timeout(const Duration(seconds: 5));
+      return found.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Asks the script around this test (ci/emulator_smoke.sh) to switch the
+  /// internet off or on, and waits until it is so.
+  Future<void> setInternet(WidgetTester tester, {required bool on}) async {
+    log('INTERNET ${on ? 'on' : 'off'} please');
+    final DateTime end = DateTime.now().add(const Duration(seconds: 90));
+    while (await hasInternet() != on) {
+      expect(
+        DateTime.now().isBefore(end),
+        isTrue,
+        reason: 'nobody switched the internet ${on ? 'on' : 'off'}',
+      );
+      await wait(tester, 1);
     }
   }
 
@@ -570,10 +597,12 @@ void main() {
           }
 
           await tester.tap(rowOf(known));
+          final Stopwatch watch = Stopwatch()..start();
           await waitFor(tester, find.byType(HalalCard), 15);
+          final int waited = watch.elapsedMilliseconds;
           await wait(tester, 3);
           final List<String> page = textsIn(find.byType(HalalCard));
-          log('product page: $page');
+          log('product page after $waited ms: $page');
           final String? onPage = verdictProblem(
             page,
             known.verdict,
@@ -688,6 +717,38 @@ void main() {
           log('after the switch: $row');
           expect(verdictProblem(row, expected, null), isNull);
         }
+      });
+
+      await stage(tester, 'Without internet the verdict is there', () async {
+        final _Known known = _known[2];
+        await setInternet(tester, on: false);
+        try {
+          await scrollTo(tester, known);
+          await tester.tap(rowOf(known));
+          expect(
+            await waitFor(tester, find.byType(HalalCard), 10),
+            isTrue,
+            reason: 'the product page waits for the internet',
+          );
+          await wait(tester, 2);
+          final List<String> page = textsIn(find.byType(HalalCard));
+          log('product page without internet: $page');
+          expect(verdictProblem(page, known.verdict, known.reason), isNull);
+          expect(
+            await waitFor(tester, find.textContaining('not connected'), 30),
+            isTrue,
+            reason: 'the page does not say that there is no internet',
+          );
+        } finally {
+          await setInternet(tester, on: true);
+        }
+        await tester.tap(find.text('Try Again'));
+        expect(
+          await waitFor(tester, find.textContaining('no other details'), 40),
+          isTrue,
+          reason: 'Try Again did not ask the server again',
+        );
+        await backTo(tester, find.byType(ProductListPage), 'History');
       });
 
       await stage(tester, 'Camera reads a product: the verdict', () async {
