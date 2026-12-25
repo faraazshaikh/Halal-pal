@@ -92,6 +92,7 @@ class ProductFooterCompareButton extends StatelessWidget {
       SmoothFloatingSnackbar.error(
         context: context,
         text: appLocalizations.product_search_same_category_error,
+        persist: barStays(context),
         action: SnackBarAction(
           label: appLocalizations.okay,
           onPressed: () {

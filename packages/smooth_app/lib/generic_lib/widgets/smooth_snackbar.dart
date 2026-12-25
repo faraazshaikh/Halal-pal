@@ -6,6 +6,9 @@ import 'package:smooth_app/themes/smooth_theme_colors.dart';
 
 /// The [ThemeData] doesn't expose all fields for a floating [SnackBar].
 /// Hence this widget…
+///
+/// Flutter keeps a bar that has an [action] on the screen until it is closed,
+/// whatever its duration. Use [barStays] for `persist` to let it go in time.
 class SmoothFloatingSnackbar extends SnackBar {
   const SmoothFloatingSnackbar({
     required super.content,
@@ -22,6 +25,7 @@ class SmoothFloatingSnackbar extends SnackBar {
     super.closeIconColor,
     super.animation,
     super.onVisible,
+    super.persist,
     super.dismissDirection,
     super.clipBehavior = Clip.hardEdge,
     Duration? duration,
@@ -51,6 +55,7 @@ class SmoothFloatingSnackbar extends SnackBar {
     super.closeIconColor,
     super.animation,
     super.onVisible,
+    super.persist,
     super.dismissDirection,
     super.clipBehavior = Clip.hardEdge,
     Duration? duration,
@@ -89,6 +94,7 @@ class SmoothFloatingSnackbar extends SnackBar {
     super.closeIconColor,
     super.animation,
     super.onVisible,
+    super.persist,
     super.dismissDirection,
     super.clipBehavior = Clip.hardEdge,
     Duration? duration,
@@ -161,3 +167,9 @@ extension SnackBarActionExtension on SnackBarAction {
     );
   }
 }
+
+/// Whether a bar with a button must wait for the user: only for people who use
+/// a screen reader, who need more time to reach the button. For everybody else
+/// it goes away by itself, or it would cover the bottom of every page.
+bool barStays(BuildContext context) =>
+    MediaQuery.accessibleNavigationOf(context);

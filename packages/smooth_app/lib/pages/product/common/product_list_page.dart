@@ -448,6 +448,7 @@ class _ProductListPageState extends State<ProductListPage>
                     ? appLocalizations.product_removed_list
                     : appLocalizations.product_could_not_remove,
               ),
+              persist: removed && barStays(context),
               action: !removed
                   ? null
                   : SnackBarAction(

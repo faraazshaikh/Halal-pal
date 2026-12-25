@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
+import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/halal_reporting.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
@@ -32,6 +33,19 @@ class PageManager extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => PageManagerState();
 }
+
+/// Says once per launch that there is a newer version. The bell in History
+/// keeps showing it.
+@visibleForTesting
+SnackBar updateMessage(BuildContext context, String newer) => SnackBar(
+  content: Text('A new version of Halal Pal is available ($newer)'),
+  duration: const Duration(seconds: 12),
+  persist: barStays(context),
+  action: const SnackBarAction(
+    label: 'Update',
+    onPressed: UpdateChecker.openDownloadPage,
+  ),
+);
 
 class PageManagerState extends State<PageManager> {
   static const List<BottomNavigationTab> _pageKeys = <BottomNavigationTab>[
@@ -77,16 +91,7 @@ class PageManagerState extends State<PageManager> {
       return;
     }
     _updateMessageShown = true;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('A new version of Halal Pal is available ($newer)'),
-        duration: const Duration(seconds: 12),
-        action: const SnackBarAction(
-          label: 'Update',
-          onPressed: UpdateChecker.openDownloadPage,
-        ),
-      ),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(updateMessage(context, newer));
   }
 
   void _selectTab(BottomNavigationTab tabItem, int index) {
