@@ -788,6 +788,7 @@ void main() {
 
       await stage(tester, 'Camera reads a product: the verdict', () async {
         final _Known scanned = _known.first;
+        await backToTheTabs(tester);
         await tester.tap(navIcon(Icons.qr_code_scanner_rounded));
         // The card of the first scan is still there. When it is closed, the
         // camera reads the barcode again, and now the product is known.
