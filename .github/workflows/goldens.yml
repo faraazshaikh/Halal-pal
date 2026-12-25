@@ -1,0 +1,31 @@
+name: Reference pictures (temporary)
+on:
+  push:
+    branches: [halalpal-goldens]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> "$GITHUB_OUTPUT"
+        id: flutter-version
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          cache: false
+          flutter-version: ${{ steps.flutter-version.outputs.FLUTTER_VERSION }}
+      - run: ci/pub_get.sh
+      - name: Draw
+        working-directory: packages/smooth_app
+        run: flutter test --update-goldens test/users test/pages/user_preferences_page_test.dart || true
+      - name: Keep
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd packages/smooth_app
+          git status --short
+          zip -r goldens.zip test/users/goldens test/pages/goldens
+          gh release upload test-evidence goldens.zip --clobber
