@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:app_store_google_play/app_store_google.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +15,7 @@ import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
+import 'package:smooth_app/generic_lib/widgets/smooth_error_card.dart';
 import 'package:smooth_app/helpers/entry_points_helper.dart';
 import 'package:smooth_app/main.dart' as app;
 import 'package:smooth_app/pages/navigator/card_to_page_transition.dart';
@@ -44,9 +48,12 @@ class _Known {
   final String? reason;
   final bool halalLabel;
 
+  /// The app reads the name from the list of names by language.
   Product get product => Product(
     barcode: barcode,
-    productName: name,
+    productNameInLanguages: <OpenFoodFactsLanguage, String>{
+      OpenFoodFactsLanguage.ENGLISH: name,
+    },
     ingredientsText: ingredients,
     labelsTags: halalLabel ? <String>['en:halal'] : null,
   );
@@ -226,14 +233,19 @@ void main() {
 
   /// Scrolls the History list until the row of [known] is in the middle.
   Future<void> scrollTo(WidgetTester tester, _Known known) async {
-    await tester.dragUntilVisible(
-      rowOf(known),
-      find.descendant(
-        of: find.byType(ProductListPage),
-        matching: find.byType(ListView),
-      ),
-      const Offset(0, -120),
+    final Finder list = find.descendant(
+      of: find.byType(ProductListPage),
+      matching: find.byType(ListView),
     );
+    // From the top down: a row that is not on the screen cannot be found.
+    tester
+        .state<ScrollableState>(
+          find.descendant(of: list, matching: find.byType(Scrollable)).first,
+        )
+        .position
+        .jumpTo(0);
+    await tester.pump();
+    await tester.dragUntilVisible(rowOf(known), list, const Offset(0, -120));
     await Scrollable.ensureVisible(
       tester.element(rowOf(known)),
       alignment: 0.4,
@@ -252,6 +264,53 @@ void main() {
     tester.element(find.byType(SmoothNavigationBar).first),
     listen: false,
   );
+
+  /// Asks the search server without any code of the app. Null if it works,
+  /// otherwise what is wrong with it.
+  Future<String?> searchServerProblem() async {
+    final HttpClient client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 20);
+    try {
+      final HttpClientRequest request = await client.getUrl(
+        Uri.https('world.openfoodfacts.org', '/cgi/search.pl', <String, String>{
+          'search_terms': 'nutella',
+          'json': '1',
+          'page_size': '1',
+          'fields': 'code',
+        }),
+      );
+      request.headers.set(
+        HttpHeaders.userAgentHeader,
+        'HalalPal release test (hello@intelisenselabs.com)',
+      );
+      final HttpClientResponse response = await request.close().timeout(
+        const Duration(seconds: 40),
+      );
+      if (response.statusCode != 200) {
+        return 'HTTP ${response.statusCode}';
+      }
+      final dynamic json = jsonDecode(
+        await response.transform(utf8.decoder).join(),
+      );
+      final dynamic products = json is Map ? json['products'] : null;
+      return products is List && products.isNotEmpty ? null : 'no products';
+    } catch (error) {
+      return '$error';
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Presses Back, and checks that it leads to the page with [expected].
+  Future<void> backTo(
+    WidgetTester tester,
+    Finder expected,
+    String where,
+  ) async {
+    await tester.binding.handlePopRoute();
+    await wait(tester, 2);
+    expect(expected, findsWidgets, reason: 'Back did not lead to $where');
+  }
 
   /// Goes back until the tab bar is there: the search results cover it.
   Future<void> backToTheTabs(WidgetTester tester) async {
@@ -276,6 +335,10 @@ void main() {
     // The app installs its own error screen; put the test framework's back at
     // the end, or the framework reports the change as a failure.
     final ErrorWidgetBuilder originalErrorBuilder = ErrorWidget.builder;
+    final AppLifecycleListener lifecycle = AppLifecycleListener(
+      onStateChange: (AppLifecycleState state) =>
+          log('the app is ${state.name}'),
+    );
     try {
       // Skip the first-run tour: the test is about the screens, not onboarding.
       SharedPreferences.setMockInitialValues(<String, Object>{
@@ -444,23 +507,93 @@ void main() {
         final TextField box = tester.widget<TextField>(field.first);
         box.controller!.text = 'nutella';
         box.onSubmitted!('nutella');
-        await wait(tester, 25);
-        expect(
-          find.byType(SmoothProductCardItemFound),
-          findsWidgets,
-          reason: 'the search found no product rows (is the internet down?)',
+
+        final Finder rows = find.byType(SmoothProductCardItemFound);
+        final Finder error = find.byType(SmoothErrorCard);
+        final Finder answer = find.byWidgetPredicate(
+          (Widget widget) =>
+              widget is SmoothProductCardItemFound || widget is SmoothErrorCard,
         );
+        await wait(tester, 2);
+        await waitFor(tester, answer, 40);
+        // The search server is often too busy. Do what people do: try again.
+        for (int i = 0; i < 3 && error.evaluate().isNotEmpty; i++) {
+          log(
+            'the search failed: '
+            '${tester.widget<SmoothErrorCard>(error.first).errorMessage}',
+          );
+          await wait(tester, 20);
+          await tester.tap(find.text('Try Again').first);
+          await wait(tester, 2);
+          await waitFor(tester, answer, 40);
+        }
+        if (rows.evaluate().isEmpty) {
+          final String? problem = await searchServerProblem();
+          expect(
+            problem,
+            isNotNull,
+            reason: 'the search server works, but the app shows no results',
+          );
+          log('WARNING: search not tested, the server itself says: $problem');
+        }
       });
 
       final Size screen =
           tester.view.physicalSize / tester.view.devicePixelRatio;
 
+      await stage(tester, 'The right verdict for every product', () async {
+        await backToTheTabs(tester);
+        final LocalDatabase database = databaseOf(tester);
+        for (final _Known known in _known) {
+          await DaoProduct(database).put(
+            known.product,
+            OpenFoodFactsLanguage.ENGLISH,
+            productType: ProductType.food,
+          );
+          await DaoProductList(
+            database,
+          ).push(ProductList.history(), known.barcode);
+        }
+        database.notifyListeners();
+        await tester.tap(navIcon(Icons.history_rounded));
+        await wait(tester, 4);
+
+        final List<String> problems = <String>[];
+        // The newest one is at the top of the list.
+        for (final _Known known in _known.reversed) {
+          await scrollTo(tester, known);
+          final List<String> row = textsIn(rowOf(known));
+          log('History row: $row');
+          final String? inRow = verdictProblem(row, known.verdict, null);
+          if (inRow != null) {
+            problems.add('"${known.name}" in History: $inRow');
+          }
+
+          await tester.tap(rowOf(known));
+          await waitFor(tester, find.byType(HalalCard), 15);
+          await wait(tester, 3);
+          final List<String> page = textsIn(find.byType(HalalCard));
+          log('product page: $page');
+          final String? onPage = verdictProblem(
+            page,
+            known.verdict,
+            known.reason,
+          );
+          if (onPage != null) {
+            problems.add('"${known.name}" on its page: $onPage');
+          }
+          await tester.binding.handlePopRoute();
+          await wait(tester, 2);
+        }
+        expect(problems, isEmpty, reason: problems.join('\n'));
+      });
+
       await stage(tester, 'Card grows into the product page', () async {
-        final Rect card = tester.getRect(
-          find.byType(SmoothProductCardItemFound).first,
-        );
-        log('card is $card on a screen of $screen');
-        await tester.tap(find.byType(SmoothProductCardItemFound).first);
+        // On History, because that needs no internet.
+        await scrollTo(tester, _known.last);
+        final Finder row = rowOf(_known.last);
+        log('card is ${tester.getRect(row)} on a screen of $screen');
+        await tester.tap(row);
         final List<Rect> rects = await sampleMotion(
           tester,
           frames: 14,
@@ -531,53 +664,6 @@ void main() {
         );
       });
 
-      await stage(tester, 'The right verdict for every product', () async {
-        await backToTheTabs(tester);
-        final LocalDatabase database = databaseOf(tester);
-        for (final _Known known in _known) {
-          await DaoProduct(database).put(
-            known.product,
-            OpenFoodFactsLanguage.ENGLISH,
-            productType: ProductType.food,
-          );
-          await DaoProductList(
-            database,
-          ).push(ProductList.history(), known.barcode);
-        }
-        database.notifyListeners();
-        await tester.tap(navIcon(Icons.history_rounded));
-        await wait(tester, 4);
-
-        final List<String> problems = <String>[];
-        // The newest one is at the top of the list.
-        for (final _Known known in _known.reversed) {
-          await scrollTo(tester, known);
-          final List<String> row = textsIn(rowOf(known));
-          log('History row: $row');
-          final String? inRow = verdictProblem(row, known.verdict, null);
-          if (inRow != null) {
-            problems.add('"${known.name}" in History: $inRow');
-          }
-
-          await tester.tap(rowOf(known));
-          await waitFor(tester, find.byType(HalalCard), 15);
-          await wait(tester, 3);
-          final List<String> page = textsIn(find.byType(HalalCard));
-          log('product page: $page');
-          final String? onPage = verdictProblem(
-            page,
-            known.verdict,
-            known.reason,
-          );
-          if (onPage != null) {
-            problems.add('"${known.name}" on its page: $onPage');
-          }
-          await tester.binding.handlePopRoute();
-          await wait(tester, 2);
-        }
-        expect(problems, isEmpty, reason: problems.join('\n'));
-      });
-
       await stage(tester, 'Relaxed mode, and back to Strict', () async {
         final _Known doubtful = _known.singleWhere(
           (_Known known) => known.verdict == 'Mushbooh',
@@ -589,15 +675,14 @@ void main() {
           await wait(tester, 3);
           await tester.dragUntilVisible(
             find.text('Relaxed mode'),
-            find.byType(Scrollable).last,
+            find.byType(CustomScrollView).last,
             const Offset(0, -150),
           );
+          await wait(tester, 1);
           await tester.tap(find.text('Relaxed mode'));
           await wait(tester, 2);
-          await tester.binding.handlePopRoute();
-          await wait(tester, 2);
-          await tester.binding.handlePopRoute();
-          await wait(tester, 2);
+          await backTo(tester, find.text('Legal information'), 'Settings');
+          await backTo(tester, find.byType(ProductListPage), 'History');
           await scrollTo(tester, doubtful);
           final List<String> row = textsIn(rowOf(doubtful));
           log('after the switch: $row');
@@ -692,6 +777,7 @@ void main() {
         reason: 'these screens failed:\n${failures.join('\n')}',
       );
     } finally {
+      lifecycle.dispose();
       ErrorWidget.builder = originalErrorBuilder;
     }
   });
