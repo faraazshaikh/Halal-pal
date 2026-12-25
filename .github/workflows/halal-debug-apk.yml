@@ -103,6 +103,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: bash ci/release/test_release_scripts.sh
 
+      - name: 📮 Tests of the code that receives the reports
+        if: ${{ !cancelled() }}
+        run: node --test n8n/test_code.js
+
   tests:
     name: Every test of every package
     runs-on: ubuntu-latest

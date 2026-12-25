@@ -20,11 +20,11 @@ for (const { json: row } of $input.all()) {
 }
 if (events === 0) return [];
 
-/** Takes everything that starts with prefix out of the sums, highest first. */
+/** Takes one kind of count out of the sums, highest first. */
 const take = (prefix) => {
   const found = [];
   for (const [name, n] of Object.entries(sums)) {
-    if (name.startsWith(prefix)) {
+    if (name === prefix || name.startsWith(prefix + '|')) {
       found.push([name.slice(prefix.length).replace(/^\|/, ''), n]);
       delete sums[name];
     }
@@ -45,8 +45,8 @@ const SCREENS = { List: 'History', HomePage: 'Home', Profile: 'Search' };
 const verdicts = take('event|halal_verdict');
 const searches = take('event|search');
 const screens = take('event|tab').map(([name, n]) => [SCREENS[name] || name, n]);
-const versions = take('report|');
-const others = take('event|').map(([name, n]) => [name.replaceAll('|', ', '), n]);
+const versions = take('report');
+const others = take('event').map(([name, n]) => [name.replaceAll('|', ', '), n]);
 if (sums.other) others.push(['more than can be counted one by one', sums.other]);
 
 const lines = ['Products checked: ' + total(verdicts)];

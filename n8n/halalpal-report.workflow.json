@@ -52,9 +52,117 @@
     },
     {
       "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "halalpal_counts",
+          "mode": "list",
+          "value": "VKvUOUeMLy61foi9"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "key",
+              "keyValue": "={{ 'crash ' + new Date().toISOString().slice(0, 13) }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": false
+      },
+      "id": "35e844c1-c2a8-495d-a028-009fd1957cad",
+      "name": "Crash emails this hour",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        -120
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// At most 20 crash emails an hour, so a flood of reports cannot fill the inbox.\n// If the table cannot be read, the email is still sent: losing it is worse.\nconst key = 'crash ' + new Date().toISOString().slice(0, 13);\nconst row = $input.first()?.json ?? {};\nconst sent = row.key === key ? Number(row.total) || 0 : 0;\nif (sent >= 20) return [];\nreturn [{ json: { key, total: sent + 1 } }];\n"
+      },
+      "id": "d810566a-770e-4fe3-9701-4447359c9cb8",
+      "name": "Under 20 this hour?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "key",
+              "id": "key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "total",
+              "id": "total",
+              "required": false,
+              "type": "number"
+            }
+          ],
+          "value": {
+            "key": "={{ $json.key }}",
+            "total": "={{ $json.total }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "halalpal_counts",
+          "mode": "list",
+          "value": "VKvUOUeMLy61foi9"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "key",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "upsert",
+        "options": {},
+        "resource": "row"
+      },
+      "id": "a8b82cf1-fb47-4ebb-a006-3a9cf8b9aece",
+      "name": "Count this email",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        -120
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
         "sendTo": "hello@intelisenselabs.com",
-        "subject": "={{ 'Halal Pal crash ' + String($json.body.app || '?').slice(0,30) + ' ' + String($json.body.platform || '').slice(0,20) }}",
-        "message": "={{ 'Time: ' + $json.body.time + '\\nApp: ' + $json.body.app + '\\nPlatform: ' + $json.body.platform + '\\n\\nError:\\n' + String($json.body.error || '').slice(0,1500) + '\\n\\nStack:\\n' + String($json.body.stack || '').slice(0,6000) }}",
+        "subject": "={{ 'Halal Pal crash ' + String($('Report in').first().json.body.app || '?').slice(0,30) + ' ' + String($('Report in').first().json.body.platform || '').slice(0,20) }}",
+        "message": "={{ 'Time: ' + $('Report in').first().json.body.time + '\\nApp: ' + $('Report in').first().json.body.app + '\\nPlatform: ' + $('Report in').first().json.body.platform + '\\n\\nError:\\n' + String($('Report in').first().json.body.error || '').slice(0,1500) + '\\n\\nStack:\\n' + String($('Report in').first().json.body.stack || '').slice(0,6000) }}",
         "options": {
           "appendAttribution": false
         },
@@ -65,9 +173,226 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        480,
-        -80
+        1200,
+        -120
       ],
+      "webhookId": "75e9fb2c-0ebb-4f38-8e6e-9458d5829482",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CaKGEqDvBbD2T7cx",
+          "name": "Gmail account"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "halalpal_counts",
+          "mode": "list",
+          "value": "VKvUOUeMLy61foi9"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "key",
+              "keyValue": "={{ 'usage ' + new Date().toISOString().slice(0, 10) }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "matchType": "allConditions",
+        "operation": "get",
+        "resource": "row",
+        "returnAll": false
+      },
+      "id": "a2815834-2d6a-482c-bc36-571ba8edc22a",
+      "name": "Counts of today",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        120
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One row a day holds all counts. It cannot grow without limit: at most 300\n// different things are counted, everything after that is counted as \"other\".\nconst key = 'usage ' + new Date().toISOString().slice(0, 10);\nconst row = $input.first()?.json ?? {};\n// No row yet is fine. Anything else that is not today's row means that the\n// table could not be read: skip this report, or it would erase the day.\nif (Object.keys(row).length > 0 && row.key !== key) return [];\n\nconst body = $('Report in').first().json.body ?? {};\nconst events = Array.isArray(body.events) ? body.events.slice(0, 200) : [];\nif (events.length === 0) return [];\n\n// The text comes from outside and ends up in an email: keep letters and digits\n// only, so that it cannot hold a link.\nconst clean = (value, max, not = /[^\\w -]/g) =>\n  String(value ?? '').replace(not, '').trim().slice(0, max);\n\nlet counts = {};\ntry {\n  counts = JSON.parse(row.counts || '{}') ?? {};\n} catch (error) {\n  counts = {};\n}\nlet different = Object.keys(counts).length;\nconst add = (name) => {\n  let target = name;\n  if (!Object.hasOwn(counts, name)) {\n    if (different >= 300) target = 'other';\n    else different += 1;\n  }\n  counts[target] = (counts[target] || 0) + 1;\n};\n\nadd('report|' + clean(body.app, 20, /[^\\d.+]/g) + ' ' + clean(body.platform, 15));\nfor (const event of events) {\n  const details = event?.p && typeof event.p === 'object'\n    ? Object.values(event.p).slice(0, 5).map((v) => clean(v, 40)).filter(Boolean).join('/')\n    : '';\n  add('event|' + (clean(event?.e, 40) || '?') + (details ? '|' + details : ''));\n}\nreturn [{\n  json: {\n    key,\n    total: (Number(row.total) || 0) + events.length,\n    counts: JSON.stringify(counts),\n  },\n}];\n"
+      },
+      "id": "c2acc0e8-d5b2-40d1-962c-ab1a09f76c39",
+      "name": "Add the report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "key",
+              "id": "key",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "total",
+              "id": "total",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "counts",
+              "id": "counts",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "counts": "={{ $json.counts }}",
+            "key": "={{ $json.key }}",
+            "total": "={{ $json.total }}"
+          }
+        },
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "halalpal_counts",
+          "mode": "list",
+          "value": "VKvUOUeMLy61foi9"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "key",
+              "keyValue": "={{ $json.key }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "upsert",
+        "options": {},
+        "resource": "row"
+      },
+      "id": "a94a0831-edb6-462a-932a-1754d3220dd7",
+      "name": "Store the counts",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0,
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "e1c82954-b98d-49fa-976d-da147c5a3705",
+      "name": "Every Monday at 9",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "halalpal_counts",
+          "mode": "list",
+          "value": "VKvUOUeMLy61foi9"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "like",
+              "keyName": "key",
+              "keyValue": "usage %"
+            }
+          ]
+        },
+        "limit": 10,
+        "matchType": "allConditions",
+        "operation": "get",
+        "orderBy": true,
+        "orderByColumn": "key",
+        "orderByDirection": "DESC",
+        "resource": "row",
+        "returnAll": false
+      },
+      "id": "cedd561c-bae4-4438-b7bc-63ff6758d6ef",
+      "name": "Counts of the last days",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The seven days before today. A week without any report sends no email.\nconst DAY = 24 * 60 * 60 * 1000;\nconst date = (daysAgo) => new Date(Date.now() - daysAgo * DAY).toISOString().slice(0, 10);\nconst week = new Set([1, 2, 3, 4, 5, 6, 7].map((n) => 'usage ' + date(n)));\n\nconst sums = {};\nlet events = 0;\nfor (const { json: row } of $input.all()) {\n  if (!week.has(row.key)) continue;\n  let counts;\n  try {\n    counts = JSON.parse(row.counts || '{}') ?? {};\n  } catch (error) {\n    continue;\n  }\n  events += Number(row.total) || 0;\n  for (const [name, n] of Object.entries(counts)) {\n    sums[name] = (sums[name] || 0) + (Number(n) || 0);\n  }\n}\nif (events === 0) return [];\n\n/** Takes one kind of count out of the sums, highest first. */\nconst take = (prefix) => {\n  const found = [];\n  for (const [name, n] of Object.entries(sums)) {\n    if (name === prefix || name.startsWith(prefix + '|')) {\n      found.push([name.slice(prefix.length).replace(/^\\|/, ''), n]);\n      delete sums[name];\n    }\n  }\n  return found.sort((a, b) => b[1] - a[1]);\n};\nconst total = (list) => list.reduce((sum, [, n]) => sum + n, 0);\n\nconst VERDICTS = {\n  haram: 'Haram',\n  mushbooh: 'Mushbooh',\n  clear: 'No haram found, or a halal label',\n  unreadable: \"Can't read this list\",\n  unknown: 'No data',\n};\nconst SCREENS = { List: 'History', HomePage: 'Home', Profile: 'Search' };\n\nconst verdicts = take('event|halal_verdict');\nconst searches = take('event|search');\nconst screens = take('event|tab').map(([name, n]) => [SCREENS[name] || name, n]);\nconst versions = take('report');\nconst others = take('event').map(([name, n]) => [name.replaceAll('|', ', '), n]);\nif (sums.other) others.push(['more than can be counted one by one', sums.other]);\n\nconst lines = ['Products checked: ' + total(verdicts)];\nconst byName = Object.fromEntries(verdicts);\nfor (const [key, label] of Object.entries(VERDICTS)) {\n  if (byName[key]) lines.push('  ' + label + ': ' + byName[key]);\n}\nlines.push('Searches: ' + total(searches));\nconst section = (title, list) => {\n  if (list.length === 0) return;\n  lines.push('', title);\n  for (const [name, n] of list.slice(0, 10)) lines.push('  ' + name + ': ' + n);\n  if (list.length > 10) lines.push('  and ' + (list.length - 10) + ' more');\n};\nsection('Screens opened', screens);\nsection('App versions (reports received)', versions);\nsection('Other things people did', others);\nlines.push(\n  '',\n  'From ' + date(7) + ' to ' + date(1) + '. Only from people who switched on',\n  'anonymous statistics in the app. No names, places or barcodes are sent.',\n);\n\nconst n = total(verdicts);\nreturn [{\n  json: {\n    subject: 'Halal Pal: ' + n + (n === 1 ? ' product' : ' products') + ' checked last week',\n    message: lines.join('\\n'),\n  },\n}];\n"
+      },
+      "id": "4ae3a11e-25a0-496d-b590-abd329cd7bf1",
+      "name": "Write the summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        },
+        "sendTo": "hello@intelisenselabs.com",
+        "subject": "={{ $json.subject }}"
+      },
+      "id": "69a42a87-4c0b-4138-a62e-5cbdd290cec9",
+      "name": "Email the summary",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        320
+      ],
+      "webhookId": "719d14be-6b35-464d-8779-67d6b84e250b",
       "credentials": {
         "gmailOAuth2": {
           "id": "CaKGEqDvBbD2T7cx",
@@ -77,15 +402,33 @@
     },
     {
       "parameters": {
-        "jsCode": "const s = $getWorkflowStaticData('global');\nconst b = $input.first().json.body || {};\nconst day = new Date().toISOString().slice(0,10);\ns.counts = s.counts || {};\nfor (const ev of (Array.isArray(b.events) ? b.events.slice(0,200) : [])) {\n  const p = ev.p ? Object.values(ev.p).map(v => String(v).slice(0,40)).join('/') : '';\n  const key = [day, String(b.app||'?').slice(0,20), String(b.platform||'?').slice(0,15), String(ev.e||'?').slice(0,40), p].join(' | ');\n  s.counts[key] = (s.counts[key] || 0) + 1;\n}\nreturn [{ json: { stored: Object.keys(s.counts).length } }];"
+        "dataTableId": {
+          "__rl": true,
+          "cachedResultName": "halalpal_counts",
+          "mode": "list",
+          "value": "VKvUOUeMLy61foi9"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "lt",
+              "keyName": "createdAt",
+              "keyValue": "={{ $now.minus({ days: 90 }).toISO() }}"
+            }
+          ]
+        },
+        "matchType": "allConditions",
+        "operation": "deleteRows",
+        "options": {},
+        "resource": "row"
       },
-      "id": "n4",
-      "name": "Count usage",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "4663b2cf-fca9-47c9-b2c3-97f3a87b63f3",
+      "name": "Delete counts older than 90 days",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
       "position": [
-        480,
-        100
+        240,
+        480
       ]
     }
   ],
@@ -105,14 +448,107 @@
       "main": [
         [
           {
-            "node": "Email crash",
+            "node": "Crash emails this hour",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Count usage",
+            "node": "Counts of today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crash emails this hour": {
+      "main": [
+        [
+          {
+            "node": "Under 20 this hour?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Under 20 this hour?": {
+      "main": [
+        [
+          {
+            "node": "Count this email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count this email": {
+      "main": [
+        [
+          {
+            "node": "Email crash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Counts of today": {
+      "main": [
+        [
+          {
+            "node": "Add the report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add the report": {
+      "main": [
+        [
+          {
+            "node": "Store the counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday at 9": {
+      "main": [
+        [
+          {
+            "node": "Counts of the last days",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete counts older than 90 days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Counts of the last days": {
+      "main": [
+        [
+          {
+            "node": "Write the summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the summary": {
+      "main": [
+        [
+          {
+            "node": "Email the summary",
             "type": "main",
             "index": 0
           }
@@ -124,6 +560,42 @@
     "saveDataSuccessExecution": "none",
     "saveDataErrorExecution": "none",
     "saveManualExecutions": false,
-    "executionOrder": "v1"
-  }
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "rw6LFuMBmSFcdFZK",
+    "timezone": "Europe/London"
+  },
+  "nodeGroups": [
+    {
+      "id": "86f26b27-5198-449a-86f4-623514ce5149",
+      "name": "Crash emails",
+      "nodeNames": [
+        "Crash emails this hour",
+        "Under 20 this hour?",
+        "Count this email",
+        "Email crash"
+      ],
+      "description": "At most 20 emails an hour, so a flood of reports cannot fill the inbox."
+    },
+    {
+      "id": "f8713f2d-3b4a-465f-aad8-e8e8feadb797",
+      "name": "Usage counts",
+      "nodeNames": [
+        "Counts of today",
+        "Add the report",
+        "Store the counts"
+      ],
+      "description": "One row a day in the table halalpal_counts."
+    },
+    {
+      "id": "44dca367-ee2a-4f75-aea2-0f8d4d3beb39",
+      "name": "Weekly summary",
+      "nodeNames": [
+        "Counts of the last days",
+        "Write the summary",
+        "Email the summary"
+      ],
+      "description": "Sent every Monday at 9, only if there was something to count."
+    }
+  ]
 }
