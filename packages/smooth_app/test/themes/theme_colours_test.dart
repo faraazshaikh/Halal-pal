@@ -4,6 +4,7 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/cards/data_cards/score_card.dart';
 import 'package:smooth_app/helpers/attributes_card_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/themes/color_schemes.dart';
 import 'package:smooth_app/themes/smooth_theme.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 
@@ -51,6 +52,24 @@ void main() {
           0xFF12261B,
         ],
       );
+    });
+  }
+
+  // Dark mode once had white text on pale green, which nobody can read.
+  for (final ColorScheme scheme in <ColorScheme>[
+    lightColorScheme,
+    darkColorScheme,
+  ]) {
+    test('text on buttons and fields is readable (${scheme.brightness})', () {
+      for (final (Color back, Color text) in <(Color, Color)>[
+        (scheme.primary, scheme.onPrimary),
+        (scheme.secondary, scheme.onSecondary),
+        (scheme.surface, scheme.onSurface),
+      ]) {
+        final double a = back.computeLuminance() + 0.05;
+        final double b = text.computeLuminance() + 0.05;
+        expect(a > b ? a / b : b / a, greaterThanOrEqualTo(4.5));
+      }
     });
   }
 
