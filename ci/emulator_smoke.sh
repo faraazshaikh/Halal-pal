@@ -69,6 +69,10 @@ GRANT_PID=$!
 ) &
 SHOT_PID=$!
 
+# "Pixel Launcher isn't responding" says that this computer is slow, and hides
+# the app on every screenshot.
+device shell settings put global hide_error_dialogs 1
+
 # Animations must be ON: the motion is what is being tested.
 for k in window_animation_scale transition_animation_scale animator_duration_scale; do
   device shell settings put global $k 1.0
