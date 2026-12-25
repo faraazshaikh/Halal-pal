@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/data_models/user_management_provider.dart';
+import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences_v2/preferences_page.dart';
 import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
@@ -77,6 +78,60 @@ void main() {
         // Restore prior overrides
         HttpOverrides.global = priorOverrides;
       });
+    }
+  });
+
+  testWidgets('the settings show only what Halal Pal has', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(mockSharedPreferences());
+    final UserPreferences userPreferences =
+        await UserPreferences.getUserPreferences();
+    late ProductPreferences productPreferences;
+    productPreferences = ProductPreferences(
+      ProductPreferencesSelection(
+        setImportance: userPreferences.setImportance,
+        getImportance: userPreferences.getImportance,
+        notify: () => productPreferences.notifyListeners(),
+      ),
+    );
+    await productPreferences.init(PlatformAssetBundle());
+    await userPreferences.init(productPreferences);
+
+    await tester.pumpWidget(
+      MockSmoothApp(
+        userPreferences,
+        UserManagementProvider(),
+        productPreferences,
+        ThemeProvider(userPreferences),
+        TextContrastProvider(userPreferences),
+        ColorProvider(userPreferences),
+        PreferencesPage(),
+        localDatabase: MockLocalDatabase(),
+      ),
+    );
+    await tester.pump();
+
+    final AppLocalizations texts = AppLocalizations.of(
+      tester.element(find.byType(PreferencesPage)),
+    );
+    expect(find.text('Halal Pal'), findsWidgets);
+    expect(find.text('Version'), findsOneWidget);
+    expect(find.text(texts.myPreferences_settings_title), findsOneWidget);
+    expect(
+      find.text(texts.preferences_legal_information_title),
+      findsOneWidget,
+    );
+    for (final String removed in <String>[
+      texts.preferences_prices_title,
+      texts.preferences_support_title,
+      texts.preferences_contribute_title,
+      texts.preferences_page_contribute_project_title,
+      texts.preferences_faq_title,
+      texts.preferences_connect_title,
+      texts.preferences_about_app_title,
+    ]) {
+      expect(find.text(removed), findsNothing, reason: removed);
     }
   });
 }

@@ -18,8 +18,15 @@ DEVICE=$(adb devices | awk '/^emulator-/{print $1; exit}')
 echo "Emulator: $DEVICE"
 adb -s "$DEVICE" shell getprop ro.build.version.sdk > "$EVID/android_sdk.txt" || true
 
-# flutter test installs the app; give it the camera permission the moment it
-# exists, so the Scan screen takes the same path as on a phone.
+# The app was built before the emulator started. Installing it with -g allows
+# the camera, so the Scan screen takes the same path as on a phone. flutter test
+# installs its own build over it, and the permission stays.
+APK=packages/smooth_app/build/app/outputs/flutter-apk/app-debug.apk
+if [[ -f "$APK" ]]; then
+  adb -s "$DEVICE" install -r -g "$APK" | tee -a "$EVID/events.txt"
+fi
+
+# In case that did not work: allow the camera as soon as the app is there.
 (
   for _ in $(seq 1 900); do
     if [[ "$(adb -s "$DEVICE" shell pm list packages 2>/dev/null)" == *"$APP_ID"* ]]; then
@@ -53,16 +60,16 @@ echo "animation scales: $(adb -s "$DEVICE" shell settings get global animator_du
 (
   until grep -q "SMOKE" "$EVID/test.log" 2>/dev/null; do sleep 1; done
   echo "recording started $(date +%H:%M:%S)" >> "$EVID/events.txt"
-  for i in 1 2 3 4; do
+  for i in 1 2 3 4 5 6; do
     adb -s "$DEVICE" shell screenrecord --time-limit 170 --size 540x1170 "/sdcard/rec_$i.mp4"
   done
 ) &
 REC_PID=$!
 
 cd packages/smooth_app || exit 1
-# The test takes about 10 minutes, build included. Sometimes the tool never
-# connects to the app: stop then, so the logs below are still collected.
-timeout --signal=INT --kill-after=30 25m \
+# The test takes about 12 minutes. Sometimes the tool never connects to the app:
+# stop then, so the logs below are still collected.
+timeout --signal=INT --kill-after=30 30m \
   flutter test integration_test/halalpal_smoke_test.dart -d "$DEVICE" 2>&1 | tee "$EVID/test.log"
 RESULT=${PIPESTATUS[0]}
 

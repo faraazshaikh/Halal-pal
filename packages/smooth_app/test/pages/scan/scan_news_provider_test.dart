@@ -1,7 +1,4 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
@@ -13,9 +10,6 @@ import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/data_models/user_management_provider.dart';
 import 'package:smooth_app/pages/app_review.dart';
-import 'package:smooth_app/pages/donation/donation_offer.dart';
-import 'package:smooth_app/pages/donation/donation_page.dart';
-import 'package:smooth_app/pages/scan/carousel/main_card/bottom_cards/news/scan_news_card.dart';
 import 'package:smooth_app/pages/scan/carousel/main_card/bottom_cards/news/scan_news_provider.dart';
 import 'package:smooth_app/pages/scan/carousel/main_card/scan_main_card.dart';
 import 'package:smooth_app/pages/scan/carousel/main_card/top_card/scan_search_card.dart';
@@ -36,10 +30,6 @@ const String _tagStripHiddenUntil = 'donationStripHiddenUntil';
 const String _tagDisplayed = 'taglineFeedNewsDisplayed';
 const String _tagClicked = 'taglineFeedNewsClicked';
 
-const String _alreadyDonated = 'I already donated';
-const String _stripHeadline =
-    'Open Food Facts is funded by the people who use it';
-
 const AppNewsItem _donation = AppNewsItem(
   id: 'donation_campaign_2026',
   title: 'Our application needs you!',
@@ -54,17 +44,6 @@ const AppNewsItem _donationReminderArm = AppNewsItem(
   message: 'Help us inform millions of consumers on what they eat!',
   url: 'https://world.openfoodfacts.org/donate-to-open-food-facts',
   donationAbNewPercent: 100,
-);
-
-const AppNewsItem _donationWithFigures = AppNewsItem(
-  id: 'donation_campaign_2026',
-  title: 'Our application needs you!',
-  message: 'Help us inform millions of consumers on what they eat!',
-  url: 'https://world.openfoodfacts.org/donate-to-open-food-facts',
-  donationAbNewPercent: 100,
-  raised: 51000,
-  goal: 170000,
-  currency: 'EUR',
 );
 
 const AppNewsItem _other = AppNewsItem(
@@ -177,49 +156,6 @@ Future<void> _pumpMainCard(
     ),
   );
   await tester.pump();
-}
-
-/// WCAG contrast ratio of [text]'s colour against the strip's background.
-double _stripContrast(WidgetTester tester, String text) {
-  final Finder label = find.text(text);
-  final Color background = tester
-      .widget<Material>(
-        find.ancestor(of: label, matching: find.byType(Material)).first,
-      )
-      .color!;
-  final Color foreground = tester
-      .renderObject<RenderParagraph>(label)
-      .text
-      .style!
-      .color!;
-  final double a = foreground.computeLuminance() + 0.05;
-  final double b = background.computeLuminance() + 0.05;
-  return a > b ? a / b : b / a;
-}
-
-ScanSearchCard _searchCard(WidgetTester tester) =>
-    tester.widget<ScanSearchCard>(find.byType(ScanSearchCard));
-
-Future<void> _alreadyDonateFromSupport(WidgetTester tester) async {
-  final NavigatorState navigator = Navigator.of(
-    tester.element(find.byType(ScanMainCard)),
-  );
-  unawaited(
-    navigator.push(
-      MaterialPageRoute<void>(
-        builder: (_) => const DonationPage(source: DonationSource.settings),
-      ),
-    ),
-  );
-  await tester.pumpAndSettle();
-
-  await tester.ensureVisible(find.text(_alreadyDonated));
-  await tester.pump();
-  await tester.tap(find.text(_alreadyDonated));
-  await tester.pump();
-
-  navigator.pop();
-  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -402,191 +338,22 @@ void main() {
     });
   });
 
-  group('The home main card', () {
-    testWidgets('home card side: the donation card, no strip', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[_donation]);
+  // Halal Pal shows no donation, news or review card on the home screen.
+  testWidgets('the home card shows the search only', (
+    WidgetTester tester,
+  ) async {
+    await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
+      _donationReminderArm,
+      _donation,
+      _other,
+    ]);
 
-      expect(_titleFinder(_donation.title), findsOneWidget);
-      expect(find.text(_stripHeadline), findsNothing);
-    });
-
-    testWidgets('reminder side: the strip instead of the donation card', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        _donationReminderArm,
-        _other,
-      ]);
-
-      expect(find.text(_stripHeadline), findsOneWidget);
-      expect(_titleFinder(_donation.title), findsNothing);
-      expect(_titleFinder(_other.title), findsOneWidget);
-    });
-
-    testWidgets('the strip shows the campaign progress when the feed has it', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        _donationWithFigures,
-      ]);
-
-      expect(find.byType(LinearProgressIndicator), findsOneWidget);
-      expect(find.text('30%'), findsOneWidget);
-    });
-
-    testWidgets('the strip has no progress line without figures', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        _donationReminderArm,
-      ]);
-
-      expect(find.text(_stripHeadline), findsOneWidget);
-      expect(find.byType(LinearProgressIndicator), findsNothing);
-    });
-
-    testWidgets('closing the strip hides it for 14 days and only it', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        _donationReminderArm,
-        _other,
-      ]);
-
-      final DateTime before = DateTime.now();
-      await tester.tap(find.byTooltip('Close'));
-      await tester.pump();
-
-      expect(find.text(_stripHeadline), findsNothing);
-      expect(
-        userPreferences.donationStripHiddenUntil!
-            .difference(before.add(const Duration(days: 14)))
-            .abs(),
-        lessThan(const Duration(seconds: 5)),
-      );
-      expect(userPreferences.donationAsksMutedUntil, isNull);
-      expect(_titleFinder(_other.title), findsOneWidget);
-    });
-
-    testWidgets('closing takes the days the feed declares', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        const AppNewsItem(
-          id: 'donation_campaign_2026',
-          title: 'title',
-          message: 'message',
-          url: 'https://world.openfoodfacts.org/',
-          donationAbNewPercent: 100,
-          donationStripHideDays: 7,
-        ),
-        _other,
-      ]);
-
-      final DateTime before = DateTime.now();
-      await tester.tap(find.byTooltip('Close'));
-      await tester.pump();
-
-      expect(
-        userPreferences.donationStripHiddenUntil!
-            .difference(before.add(const Duration(days: 7)))
-            .abs(),
-        lessThan(const Duration(seconds: 5)),
-      );
-    });
-
-    testWidgets('closing the only item leaves the expanded search card', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        _donationReminderArm,
-      ]);
-      expect(_searchCard(tester).expandedMode, isFalse);
-
-      await tester.tap(find.byTooltip('Close'));
-      await tester.pump();
-
-      expect(_searchCard(tester).expandedMode, isTrue);
-    });
-
-    testWidgets('a muted donation-only feed expands the search card', (
-      WidgetTester tester,
-    ) async {
-      await userPreferences.muteDonationAsks(const Duration(days: 365));
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[_donation]);
-
-      expect(_searchCard(tester).expandedMode, isTrue);
-    });
-
-    for (final double scaler in <double>[1.3, 2.0]) {
-      for (final String theme in <String>['Light', 'Dark', 'AMOLED']) {
-        testWidgets('the strip at a text scale of $scaler in $theme', (
-          WidgetTester tester,
-        ) async {
-          tester.platformDispatcher.textScaleFactorTestValue = scaler;
-          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-          final String previousTheme = userPreferences.currentTheme;
-          addTearDown(() => userPreferences.setTheme(previousTheme));
-          await userPreferences.setTheme(theme);
-
-          await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-            _donationWithFigures,
-          ]);
-
-          expect(tester.takeException(), isNull);
-          expect(find.text('30%'), findsOneWidget);
-          expect(tester, meetsGuideline(textContrastGuideline));
-          expect(tester, meetsGuideline(labeledTapTargetGuideline));
-          // The guideline skips text merged into the strip's tap target.
-          expect(
-            _stripContrast(tester, _stripHeadline),
-            greaterThanOrEqualTo(4.5),
-          );
-          expect(_stripContrast(tester, '30%'), greaterThanOrEqualTo(4.5));
-        });
-      }
+    expect(find.byType(ScanSearchCard), findsOneWidget);
+    for (final AppNewsItem item in <AppNewsItem>[_donation, _other]) {
+      expect(_titleFinder(item.title), findsNothing);
+      expect(find.textContaining(item.title), findsNothing);
     }
-  });
-
-  group('The home card after "I already donated"', () {
-    testWidgets('is gone when the donation item was the only one', (
-      WidgetTester tester,
-    ) async {
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[_donation]);
-      expect(_titleFinder(_donation.title), findsOneWidget);
-
-      await _alreadyDonateFromSupport(tester);
-
-      expect(find.byType(ScanNewsCard), findsNothing);
-      expect(_titleFinder(_donation.title), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
-
-    // The card keeps its rotation index across lists; with the donation item
-    // first and the card already rotated to the second one, a shorter list
-    // used to index past its end.
-    testWidgets('shows the remaining item, even from the second slot', (
-      WidgetTester tester,
-    ) async {
-      final SharedPreferences prefs = await SharedPreferences.getInstance();
-      // Clicked items sort last, so the order is deterministic.
-      await prefs.setStringList(_tagClicked, <String>[_other.id]);
-      await _pumpMainCard(tester, userPreferences, <AppNewsItem>[
-        _donation,
-        _other,
-      ]);
-      expect(_titleFinder(_donation.title), findsOneWidget);
-
-      await tester.pump(const Duration(minutes: 30));
-      expect(_titleFinder(_other.title), findsOneWidget);
-
-      await _alreadyDonateFromSupport(tester);
-
-      expect(_titleFinder(_other.title), findsOneWidget);
-      expect(_titleFinder(_donation.title), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

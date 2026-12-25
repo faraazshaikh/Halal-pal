@@ -14,6 +14,7 @@ import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 
 import '../../tests_utils/mocks.dart';
+import '../../tests_utils/product_with_tabs.dart';
 
 void main() {
   late UserPreferences userPreferences;
@@ -88,14 +89,12 @@ void main() {
     ),
   );
 
-  Product product() => Product(barcode: '0000000000000');
-
   testWidgets('a new copy of the product during a swipe keeps the swipe', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('prices'));
+    await tester.tap(find.text(tabIds[1]));
     await tester.pumpAndSettle();
 
     final TestGesture gesture = await tester.startGesture(
@@ -105,30 +104,30 @@ void main() {
     await tester.pump();
 
     final List<ProductPageTab> before = tabs;
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     expect(tabs, isNot(same(before)));
     await gesture.moveBy(const Offset(-300, 0));
     await tester.pump();
     await gesture.up();
     await tester.pumpAndSettle();
 
-    expect(tabs[controller.index].id, 'folksonomy');
+    expect(tabs[controller.index].id, tabIds[2]);
   });
 
   testWidgets('a new product with reordered tabs gets the new tabs', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
     final TabController before = controller;
 
-    const List<String> order = <String>['folksonomy', 'prices', 'for_me'];
+    final List<String> order = tabIds.reversed.toList();
     await userPreferences.setProductPageTabs(order);
     addTearDown(() => userPreferences.setProductPageTabs(<String>[]));
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
 
-    expect(tabs.map((ProductPageTab tab) => tab.id).take(3), order);
+    expect(tabs.map((ProductPageTab tab) => tab.id), order);
     expect(controller, isNot(same(before)));
   });
 }

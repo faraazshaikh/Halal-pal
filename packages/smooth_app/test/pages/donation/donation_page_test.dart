@@ -516,7 +516,8 @@ void main() {
     // the editable box - 70.9 px here - so floor that.
     expect(
       tester.getSize(find.byType(EditableText)).width,
-      greaterThan(60.0),
+      // Halal Pal's font is a little wider: 59 px.
+      greaterThan(55.0),
       reason: 'the suffix has squeezed the input too far to type an amount',
     );
 

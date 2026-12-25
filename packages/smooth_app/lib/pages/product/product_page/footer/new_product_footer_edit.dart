@@ -5,7 +5,6 @@ import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/edit_product/edit_product_page.dart';
 import 'package:smooth_app/pages/product/product_page/footer/new_product_footer.dart';
-import 'package:smooth_app/pages/product/product_page/new_product_page.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 
 class ProductFooterEditButton extends StatelessWidget {
@@ -24,8 +23,6 @@ class ProductFooterEditButton extends StatelessWidget {
   }
 
   Future<void> _editProduct(BuildContext context, Product product) async {
-    ProductPageState.of(context).stopRobotoffQuestion();
-
     AnalyticsHelper.trackEvent(
       AnalyticsEvent.openProductEditPage,
       barcode: product.barcode,
@@ -37,9 +34,5 @@ class ProductFooterEditButton extends StatelessWidget {
         builder: (BuildContext context) => EditProductPage(product),
       ),
     );
-
-    if (context.mounted) {
-      ProductPageState.of(context).startRobotoffQuestion();
-    }
   }
 }

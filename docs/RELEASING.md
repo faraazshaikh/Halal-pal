@@ -14,9 +14,10 @@ Try bigger changes on the branch `halalpal-next` first. It is tested in the same
 | Job | What it does | Access |
 |---|---|---|
 | plan | Reads the version. A new version number on `halalpal-rebrand` is a release, anything else is only tested. | Read |
-| checks | Formatting, code analysis, every test of every package, and the tests of the release scripts | Read |
+| analysis | Formatting, code analysis, and the tests of the release scripts | Read |
+| tests | Every test of every package | Read |
 | build | Builds the app for 64-bit phones, without the signing key and without cached files | Read |
-| emulator-smoke | Opens the app on an emulator, visits every main screen and compares the verdicts on screen with the expected ones | Read |
+| emulator-smoke | Opens the app on an emulator, visits every main screen, lets the camera scan a barcode, and compares the verdicts on screen with the expected ones | Read |
 | evidence | Puts the emulator's screenshots and logs on the `test-evidence` pre-release | Write |
 | sign | Signs the app. The only job that sees the signing key, and it runs no outside code | Read, key |
 | publish | Replaces the file behind the download link, then announces it, then moves the `latest` tag | Write |
@@ -29,6 +30,12 @@ Nothing is signed or published unless all the jobs before it passed.
 - **Never change the signing key.** Phones refuse an update signed with another key. `ci/release/sign.sh` stops if the key is not the usual one.
 - **A build that is not newer than the published one is never published**, even if an old run is started again.
 - **A new permission stops the release.** If the app really needs it, add it to `ci/release/check_apk.sh` and to the privacy section of the website.
+
+## When a job fails
+
+- **"A download server was busy"** is only a warning: the job waits and tries again by itself, up to three times. If it still fails, start the failed jobs again on the run's page.
+- **A test failed.** Nothing was published. Screenshots and logs of the emulator are on the `test-evidence` pre-release.
+- **A picture test failed** ("Pixel test failed") after a deliberate change of the look. Make the new pictures with `flutter test --update-goldens <test file>` in `packages/smooth_app`, look at them, and commit them.
 
 ## Outside tools
 

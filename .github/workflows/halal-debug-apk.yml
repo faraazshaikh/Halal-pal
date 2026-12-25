@@ -7,7 +7,8 @@ name: 🕌 Halal Pal build and release
 # Every job gets only the access it needs:
 #
 #   plan            reads the version and decides whether this is a release
-#   checks          formatting, code analysis and every test
+#   analysis        formatting, code analysis and the tests of the release scripts
+#   tests           every test of every package
 #   build           builds the app, without the signing key
 #   emulator-smoke  opens the app on an emulator and checks real verdicts
 #   evidence        keeps the emulator's screenshots and logs
@@ -59,13 +60,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash ci/release/plan.sh
 
-  checks:
-    name: Code analysis and all tests
+  analysis:
+    name: Formatting and code analysis
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     # A newer push makes the older run pointless: stop it.
     concurrency:
-      group: halalpal-checks-${{ github.ref }}
+      group: halalpal-analysis-${{ github.ref }}
       cancel-in-progress: true
     steps:
       - name: 📂 Checkout code
@@ -95,13 +96,38 @@ jobs:
         if: ${{ !cancelled() }}
         run: flutter analyze --fatal-infos --fatal-warnings .
 
-      - name: 🧪 Every test of every package
-        if: ${{ !cancelled() }}
-        run: bash ci/run_all_tests.sh
-
       - name: 🚢 Tests of the release scripts
         if: ${{ !cancelled() }}
         run: bash ci/release/test_release_scripts.sh
+
+  tests:
+    name: Every test of every package
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: halalpal-tests-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: 📂 Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> "$GITHUB_OUTPUT"
+        id: flutter-version
+
+      - name: 🪺 Setup Flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          cache: true
+          flutter-version: ${{ steps.flutter-version.outputs.FLUTTER_VERSION }}
+          cache-key: flutter-${{ hashFiles('flutter-version.txt')}}-${{ hashFiles('packages/smooth_app/pubspec.lock')}}
+
+      - name: 📦 Get dependencies
+        run: ci/pub_get.sh
+
+      - name: 🧪 Every test of every package
+        run: bash ci/run_all_tests.sh
 
   build:
     name: Build the app (unsigned)
@@ -150,7 +176,11 @@ jobs:
           ORG_GRADLE_PROJECT_minSdk: 26
           ORG_GRADLE_PROJECT_arm64Only: true
           BUILD: ${{ needs.plan.outputs.build }}
-        run: flutter build apk --release --build-number="$BUILD" -t lib/entrypoints/android/main_google_play.dart --target-platform android-arm64
+        run: >
+          bash "$GITHUB_WORKSPACE/ci/retry_downloads.sh"
+          flutter build apk --release --build-number="$BUILD"
+          -t lib/entrypoints/android/main_google_play.dart
+          --target-platform android-arm64
 
       - name: 📵 Check the app file
         env:
@@ -203,6 +233,17 @@ jobs:
       - name: 📦 Get dependencies
         run: ci/pub_get.sh
 
+      # Built before the emulator starts, so that a busy download server or an
+      # error in the code is not mistaken for a problem of the emulator.
+      - name: 🏗️ Build the test app
+        working-directory: packages/smooth_app
+        env:
+          ORG_GRADLE_PROJECT_minSdk: 26
+        run: >
+          bash "$GITHUB_WORKSPACE/ci/retry_downloads.sh"
+          flutter build apk --debug --target-platform android-x64
+          -t integration_test/halalpal_smoke_test.dart
+
       - name: 🧩 Enable KVM (fast emulator)
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -216,7 +257,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back imagefile:${{ github.workspace }}/ci/emulator_camera.png -camera-front emulated
           disable-animations: false
           script: bash ci/emulator_smoke.sh
 
@@ -265,7 +306,7 @@ jobs:
 
   sign:
     name: Sign the app
-    needs: [plan, checks, build, emulator-smoke]
+    needs: [plan, analysis, tests, build, emulator-smoke]
     if: needs.plan.outputs.release == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 10

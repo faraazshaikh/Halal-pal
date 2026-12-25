@@ -373,12 +373,14 @@ class AnalyticsHelper {
 
   static late PackageInfo _packageInfo;
 
-  /// Undispatched actions survive a restart for a day, and no longer: the
-  /// default [PersistenceFilter] of [DispatchSettings.persistent] drops
-  /// anything older than 23h59m59s when the queue is loaded.
+  /// Empties the list of the old tracker. Tests stop it, because a widget
+  /// test fails if a timer is still running at its end.
+  @visibleForTesting
+  static Timer? trackerCleaner;
+
+  /// Sets up the old tracker so that screens can call it and nothing is sent.
   static Future<void> initMatomo(
     bool screenshotMode, {
-    DispatchSettings dispatchSettings = const DispatchSettings.persistent(),
     http.Client? httpClient,
   }) async {
     _packageInfo = await PackageInfo.fromPlatform();
@@ -406,7 +408,8 @@ class AnalyticsHelper {
       await MatomoTracker.instance.setOptOut(optOut: true);
       // Opt-out stops anything being sent, but the tracker still lists page
       // views in memory. Empty that list regularly so nothing builds up.
-      Timer.periodic(
+      trackerCleaner?.cancel();
+      trackerCleaner = Timer.periodic(
         const Duration(seconds: 30),
         (_) => MatomoTracker.instance.dropActions(),
       );

@@ -2,10 +2,12 @@ import 'package:app_store_google_play/app_store_google.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:scanner_ml_kit/scanner_ml_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_card_found.dart';
+import 'package:smooth_app/cards/product_cards/smooth_product_card_not_found.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
@@ -14,8 +16,88 @@ import 'package:smooth_app/helpers/entry_points_helper.dart';
 import 'package:smooth_app/main.dart' as app;
 import 'package:smooth_app/pages/navigator/card_to_page_transition.dart';
 import 'package:smooth_app/pages/onboarding/onboarding_flow_navigator.dart';
+import 'package:smooth_app/pages/product/common/product_list_page.dart';
 import 'package:smooth_app/pages/product/halal_card.dart';
+import 'package:smooth_app/pages/scan/scan_product_card.dart';
+import 'package:smooth_app/widgets/smooth_close_button.dart';
 import 'package:smooth_app/widgets/smooth_navigation_bar.dart';
+
+/// A made-up product, and what the app must say about it.
+class _Known {
+  const _Known(
+    this.barcode,
+    this.name,
+    this.ingredients,
+    this.verdict, {
+    this.reason,
+    this.halalLabel = false,
+  });
+
+  final String barcode;
+  final String name;
+  final String? ingredients;
+
+  /// The words people read, not the app's inner names.
+  final String verdict;
+
+  /// The line on the product page that says why.
+  final String? reason;
+  final bool halalLabel;
+
+  Product get product => Product(
+    barcode: barcode,
+    productName: name,
+    ingredientsText: ingredients,
+    labelsTags: halalLabel ? <String>['en:halal'] : null,
+  );
+}
+
+/// Open Food Facts does not have these barcodes, so nothing on the internet
+/// can change what is expected here. The first one is on the picture that the
+/// emulator's camera sees (ci/emulator_camera.png).
+const List<_Known> _known = <_Known>[
+  _Known(
+    '2999999000017',
+    'Test strawberry sweets',
+    'Sugar, glucose syrup, pork gelatine, citric acid',
+    'Haram',
+    reason: 'pork: Pork',
+  ),
+  _Known(
+    '2999999000024',
+    'Test biscuits',
+    'Wheat flour, sugar, sunflower oil, salt',
+    'No haram found',
+  ),
+  _Known(
+    '2999999000031',
+    'Test crackers',
+    'Wheat flour, palm oil, emulsifier: E471, salt',
+    'Mushbooh',
+    reason: 'E471: Mono/diglycerides: animal or plant source',
+  ),
+  _Known(
+    '2999999000048',
+    'Test chicken with a halal label',
+    'Chicken, water, salt',
+    'Halal',
+    halalLabel: true,
+  ),
+  _Known(
+    '2999999000055',
+    'Test juice from Poland',
+    'woda, cukier, sok jablkowy, kwas cytrynowy',
+    "Can't read this list",
+  ),
+  _Known('2999999000062', 'Test tin without a list', null, 'No data'),
+  _Known(
+    '2999999000079',
+    'Test sweets from France',
+    'Sucre, sirop de glucose, gélatine de porc, arôme',
+    'Haram',
+    reason: 'pork: Pork (named in another language)',
+  ),
+];
 
 /// Smoke test for the real app on an Android emulator.
 ///
@@ -23,6 +105,9 @@ import 'package:smooth_app/widgets/smooth_navigation_bar.dart';
 /// every main screen and fails if any of them crashes. A crashed screen is
 /// painted as a flat grey box in release builds, which is how the History and
 /// camera screens broke before. Here a crash fails the test with its message.
+///
+/// It also reads the verdicts on the screen: for the products above, in
+/// History, on their page, in both modes, and after a scan with the camera.
 ///
 /// Run by CI via ci/emulator_smoke.sh. Screenshots are taken by that script.
 void main() {
@@ -99,6 +184,63 @@ void main() {
     return rects;
   }
 
+  /// Waits until [finder] finds something. False if it never does.
+  Future<bool> waitFor(WidgetTester tester, Finder finder, int seconds) async {
+    final DateTime end = DateTime.now().add(Duration(seconds: seconds));
+    while (finder.evaluate().isEmpty) {
+      if (DateTime.now().isAfter(end)) {
+        return false;
+      }
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    return true;
+  }
+
+  /// All the texts that can be read inside [parent].
+  List<String> textsIn(Finder parent) => find
+      .descendant(of: parent, matching: find.byType(Text))
+      .evaluate()
+      .map((Element e) => (e.widget as Text).data ?? '')
+      .where((String t) => t.trim().isNotEmpty)
+      .toList();
+
+  /// Says what is wrong if [texts] do not show [expected] and only that
+  /// verdict, with its [reason]. Null if all is well.
+  String? verdictProblem(List<String> texts, String expected, String? reason) {
+    final Set<String> verdicts = <String>{
+      for (final _Known known in _known) known.verdict,
+    }.intersection(texts.toSet());
+    if (verdicts.length != 1 || verdicts.single != expected) {
+      return 'expected "$expected", the screen says $verdicts';
+    }
+    if (reason != null && !texts.contains(reason)) {
+      return 'the reason "$reason" is not on the screen: $texts';
+    }
+    return null;
+  }
+
+  Finder rowOf(_Known known) => find.ancestor(
+    of: find.text(known.name),
+    matching: find.byType(SmoothProductCardItemFound),
+  );
+
+  /// Scrolls the History list until the row of [known] is in the middle.
+  Future<void> scrollTo(WidgetTester tester, _Known known) async {
+    await tester.dragUntilVisible(
+      rowOf(known),
+      find.descendant(
+        of: find.byType(ProductListPage),
+        matching: find.byType(ListView),
+      ),
+      const Offset(0, -120),
+    );
+    await Scrollable.ensureVisible(
+      tester.element(rowOf(known)),
+      alignment: 0.4,
+    );
+    await wait(tester, 1);
+  }
+
   Finder navIcon(IconData icon) => find
       .descendant(
         of: find.byType(SmoothNavigationBar),
@@ -106,7 +248,29 @@ void main() {
       )
       .first;
 
-  testWidgets('every main screen opens without crashing', (
+  LocalDatabase databaseOf(WidgetTester tester) => Provider.of<LocalDatabase>(
+    tester.element(find.byType(SmoothNavigationBar).first),
+    listen: false,
+  );
+
+  /// Goes back until the tab bar is there: the search results cover it.
+  Future<void> backToTheTabs(WidgetTester tester) async {
+    for (
+      int i = 0;
+      i < 4 && find.byType(SmoothNavigationBar).evaluate().isEmpty;
+      i++
+    ) {
+      await tester.binding.handlePopRoute();
+      await wait(tester, 2);
+    }
+    expect(
+      find.byType(SmoothNavigationBar),
+      findsWidgets,
+      reason: 'Back never reached the tab bar',
+    );
+  }
+
+  testWidgets('every main screen works and shows the right verdicts', (
     WidgetTester tester,
   ) async {
     // The app installs its own error screen; put the test framework's back at
@@ -143,10 +307,23 @@ void main() {
 
       await stage(tester, 'Scan screen (opening tab)', () async {
         await wait(tester, 10);
-        // Informational: what the camera area shows on this emulator.
+        expect(
+          find.textContaining('Camera problem'),
+          findsNothing,
+          reason: 'the camera did not start',
+        );
+      });
+
+      await stage(tester, 'Camera reads a barcode nobody knows', () async {
+        expect(
+          await waitFor(tester, find.byType(ScanProductCardNotFound), 60),
+          isTrue,
+          reason: 'the camera did not read the barcode in front of it',
+        );
+        await wait(tester, 2);
         log(
-          'camera error text on screen: '
-          '${find.textContaining('Camera problem').evaluate().length}',
+          'card after the scan: '
+          '${textsIn(find.byType(ScanProductCardNotFound))}',
         );
       });
 
@@ -354,29 +531,112 @@ void main() {
         );
       });
 
-      await stage(tester, 'Clear erases the history everywhere', () async {
-        // The search results cover the tab bar: go back until it is there.
-        for (
-          int i = 0;
-          i < 4 && find.byType(SmoothNavigationBar).evaluate().isEmpty;
-          i++
-        ) {
+      await stage(tester, 'The right verdict for every product', () async {
+        await backToTheTabs(tester);
+        final LocalDatabase database = databaseOf(tester);
+        for (final _Known known in _known) {
+          await DaoProduct(database).put(
+            known.product,
+            OpenFoodFactsLanguage.ENGLISH,
+            productType: ProductType.food,
+          );
+          await DaoProductList(
+            database,
+          ).push(ProductList.history(), known.barcode);
+        }
+        database.notifyListeners();
+        await tester.tap(navIcon(Icons.history_rounded));
+        await wait(tester, 4);
+
+        final List<String> problems = <String>[];
+        // The newest one is at the top of the list.
+        for (final _Known known in _known.reversed) {
+          await scrollTo(tester, known);
+          final List<String> row = textsIn(rowOf(known));
+          log('History row: $row');
+          final String? inRow = verdictProblem(row, known.verdict, null);
+          if (inRow != null) {
+            problems.add('"${known.name}" in History: $inRow');
+          }
+
+          await tester.tap(rowOf(known));
+          await waitFor(tester, find.byType(HalalCard), 15);
+          await wait(tester, 3);
+          final List<String> page = textsIn(find.byType(HalalCard));
+          log('product page: $page');
+          final String? onPage = verdictProblem(
+            page,
+            known.verdict,
+            known.reason,
+          );
+          if (onPage != null) {
+            problems.add('"${known.name}" on its page: $onPage');
+          }
           await tester.binding.handlePopRoute();
           await wait(tester, 2);
         }
+        expect(problems, isEmpty, reason: problems.join('\n'));
+      });
+
+      await stage(tester, 'Relaxed mode, and back to Strict', () async {
+        final _Known doubtful = _known.singleWhere(
+          (_Known known) => known.verdict == 'Mushbooh',
+        );
+        for (final String expected in <String>['No haram found', 'Mushbooh']) {
+          await tester.tap(find.byIcon(Icons.settings_outlined).first);
+          await wait(tester, 3);
+          await tester.tap(find.text('App Settings').first);
+          await wait(tester, 3);
+          await tester.dragUntilVisible(
+            find.text('Relaxed mode'),
+            find.byType(Scrollable).last,
+            const Offset(0, -150),
+          );
+          await tester.tap(find.text('Relaxed mode'));
+          await wait(tester, 2);
+          await tester.binding.handlePopRoute();
+          await wait(tester, 2);
+          await tester.binding.handlePopRoute();
+          await wait(tester, 2);
+          await scrollTo(tester, doubtful);
+          final List<String> row = textsIn(rowOf(doubtful));
+          log('after the switch: $row');
+          expect(verdictProblem(row, expected, null), isNull);
+        }
+      });
+
+      await stage(tester, 'Camera reads a product: the verdict', () async {
+        final _Known scanned = _known.first;
+        await tester.tap(navIcon(Icons.qr_code_scanner_rounded));
+        // The card of the first scan is still there. When it is closed, the
+        // camera reads the barcode again, and now the product is known.
         expect(
-          find.byType(SmoothNavigationBar),
-          findsWidgets,
-          reason: 'Back never reached the tab bar',
+          await waitFor(tester, find.byType(ScanProductCardNotFound), 20),
+          isTrue,
+          reason: 'the card of the first scan is gone',
         );
+        await wait(tester, 2);
+        await tester.tap(
+          find.descendant(
+            of: find.byType(ScanProductCardNotFound),
+            matching: find.byType(SmoothCloseButton),
+          ),
+        );
+        expect(
+          await waitFor(tester, find.byType(ScanProductCardFound), 60),
+          isTrue,
+          reason: 'no product card after the scan',
+        );
+        await wait(tester, 3);
+        final List<String> card = textsIn(find.byType(ScanProductCardFound));
+        log('scan card: $card');
+        expect(verdictProblem(card, scanned.verdict, scanned.reason), isNull);
+      });
+
+      await stage(tester, 'Clear erases the history everywhere', () async {
+        await backToTheTabs(tester);
         final SharedPreferences prefs = await SharedPreferences.getInstance();
-        final BuildContext context = tester.element(
-          find.byType(SmoothNavigationBar).first,
-        );
-        final LocalDatabase database = Provider.of<LocalDatabase>(
-          context,
-          listen: false,
-        );
+        final LocalDatabase database = databaseOf(tester);
         final DaoProductList lists = DaoProductList(database);
         final DaoProduct products = DaoProduct(database);
         final ProductList history = ProductList.history();

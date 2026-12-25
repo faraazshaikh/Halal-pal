@@ -29,7 +29,7 @@ enum CardEvaluation {
   Color textColor(SmoothColorsThemeExtension colors) => switch (this) {
     UNKNOWN => colors.greyUltraDark,
     VERY_BAD => colors.error,
-    BAD => colors.secondaryNormal,
+    BAD => colors.scoreDarkOrange,
     NEUTRAL => colors.scoreDarkYellow,
     GOOD => colors.scoreLightGreen,
     VERY_GOOD => colors.success,

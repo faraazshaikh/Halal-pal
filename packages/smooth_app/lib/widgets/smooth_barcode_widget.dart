@@ -45,31 +45,41 @@ class SmoothBarcodeWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 crossAxisAlignment: CrossAxisAlignment.center,
+                // The height is fixed: both lines shrink to fit in it.
                 children: <Widget>[
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: <Widget>[
-                      const icons.Warning(color: color),
-                      const SizedBox(width: SMALL_SPACE),
-                      Expanded(
-                        child: FittedBox(
-                          fit: BoxFit.contain,
-                          child: Text(
-                            appLocalizations.barcode_probably_invalid,
-                            style: const TextStyle(color: color),
+                  Flexible(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        const icons.Warning(color: color),
+                        const SizedBox(width: SMALL_SPACE),
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.contain,
+                            child: Text(
+                              appLocalizations.barcode_probably_invalid,
+                              style: const TextStyle(color: color),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                  Text(
-                    '<$barcode>',
-                    style: const TextStyle(
-                      letterSpacing: 6.0,
-                      fontFeatures: <FontFeature>[FontFeature.tabularFigures()],
-                      color: color,
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '<$barcode>',
+                        style: const TextStyle(
+                          letterSpacing: 6.0,
+                          fontFeatures: <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                          color: color,
+                        ),
+                      ),
                     ),
                   ),
                 ],

@@ -351,7 +351,7 @@ abstract class AppLocalizations {
   /// No description provided for @app_name.
   ///
   /// In en, this message translates to:
-  /// **'Open Food Facts'**
+  /// **'Halal Pal'**
   String get app_name;
 
   /// No description provided for @open_prices.
@@ -759,7 +759,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeToOpenFoodFacts.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Open Food Facts'**
+  /// **'Welcome to Halal Pal'**
   String get welcomeToOpenFoodFacts;
 
   /// Description of Open Food Facts organization.
@@ -867,7 +867,7 @@ abstract class AppLocalizations {
   /// label for a tile that is on the contribute tile
   ///
   /// In en, this message translates to:
-  /// **'Help improve Open Food Facts in your country'**
+  /// **'Help improve Halal Pal in your country'**
   String get help_improve_country;
 
   /// Button label: For sign out
@@ -1359,7 +1359,7 @@ abstract class AppLocalizations {
   /// No description provided for @contribute_join_skill_pool.
   ///
   /// In en, this message translates to:
-  /// **'Contribute your skills to Open Food Facts. Join the skill pool!'**
+  /// **'Contribute your skills to Halal Pal. Join the skill pool!'**
   String get contribute_join_skill_pool;
 
   /// No description provided for @contribute_share_header.
@@ -1509,7 +1509,7 @@ abstract class AppLocalizations {
   /// Privacy reassurance, shown next to a lock icon under the food preferences explanation, both in the onboarding and in the food preferences page
   ///
   /// In en, this message translates to:
-  /// **'Those food preferences stay on your device, and are not associated with your Open Food Facts contributor account if you have one.'**
+  /// **'Those food preferences stay on your device, and are not associated with your Halal Pal contributor account if you have one.'**
   String get myPreferences_food_privacy;
 
   /// No description provided for @myPreferences_beauty_title.
@@ -1599,7 +1599,7 @@ abstract class AppLocalizations {
   /// BottomNavigationBarLabel: For the profile and personal preferences page
   ///
   /// In en, this message translates to:
-  /// **'Community'**
+  /// **'Settings'**
   String get profile_navbar_label;
 
   /// BottomNavigationBarLabel: For the scanning of products
@@ -2180,7 +2180,7 @@ abstract class AppLocalizations {
   /// No description provided for @new_product_title_pictures_details.
   ///
   /// In en, this message translates to:
-  /// **'Please take the following photos and the Open Food Facts engine can work out the rest!'**
+  /// **'Please take the following photos and the Halal Pal engine can work out the rest!'**
   String get new_product_title_pictures_details;
 
   /// No description provided for @new_product_title_misc.
@@ -2744,7 +2744,7 @@ abstract class AppLocalizations {
   /// Description for accessibility of the Open Food Facts logo on the homepage
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Open Food Facts'**
+  /// **'Welcome to Halal Pal'**
   String get homepage_main_card_logo_description;
 
   /// Text between asterisks (eg: **My Text**) means text in bold. Please keep it.
@@ -3107,7 +3107,7 @@ abstract class AppLocalizations {
   /// Native App description in app settings
   ///
   /// In en, this message translates to:
-  /// **'Open systems settings for Open Food Facts'**
+  /// **'Open systems settings for Halal Pal'**
   String get native_app_description;
 
   /// Product got removed from history
@@ -3543,7 +3543,7 @@ abstract class AppLocalizations {
   /// User login (when it's an email)
   ///
   /// In en, this message translates to:
-  /// **'Open Food Facts login: {email}'**
+  /// **'Halal Pal login: {email}'**
   String user_profile_title_id_email(String email);
 
   /// User login (when it's an id)
@@ -6491,31 +6491,31 @@ abstract class AppLocalizations {
   /// The content which is send, when sharing a 'food' product
   ///
   /// In en, this message translates to:
-  /// **'Have a look at this product on Open Food Facts: {url}'**
+  /// **'Have a look at this product: {url}'**
   String share_product_text(String url);
 
   /// The content which is send, when sharing a 'beauty' product
   ///
   /// In en, this message translates to:
-  /// **'Have a look at this product on Open Beauty Facts: {url}'**
+  /// **'Have a look at this product: {url}'**
   String share_product_text_beauty(String url);
 
   /// The content which is send, when sharing a 'pet food' product
   ///
   /// In en, this message translates to:
-  /// **'Have a look at this product on Open PetFood Facts: {url}'**
+  /// **'Have a look at this product: {url}'**
   String share_product_text_pet_food(String url);
 
   /// The content which is send, when sharing a 'products' product
   ///
   /// In en, this message translates to:
-  /// **'Have a look at this product on Open Products Facts: {url}'**
+  /// **'Have a look at this product: {url}'**
   String share_product_text_product(String url);
 
   /// The content which is send, when sharing a product list
   ///
   /// In en, this message translates to:
-  /// **'Have a look at my list of products on Open Food Facts: {url}'**
+  /// **'Have a look at my list of products: {url}'**
   String share_product_list_text(String url);
 
   /// Button label for taking a new photo (= there's already one)
@@ -6665,7 +6665,7 @@ abstract class AppLocalizations {
   /// Label for the email title
   ///
   /// In en, this message translates to:
-  /// **'Help with OpenFoodFacts'**
+  /// **'Help with Halal Pal'**
   String get help_with_openfoodfacts;
 
   /// Message when a product is scheduled for background update
@@ -11149,7 +11149,7 @@ abstract class AppLocalizations {
   /// This is the same text as the Discover banner on the website. Please keep the ** syntax to make the text bold.
   ///
   /// In en, this message translates to:
-  /// **'Open Food Facts is a food products database **made by everyone, for everyone**.\nYou can use it to make better food choices, and as it is **open data**, anyone can **re-use it for any purpose**.'**
+  /// **'Product data comes from Open Food Facts, a food products database **made by everyone, for everyone**, shared as **open data** under the ODbL licence. Halal verdicts are Halal Pal\'s own check of the ingredient list.'**
   String get preferences_legal_header;
 
   /// Title for the preferences privacy policy tile
@@ -11653,7 +11653,7 @@ abstract class AppLocalizations {
   /// Subtitle for new products added subtile
   ///
   /// In en, this message translates to:
-  /// **'New products I added to Open Food Facts'**
+  /// **'New products I added to Halal Pal'**
   String get preferences_contributions_new_products_subtitle;
 
   /// Title for products to be completed tile
@@ -11809,7 +11809,7 @@ abstract class AppLocalizations {
   /// Subtitle for the contribute to project navigation tile
   ///
   /// In en, this message translates to:
-  /// **'Simple ways to help Open Food Facts'**
+  /// **'Simple ways to help Halal Pal'**
   String get preferences_page_contribute_project_subtitle;
 
   /// Subtitle for the FAQ navigation tile on preferences page
@@ -11965,7 +11965,7 @@ abstract class AppLocalizations {
   /// Title for the Open Food Facts Labs navigation tile in preferences page
   ///
   /// In en, this message translates to:
-  /// **'Open Food Facts Labs'**
+  /// **'Developer options'**
   String get preferences_page_open_food_facts_labs_title;
 
   /// Title for the account preferences root
@@ -11977,7 +11977,7 @@ abstract class AppLocalizations {
   /// Button label + pop up window title: Shows information about helping by translating
   ///
   /// In en, this message translates to:
-  /// **'Bring Open Food Facts to your language'**
+  /// **'Bring Halal Pal to your language'**
   String get preferences_contribute_translate_header;
 
   /// No description provided for @preferences_contribute_enroll_alpha.

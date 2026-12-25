@@ -56,8 +56,6 @@ class ProductPageState extends State<ProductPage>
   final ScrollController _scrollController = ScrollController();
 
   late ProductPreferences _productPreferences;
-  bool _keepRobotoffQuestionsAlive = true;
-
   double bottomPadding = 0.0;
 
   @override
@@ -242,14 +240,6 @@ class ProductPageState extends State<ProductPage>
     final LocalDatabase localDatabase = context.read<LocalDatabase>();
     await DaoProductList(localDatabase).push(ProductList.history(), barcode);
     localDatabase.notifyListeners();
-  }
-
-  void startRobotoffQuestion() {
-    setState(() => _keepRobotoffQuestionsAlive = true);
-  }
-
-  void stopRobotoffQuestion() {
-    setState(() => _keepRobotoffQuestionsAlive = false);
   }
 
   static ProductPageState of(BuildContext context) {

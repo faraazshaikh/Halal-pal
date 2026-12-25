@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/cards/data_cards/score_card.dart';
+import 'package:smooth_app/helpers/attributes_card_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/themes/smooth_theme.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
@@ -46,17 +47,34 @@ void main() {
           0xFFCCFFCC,
           0xFFEB5757,
           0xFF219653,
-          0xFFF2994A,
-          0xFF341100,
+          0xFF2E9A63,
+          0xFF12261B,
         ],
       );
     });
   }
 
+  // The original app used its brand orange here. Halal Pal's brand colour is
+  // green, and a bad or doubtful value must never look like a good one.
+  test('attribute icons go from red to orange to green', () {
+    final SmoothColorsThemeExtension colors =
+        SmoothColorsThemeExtension.defaultValues(true);
+    Color colorOf(double match) => getAttributeDisplayBackgroundColor(
+      Attribute(status: Attribute.STATUS_KNOWN, match: match),
+      colors,
+    );
+
+    expect(colorOf(10), colors.error);
+    expect(colorOf(30), colors.scoreDarkOrange);
+    expect(colorOf(50), colors.scoreDarkOrange);
+    expect(colorOf(70), colors.scoreLightGreen);
+    expect(colorOf(90), colors.scoreLightGreen);
+  });
+
   const Map<CardEvaluation, (int, int)> expected = <CardEvaluation, (int, int)>{
     CardEvaluation.UNKNOWN: (0xFFF2F2F2, 0xFF4F4F4F),
     CardEvaluation.VERY_BAD: (0xFFFFCCCC, 0xFFEB5757),
-    CardEvaluation.BAD: (0xFFFFE6CC, 0xFFF2994A),
+    CardEvaluation.BAD: (0xFFFFE6CC, 0xFFE07312),
     CardEvaluation.NEUTRAL: (0xFFFFFFCC, 0xFFC88F01),
     CardEvaluation.GOOD: (0xFFE6FFCC, 0xFF60AC0E),
     CardEvaluation.VERY_GOOD: (0xFFCCFFCC, 0xFF219653),

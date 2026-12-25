@@ -15,6 +15,7 @@ import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 
 import '../../tests_utils/mocks.dart';
+import '../../tests_utils/product_with_tabs.dart';
 
 void main() {
   late UserPreferences userPreferences;
@@ -56,8 +57,6 @@ void main() {
     Material(
       child: ProductPageTabController(
         product: product,
-        // Every tab suffix is mounted: they start network futures that would
-        // otherwise end unhandled.
         childBuilder: (List<ProductPageTab> tabs, TabController controller) {
           return Column(
             children: <Widget>[
@@ -98,10 +97,18 @@ void main() {
       .map((Map<String, String> event) => event['e_a'])
       .toList();
 
-  Product product() => Product(barcode: '0000000000000');
+  testWidgets('every tab comes from the server', (WidgetTester tester) async {
+    await tester.pumpWidget(wrap(Product(barcode: '0000000000000')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Tab), findsNothing);
+
+    await tester.pumpWidget(wrap(productWithTabs()));
+    await tester.pumpAndSettle();
+    expect(find.byType(Tab), findsNWidgets(tabIds.length));
+  });
 
   testWidgets('building the tabs sends nothing', (WidgetTester tester) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
 
     expect(tabEvents(), isEmpty);
@@ -110,34 +117,34 @@ void main() {
   testWidgets('a tap sends one event with the tab id', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey<String>('prices')));
+    await tester.tap(find.byKey(ValueKey<String>(tabIds[1])));
     await tester.pumpAndSettle();
 
-    expect(tabEvents(), <String?>['prices']);
+    expect(tabEvents(), <String?>[tabIds[1]]);
   });
 
   testWidgets('a swipe sends one event with the next tab id', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
 
     await tester.fling(find.byType(TabBarView), const Offset(-600, 0), 1000);
     await tester.pumpAndSettle();
 
-    expect(tabEvents(), <String?>['prices']);
+    expect(tabEvents(), <String?>[tabIds[1]]);
   });
 
   testWidgets('tapping the selected tab sends nothing', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const ValueKey<String>('for_me')));
+    await tester.tap(find.byKey(ValueKey<String>(tabIds[0])));
     await tester.pumpAndSettle();
 
     expect(tabEvents(), isEmpty);
@@ -146,15 +153,15 @@ void main() {
   testWidgets('a refreshed product sends nothing and keeps counting taps', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
 
-    await tester.pumpWidget(wrap(product()));
+    await tester.pumpWidget(wrap(productWithTabs()));
     await tester.pumpAndSettle();
     expect(tabEvents(), isEmpty);
 
-    await tester.tap(find.byKey(const ValueKey<String>('prices')));
+    await tester.tap(find.byKey(ValueKey<String>(tabIds[1])));
     await tester.pumpAndSettle();
-    expect(tabEvents(), <String?>['prices']);
+    expect(tabEvents(), <String?>[tabIds[1]]);
   });
 }

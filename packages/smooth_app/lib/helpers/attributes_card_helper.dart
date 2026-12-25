@@ -62,8 +62,8 @@ Color getAttributeDisplayBackgroundColor(
   attribute,
   colors.greyFair,
   colors.error,
-  colors.secondaryNormal,
-  colors.secondaryNormal,
+  colors.scoreDarkOrange,
+  colors.scoreDarkOrange,
   colors.scoreLightGreen,
   colors.scoreLightGreen,
 );
